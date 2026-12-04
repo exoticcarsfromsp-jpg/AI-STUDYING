@@ -1178,7 +1178,7 @@ const md = (s) =>
     .replace(/\n/g, "<br>");
 function rc() {
   $("#cm").innerHTML = CH.map(
-    (m) => `<div class="m ${m.r}">${m.t ? md(m.t) : '<span class=tdots><i></i><i></i><i></i></span>'}${m.sug && m.sug.length ? `<div class=msug>${m.sug.map((q) => `<button class=chip onclick="send(this.textContent)">${esc(q)}</button>`).join("")}</div>` : ""}</div>`,
+    (m) => `<div class="m ${m.r}">${m.t ? md(m.t) : '<span class=tdots><i></i><i></i><i></i></span>'}${m.links ? `<div class=msug>${m.links.map(([t, u]) => `<a class=chip target=_blank rel=noopener href="${u}">${t}</a>`).join("")}</div>` : ""}${m.sug && m.sug.length ? `<div class=msug>${m.sug.map((q) => `<button class=chip onclick="send(this.textContent)">${esc(q)}</button>`).join("")}</div>` : ""}</div>`,
   ).join("");
   $("#cm").scrollTop = 1e9;
   $("#cs").innerHTML = CH.length <= 1

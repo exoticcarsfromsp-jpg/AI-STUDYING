@@ -329,7 +329,7 @@ function kbCtx() {
 }
 const kbFill = (a) => { const c = kbCtx(); return a.replace(/\{(\w+)\}/g, (_, k) => c[k] ?? "—"); };
 // Respuesta del coach: { t: texto, sug: [preguntas sugeridas] }
-function coachResponde(txt) {
+var coachResponde = function (txt) {
   const r = kbBuscar(txt), top = r[0];
   const BASE = ["¿Cuánta proteína necesito?", "¿Qué me toca hoy?", "¿Cómo pierdo grasa?"];
   // sugerencias: primero las siguientes más parecidas, luego otras del mismo tema
@@ -350,3 +350,67 @@ function coachResponde(txt) {
     sug: cerca.length ? cerca : BASE,
   };
 }
+
+// ───────── Respuestas generadas: cualquier ejercicio, receta o alimento de la app ─────────
+let ENTS = null, ENTDF = {};
+function entIndex() {
+  ENTS = [];
+  const add = (tipo, n) => { const T = toks(n); if (T.length) ENTS.push({ tipo, n, T }); };
+  try { Object.keys(GI).forEach((n) => add("ej", n)); } catch (e) {}
+  try { Object.values(MEALS).flat().forEach((m) => add("plato", m.n)); } catch (e) {}
+  try { Object.keys(NUT).forEach((n) => add("ali", n)); } catch (e) {}
+  ENTDF = {}; ENTS.filter((e) => e.tipo === "plato").forEach((e) => e.T.forEach((t) => (ENTDF[t] = (ENTDF[t] || 0) + 1)));
+}
+// la entidad más concreta nombrada en la pregunta (todas sus palabras clave aparecen)
+function entBuscar(Q) {
+  if (!ENTS) entIndex();
+  let best = null;
+  for (const e of ENTS) {
+    const hit = e.T.filter((t) => Q.some((w) => casa(w, t))), m = hit.length, exact = e.T.filter((t) => Q.includes(t)).length;
+    // un plato vale con la mitad de sus palabras («chili de pavo») o con una palabra que solo tiene él («paella»);
+    // ejercicios y alimentos, con todas
+    const unica = e.tipo === "plato" && hit.some((t) => ENTDF[t] === 1);
+    const need = e.tipo === "plato" ? (unica ? 1 : Math.min(e.T.length, Math.max(2, Math.ceil(e.T.length * .5)))) : e.T.length;
+    if (m < need) continue;
+    const extra = Q.filter((w) => !e.T.some((t) => casa(w, t))).length;
+    const sc = m * 2 + exact * .4 - (e.T.length - m) * .5 - extra * .3 + (e.tipo === "ali" ? -.5 : 0);
+    if (!best || sc > best.sc) best = { ...e, sc };
+  }
+  return best;
+}
+const cf1 = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
+function respEj(n) {
+  const e = { n, g: GI[n] }, [, ty, ds, fe, tp] = pat(e), m = GM[eg(e)] || GM.pierna, r = rcm(e), en = typeof enName == "function" ? enName(n) : n;
+  return {
+    t: `**${n}** · ${ty}\n\n${ds}\n\n**Músculos:** ${m[0]} (secundarios: ${m[1].toLowerCase()})\n**Qué notar:** ${fe}\n**Consejo:** ${tp}\n**Para ti:** ${r.s} series × ${r.r}${r.d != "—" ? ", descanso " + r.d : ""}.`,
+    links: [["▶ Vídeo de técnica", "https://www.youtube.com/results?search_query=" + encodeURIComponent(n + " técnica correcta")], ["💪 MuscleWiki", "https://www.google.com/search?q=" + encodeURIComponent("site:musclewiki.com " + en)]],
+  };
+}
+function macrosDe(I) {
+  let k = 0, p = 0, c = 0, g = 0;
+  for (const [a, gr] of I) { const N = NUT[a]; if (!N) continue; p += (N[0] * gr) / 100; c += (N[1] * gr) / 100; g += (N[2] * gr) / 100; k += ((ING[a] || 0) * gr) / 100; }
+  return { k: Math.round(k), p: Math.round(p), c: Math.round(c), g: Math.round(g) };
+}
+function respPlato(n) {
+  const m = Object.values(MEALS).flat().find((x) => x.n === n), M = macrosDe(m.it);
+  return { t: `**${n}** (ración base)\n\n${m.it.map(([a, g]) => "• " + g + " g de " + a).join("\n")}\n\n≈ **${M.k} kcal** · ${M.p} g proteína · ${M.c} g hidratos · ${M.g} g grasa.\n\nEn tu dieta FORJA ajusta los gramos a tus calorías. Si te toca este plato, pulsa «👩‍🍳 Cocínalo tú» y te guía paso a paso con temporizador.${m.al.length ? "\n\nContiene: " + m.al.join(", ") + "." : ""}` };
+}
+function respAli(n) {
+  const N = NUT[n];
+  return { t: `**${n[0].toUpperCase() + n.slice(1)}** · por 100 g (en crudo o escurrido)\n\n🔥 ${Math.round(ING[n])} kcal\n🥩 ${cf1(N[0])} g proteína\n🍞 ${cf1(N[1])} g hidratos\n🥑 ${cf1(N[2])} g grasa\n🌾 ${cf1(N[3])} g fibra${N[0] >= 15 ? "\n\nEs una buena fuente de proteína." : N[3] >= 6 ? "\n\nTiene mucha fibra: sacia bastante." : ""}` };
+}
+const QUIERE_ALI = /\b(proteina|prote|caloria|kcal|hidrato|carbo|grasa|macro|tiene|engorda|nutrient|valor)/;
+const QUIERE_PLATO = /\b(receta|cocin|prepar|ingrediente|hace|hago|caloria|kcal|macro|lleva)/;
+const _coachKB = coachResponde;
+coachResponde = function (txt) {
+  const r = _coachKB(txt), Q = toks(txt), q = nrm(txt), ent = entBuscar(Q);
+  const kbTop = KBI && kbBuscar(txt)[0];
+  if (ent && !(kbTop && kbTop.s >= .85 && !(ent.tipo === "ali" && QUIERE_ALI.test(q)))) {
+    try {
+      if (ent.tipo === "ej") return { ...respEj(ent.n), sug: ["¿Cuántas series hago por músculo?", "¿Cuánto descanso entre series?", "¿Cómo progreso?"] };
+      if (ent.tipo === "plato" && (QUIERE_PLATO.test(q) || ent.T.length >= 3)) return { ...respPlato(ent.n), sug: ["¿Cuántas calorías debo comer?", "¿Qué es el meal prep?", "¿Cómo cambio una comida que no me gusta?"] };
+      if (ent.tipo === "ali" && (QUIERE_ALI.test(q) || Q.length === 1)) return { ...respAli(ent.n), sug: ["¿Cuánta proteína necesito?", "¿Qué macros debo seguir?", "¿Cómo pierdo grasa?"] };
+    } catch (e) {}
+  }
+  return r;
+};
