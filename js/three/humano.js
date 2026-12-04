@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+import { crearAtleta } from './atleta.js';
 
 const D = THREE.MathUtils.degToRad;
 
@@ -59,7 +60,9 @@ const MUSC_PARTES = {
   abdomen: ['abs'], oblicuos: ['abs'], trapecio: ['traps'], dorsal: ['lats'], lumbar: ['lumbar'], gluteo: ['gluteos'],
   cuadriceps: ['musloL', 'musloR'], isquios: ['musloL', 'musloR'], aductores: ['musloL', 'musloR'], gemelo: ['pantL', 'pantR'],
 };
-const HI = 0xff5a1f, HI2 = 0xffb547, PIEL = 0xc3c9d1;
+const HI = 0xff5a1f, HI2 = 0xffb547, PIEL = 0xc3c9d1, NEUTRO = 0x3a3f47;
+// Colores de rango (mismos que la figura de rangos de cuerpo.js)
+const RANGO_COL = [0xb8743c, 0x7b828c, 0xa9c9c7, 0xe9c12e, 0xe0394e, 0x8fc9f7, 0x30c26a, 0x8f6cf2, 0x2a5fe0];
 
 // ───────────── Motor de movimiento ─────────────
 // Tempo real: la fase excéntrica (bajar, estirar) es más lenta que la concéntrica (subir, contraer).
@@ -121,7 +124,7 @@ export class ExerciseViewer {
     scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x20242c, 1.1));
     const sun = new THREE.DirectionalLight(0xffffff, 2.2);
     sun.position.set(3, 6, 4); sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .025;
     Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
     scene.add(sun);
     const rim = new THREE.DirectionalLight(0xff8a3d, 1.2); rim.position.set(-4, 3, -3); scene.add(rim);
@@ -374,9 +377,21 @@ export class ExerciseViewer {
     this.B = B;
     this.rest = new Map();
     for (const n in B) { const q = new THREE.Quaternion(); B[n].getWorldQuaternion(q); this.rest.set(n, { local: B[n].quaternion.clone(), world: q }); }
-    // Color por zonas musculares usando pesos de piel y normales en la pose de reposo
+    // Cuerpo de atleta esculpido músculo a músculo (mismo mapa de zonas que la figura de rangos).
+    // Si no carga, se usa la piel del Xbot pintada por zonas aproximadas.
     this.musc = [];
-    model.traverse((o) => {
+    let A = null;
+    try { A = await crearAtleta(model); } catch (e) { console.warn('Atleta no disponible, uso Xbot', e); }
+    if (this._disposed) return;
+    if (A) {
+      this.atleta = A;
+      const geo = A.cuerpo.geometry, n = A.zona.length;
+      geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+      A.cuerpo.material = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .5, metalness: .05, clearcoat: .25, clearcoatRoughness: .55, sheen: .3, sheenRoughness: .8, sheenColor: new THREE.Color(0x8a96a8) });
+      const piel = new THREE.MeshPhysicalMaterial({ color: 0x40474f, roughness: .55, metalness: .05, clearcoat: .2 });
+      for (const m of A.manos) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.material = piel; }
+      this.pintar();
+    } else model.traverse((o) => {
       if (!o.isSkinnedMesh) return;
       o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
       if (/Joints/.test(o.name)) { o.material = new THREE.MeshStandardMaterial({ color: 0x23272e, metalness: .6, roughness: .35 }); return; }
@@ -395,7 +410,7 @@ export class ExerciseViewer {
         if (pri.has(z)) iPri.push(i); else if (sec.has(z)) iSec.push(i);
       }
       geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-      this.musc.push({ attr: geo.attributes.color, iPri, iSec });
+      this.musc.push({ attr: geo.attributes.color, iPri, iSec, base: new THREE.Color(PIEL) });
       o.material = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .15, roughness: .45 });
     });
     // El esqueleto guía deja de verse
@@ -734,6 +749,39 @@ export class ExerciseViewer {
     this.pulso(tl);
     this.phase = tl.k;
   }
+  // Pinta el atleta: grafito oscuro con surcos entre músculos; principal y secundario resaltados.
+  // Con «rangos» cada grupo muscular toma el color del rango que el usuario tiene en él.
+  pintar() {
+    const A = this.atleta; if (!A) return;
+    const attr = A.cuerpo.geometry.attributes.color, n = A.zona.length;
+    const pri = new Set(this.ej.pri), sec = new Set(this.ej.sec), rg = this.rangos;
+    const musculo = new THREE.Color(0x56606d), tendon = new THREE.Color(0x40474f), cab = new THREE.Color(0x4a525d);
+    const hi = new THREE.Color(HI), hi2 = new THREE.Color(HI2), tmp = new THREE.Color();
+    const rc = rg ? Object.fromEntries(Object.entries(rg).map(([k, v]) => [k, new THREE.Color(RANGO_COL[v] || NEUTRO)])) : null;
+    // dos coloreados: reposo (músculo apenas teñido) y activo (encendido); el pulso interpola entre ambos
+    const rep = new Float32Array(n * 3), act = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const z = A.zonas[A.zona[i]] || '';
+      const base = rc && rc[z] ? tmp.copy(rc[z]).lerp(musculo, .15) : !z ? tendon : z === 'cabeza' ? cab : musculo;
+      // surco entre músculos: oscurece el borde como el dibujo de la figura de rangos
+      const s = z && z !== 'cabeza' ? .36 + .64 * Math.pow(A.borde[i] / 255, .85) : 1;
+      const h = pri.has(z) ? hi : sec.has(z) ? hi2 : null;
+      const r0 = h ? (pri.has(z) ? .35 : .3) : 0, r1 = h ? (pri.has(z) ? 1 : .75) : 0;
+      for (const [arr, r] of [[rep, r0], [act, r1]]) {
+        const c = h ? tmp.copy(base).lerp(h, r) : base;
+        arr[i * 3] = c.r * s; arr[i * 3 + 1] = c.g * s; arr[i * 3 + 2] = c.b * s;
+      }
+    }
+    // fundido entre zonas vecinas: bordes de color limpios, sin dientes de sierra
+    const E = this._aristas || (this._aristas = aristas(A.cuerpo.geometry.index.array, n));
+    for (const arr of [rep, act]) suavizar(arr, E, n, 2);
+    const vivos = [];
+    for (let i = 0; i < n * 3; i += 3) if (Math.abs(rep[i] - act[i]) + Math.abs(rep[i + 1] - act[i + 1]) + Math.abs(rep[i + 2] - act[i + 2]) > .004) vivos.push(i);
+    attr.array.set(rep); attr.needsUpdate = true;
+    this.musc = [{ attr, rep, act, vivos }];
+    this._actPintado = null;
+  }
+  setRangos(r) { this.rangos = r || null; this.pintar(); return !!this.rangos; }
   // El músculo principal se enciende al contraerse (concéntrica) y baja al estirarse
   pulso(tl) {
     if (!this.musc?.length) return;
@@ -742,11 +790,15 @@ export class ExerciseViewer {
     const e = this._act;
     if (this._actPintado != null && Math.abs(e - this._actPintado) < .015) return;
     this._actPintado = e;
-    const base = new THREE.Color(PIEL), c1 = base.clone().lerp(new THREE.Color(HI), .35 + .65 * e), c2 = base.clone().lerp(new THREE.Color(HI2), .3 + .45 * e);
     for (const m of this.musc) {
-      const a = m.attr.array;
-      for (const i of m.iPri) { a[i * 3] = c1.r; a[i * 3 + 1] = c1.g; a[i * 3 + 2] = c1.b; }
-      for (const i of m.iSec) { a[i * 3] = c2.r; a[i * 3 + 1] = c2.g; a[i * 3 + 2] = c2.b; }
+      if (m.act) {
+        const a = m.attr.array, r = m.rep, c = m.act, k = Math.max(0, (e - .45) / .55);
+        for (const i of m.vivos) { a[i] = r[i] + (c[i] - r[i]) * k; a[i + 1] = r[i + 1] + (c[i + 1] - r[i + 1]) * k; a[i + 2] = r[i + 2] + (c[i + 2] - r[i + 2]) * k; }
+        m.attr.needsUpdate = true; continue;
+      }
+      const a = m.attr.array, sh = m.sh, c1 = m.base.clone().lerp(new THREE.Color(HI), .35 + .65 * e), c2 = m.base.clone().lerp(new THREE.Color(HI2), .3 + .45 * e);
+      for (const i of m.iPri) { const s = sh ? sh[i] : 1; a[i * 3] = c1.r * s; a[i * 3 + 1] = c1.g * s; a[i * 3 + 2] = c1.b * s; }
+      for (const i of m.iSec) { const s = sh ? sh[i] : 1; a[i * 3] = c2.r * s; a[i * 3 + 1] = c2.g * s; a[i * 3 + 2] = c2.b * s; }
       m.attr.needsUpdate = true;
     }
   }
@@ -893,6 +945,26 @@ export class ExerciseViewer {
 }
 
 // Zona muscular de un vértice del Xbot (pose T, mirando a +Z, izquierda = +X)
+// Aristas únicas de una malla indexada (para suavizar colores por vecindad)
+function aristas(ix, n) {
+  const set = new Set(), out = [];
+  for (let t = 0; t < ix.length; t += 3) for (const [a, b] of [[ix[t], ix[t + 1]], [ix[t + 1], ix[t + 2]], [ix[t + 2], ix[t]]]) {
+    const k = a < b ? a * n + b : b * n + a; if (!set.has(k)) { set.add(k); out.push(a, b); }
+  }
+  return new Uint32Array(out);
+}
+function suavizar(c, E, n, it) {
+  const S = new Float32Array(n * 3), d = new Float32Array(n);
+  for (let k = 0; k < it; k++) {
+    S.set(c); d.fill(1);
+    for (let e = 0; e < E.length; e += 2) {
+      const a = E[e] * 3, b = E[e + 1] * 3;
+      S[a] += c[b]; S[a + 1] += c[b + 1]; S[a + 2] += c[b + 2]; S[b] += c[a]; S[b + 1] += c[a + 1]; S[b + 2] += c[a + 2];
+      d[E[e]]++; d[E[e + 1]]++;
+    }
+    for (let i = 0; i < n; i++) { c[i * 3] = S[i * 3] / d[i]; c[i * 3 + 1] = S[i * 3 + 1] / d[i]; c[i * 3 + 2] = S[i * 3 + 2] / d[i]; }
+  }
+}
 function zonaXbot(b, v, n) {
   const side = Math.sign(v.x) || 1, inner = n.x * side < -0.45, front = n.z > 0.3, back = n.z < -0.3;
   if (/Hand|Toe|Eye|HeadTop/.test(b)) return '';

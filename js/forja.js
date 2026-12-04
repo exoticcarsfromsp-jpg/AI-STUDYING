@@ -933,6 +933,7 @@ function rut() {
     zmap = zm();
   return (
     progCard() + `<h2>Tu semana</h2><div class=chips>${rt.map((x, i) => `<button class="chip ${i == D ? "on" : ""}" onclick="D=${i};app()">${x.t}</button>`).join("")}</div>` +
+    (typeof wuCard == "function" ? wuCard() : "") +
     d.ex
       .map((e, j) => {
         const L = (U.logs[e.n] || []).slice(-1)[0],
@@ -1568,7 +1569,7 @@ function info(j) {
   const zs = zonesOf(e), acc = ACC.filter((a) => a.r && a.r.test(e.n)).slice(0, 4);
   $("#xm").innerHTML =
     `<div class="sheet exs"><div class=row><b style="font-size:19px">${esc(e.n)}</b><button class=lnk onclick="cm()">✕</button></div><small>${ty} · ${zs.pri.map((z) => ZN[z]).join(", ") || g}</small>
-<div class=v3d id=v3d><span class=vload>Cargando modelo 3D…</span><div class=vleg><span><i style="background:#ff5a1f"></i>Principal</span><span><i style="background:#ffb547"></i>Secundario</span></div><div class=vctl><button onclick="v3c('play',this)">⏸</button><button onclick="v3c(0.5,this)">0,5×</button><button class=on onclick="v3c(1,this)">1×</button><button onclick="v3c('frente',this)">Frente</button><button onclick="v3c('lado',this)">Lado</button><button onclick="v3c('diagonal',this)">3/4</button><button onclick="v3c('rot',this)">⟳</button><button onclick="v3c('ruta',this)" title="Trayectoria">〰</button></div></div><small class="mut v3tempo" id=v3tempo></small>
+<div class=v3d id=v3d><span class=vload>Cargando modelo 3D…</span><div class=vleg><span><i style="background:#ff5a1f"></i>Principal</span><span><i style="background:#ffb547"></i>Secundario</span></div><div class=vctl><button onclick="v3c('play',this)">⏸</button><button onclick="v3c(0.5,this)">0,5×</button><button class=on onclick="v3c(1,this)">1×</button><button onclick="v3c('frente',this)">Frente</button><button onclick="v3c('lado',this)">Lado</button><button onclick="v3c('diagonal',this)">3/4</button><button onclick="v3c('rot',this)">⟳</button><button onclick="v3c('ruta',this)" title="Trayectoria">〰</button><button onclick="v3c('rangos',this)" title="Mis rangos">🏅</button></div></div><small class="mut v3tempo" id=v3tempo></small>
 <div class=row style="gap:12px;margin-top:10px;align-items:flex-start"><div style="width:170px;flex:none">${body(zm(), zs.pri, 2)}</div><div style="flex:1;font-size:13px"><b>Músculo principal</b><br>${m[0]}<b style="display:block;margin-top:6px">Secundarios</b>${m[1]}<b style="display:block;margin-top:6px">Recomendado</b>${r.s} series × ${r.r}${r.d != "—" ? "<br>descanso " + r.d : ""}<b style="display:block;margin-top:6px">Dificultad</b><span style="color:var(--acc)">${"★".repeat(Math.max(1, dif(e.n)))}${"☆".repeat(5 - Math.max(1, dif(e.n)))}</span><br><small>Tu rango se ajusta a este ejercicio</small>${k ? `<br><span class=bdg style="--c:${C[k.i]};margin-top:6px">Tu rango: ${R[k.i]}</span>` : ""}</div></div>
 ${acc.length ? `<h2>Accesorios recomendados</h2><div class=accs>${acc.map((a) => `<a class=acc target=_blank rel=noopener href="${ACRT[0][1] + encodeURIComponent(a.s)}"><span>${a.ic}</span><b>${a.n}</b><small>${a.why}</small></a>`).join("")}</div>` : ""}<h2>En qué consiste</h2><p style="margin:0">${ds}</p><h2>Qué deberías notar</h2><p style="margin:0">${fe}</p><h2>Consejo técnico</h2><p style="margin:0">${tp}</p>
 <h2>Tu evolución</h2><div class=card style="margin:0">${evo(e.n)}</div>
@@ -1620,6 +1621,12 @@ function v3c(c, b) {
   else if (typeof c == "number") { V3.setSpeed(c); b.parentNode.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b || (x.classList.contains("on") && !/×/.test(x.textContent) && x !== b && false))); b.classList.add("on"); }
   else if (c == "rot") { b.classList.toggle("on"); V3.autoRotate(b.classList.contains("on")); }
   else if (c == "ruta") b.classList.toggle("on", V3.setTrail(!V3.trail));
+  else if (c == "rangos") {
+    if (!V3.setRangos) return;
+    const m = zm();
+    if (!V3.rangos && !Object.keys(m).length) return toast(tr("Registra pesos para ver tus rangos en el cuerpo"));
+    b.classList.toggle("on", V3.setRangos(V3.rangos ? null : m));
+  }
   else V3.view(c);
 }
 function cm() {

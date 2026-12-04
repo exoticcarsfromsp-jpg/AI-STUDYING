@@ -199,3 +199,24 @@ nav button.on svg{transform:translateY(-1px) scale(1.06)}
   .v-ini{display:block;columns:2;column-gap:18px}.v-ini>*{break-inside:avoid;margin-top:0}.v-ini>.hero2,.v-ini>.stats,.v-ini>.card:nth-child(2){column-span:all}.v-ini>.stats{margin-bottom:12px}.v-ini>.hero2{margin-bottom:12px}
   .v-rut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}.v-rut>*{grid-column:1/-1}.v-rut>.card[style*="--i"]{grid-column:auto}
 }
+/* Calentamiento a medida */
+.wu{border:1px solid color-mix(in srgb,var(--acc) 35%,var(--bd));background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--card) 55%)}
+.wu.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--bd))}
+.wut{font-size:17px;letter-spacing:.2px}
+.wumin{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:54px;height:54px;border-radius:16px;background:var(--card2);border:1px solid var(--bd)}
+.wumin b{font-size:20px;line-height:1;color:var(--acc)}.wumin small{font-size:11px;color:var(--mut)}
+.wul{list-style:none;margin:12px 0 8px;padding:0;display:grid;gap:6px}
+.wul li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card2)}
+.wul i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
+.wul span{display:flex;flex-direction:column;line-height:1.25}.wul small{color:var(--mut);font-size:12px}
+.wuap{margin:6px 0 8px;padding:10px;border-radius:12px;border:1px dashed var(--bd);display:grid;gap:4px}
+.wuset{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.wuset span{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:10px;background:var(--card2);min-width:62px}
+.wuset span b{font-size:15px}.wuset span small{color:var(--mut);font-size:11px}
+.wuset .wutop{background:color-mix(in srgb,var(--acc) 18%,var(--card2))}.wuset .wutop b{color:var(--acc)}
+.wutip{display:block;margin-bottom:10px;font-size:12px}
+.wubar{height:5px;border-radius:5px;background:var(--card2);overflow:hidden;margin:8px 0}
+.wubar i{display:block;height:100%;width:0;background:var(--btn);transition:width .5s ease}
+.wuclk{font-size:46px;font-weight:800;text-align:center;letter-spacing:1px;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.wudone{width:72px;height:72px;margin:10px auto 0;border-radius:50%;display:grid;place-items:center;font-size:36px;color:#fff;background:var(--ok);animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.5);opacity:0}}

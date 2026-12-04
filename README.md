@@ -7,7 +7,8 @@ Está construida sobre la versión original de FORJA y conserva sus cuentas (Sup
 
 - **Alta en 5 pasos** (sobre ti, objetivo, entreno, comida y tu plan). FORJA elige el estilo de rutina más adecuado y explica por qué. Calcula kcal, macros y agua con tu peso, altura, edad, actividad diaria y días de entreno.
 - **Mapa muscular nuevo** con 15 zonas, manos y pies, y **9 rangos**: Bronce, Hierro, Plata, Oro, Platino, Diamante, Esmeralda, Campeón y Simétrico.
-- **Ejercicios en 3D profesional**: un modelo humano riggeado (Xbot) hace cada ejercicio, con los músculos trabajados coloreados, controles de velocidad y vista, y accesorios recomendados.
+- **Ejercicios en 3D profesional**: un atleta musculado esculpido músculo a músculo (mismas zonas que la figura de rangos) hace cada ejercicio sobre el esqueleto del Xbot, con los músculos trabajados encendiéndose en cada repetición, surcos entre músculos, botón 🏅 para ver tus rangos pintados en el cuerpo, controles de velocidad y vista, y accesorios recomendados.
+- **Calentamiento a medida**: cada día genera su calentamiento según los grupos que entrenas, el lugar (gimnasio, casa o parque) y tu edad: activación general, movilidad específica que rota entre días y series de aproximación calculadas con tu último peso. Modo guiado con temporizador, vibración y animación 3D de cada ejercicio.
 - **Motor de animación realista**: un esqueleto de 51 articulaciones (tres vértebras, cuello, clavículas, 30 falanges…) con IK de brazos y piernas para que las manos no suelten la barra y los pies no patinen, tempo real de gimnasio (bajada lenta, subida rápida), series con fatiga y descanso, respiración, dedos que cierran el puño, carrera con captura de movimiento real y trayectoria de la barra.
 - **Dieta al gramo**: valores BEDCA/USDA por 100 g y kcal según el etiquetado europeo. Las raciones del día se ajustan gramo a gramo para cuadrar kcal, proteína, hidratos y grasa (normalmente a menos de un 2 %). Si con raciones razonables no se llega, se añade un "extra" marcado.
 - **Foto real de cada plato** (Flickr, licencias Creative Commons con uso comercial; autor y enlace en cada foto).
@@ -38,6 +39,8 @@ Está construida sobre la versión original de FORJA y conserva sus cuentas (Sup
 | `js/forja.js` | La aplicación |
 | `supabase/schema.sql`, `supabase/functions/ai/` | Base de datos y función del coach IA |
 | `js/three/humano.js`, `assets/3d/Xbot.glb` | Visor 3D de ejercicios |
+| `js/three/atleta.js`, `assets/3d/atleta.bin` | Cuerpo de atleta (malla esculpida por zonas musculares, enganchada al esqueleto) |
+| `js/calentamiento.js` | Calentamiento personalizado y modo guiado |
 | `js/three/cocina.js` | Cocina 3D |
 
 ## Probar en local
