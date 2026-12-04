@@ -191,7 +191,7 @@ async function sbLoad(u) {
 }
 const HERO = () => `<div class=hero><div class=blob></div><div class="blob b2"></div><div class=wrap><div class=row style="margin-top:20px"><span class=kick style="margin:0">Entrena · Come · Progresa</span><button class=langb onclick="langSheet()">🌍 ${LANGS[LANG][1]}</button></div><h1>FORJA<span>.</span></h1><p class=sub>Tu rutina y tu dieta a medida en 2 minutos: ejercicios en 3D, platos con foto y gramos exactos, lista de la compra y rangos de Bronce a Simétrico.</p>
 <div class=heroimg><svg viewBox="-9 -2 236 230">${BDEFS}<g>${figSVG({ pecho: 6, hombro: 8, biceps: 5, abdomen: 2, oblicuos: 2, cuadriceps: 4, aductores: 4, gemelo: 3, trapecio: 2 }, [], 0)}</g><g transform="translate(118 0)">${figSVG({ trapecio: 2, hombro: 8, dorsal: 8, triceps: 5, lumbar: 4, gluteo: 8, isquios: 4, gemelo: 3, aductores: 4 }, [], 1)}</g></svg>${rankLegend(-1)}</div>
-<ul class=feat><li>🧍 Cada ejercicio en 3D</li><li>🍽 Dieta al gramo</li><li>🛒 Compra en tu súper</li><li>🤖 Coach IA</li></ul>`;
+<ul class=feat><li>🧍 Cada ejercicio en 3D</li><li>🍽 Dieta al gramo</li><li>🛒 Compra en tu súper</li><li>💬 Coach con cientos de respuestas</li></ul>`;
 function sbAuth() { auth(); }
 // Traduce los errores de Supabase / red a mensajes claros
 function authErr(e) {
@@ -1178,27 +1178,22 @@ const md = (s) =>
     .replace(/\n/g, "<br>");
 function rc() {
   $("#cm").innerHTML = CH.map(
-    (m) => `<div class="m ${m.r}">${m.t ? md(m.t) : "…"}</div>`,
+    (m) => `<div class="m ${m.r}">${m.t ? md(m.t) : '<span class=tdots><i></i><i></i><i></i></span>'}${m.sug && m.sug.length ? `<div class=msug>${m.sug.map((q) => `<button class=chip onclick="send(this.textContent)">${esc(q)}</button>`).join("")}</div>` : ""}</div>`,
   ).join("");
   $("#cm").scrollTop = 1e9;
-  $("#cs").innerHTML =
-    CH.length <= 1
-      ? [
-          "Me duele la rodilla",
-          "No me gusta el pescado",
-          "Cambia mi cena del lunes",
-          "¿Cómo hago bien la sentadilla?",
-        ]
-          .map((x) => `<button class=chip onclick="send('${x}')">${x}</button>`)
-          .join("")
-      : "";
+  $("#cs").innerHTML = CH.length <= 1
+    ? ["¿Cuánta proteína necesito?", "¿Qué me toca hoy?", "¿Cómo pierdo grasa?", "¿Sirve la creatina?", "¿Cuánto tiempo cuezo la pasta?", "Me duele la rodilla"]
+        .map((x) => `<button class=chip onclick="send(this.textContent)">${x}</button>`).join("")
+    : "";
 }
 function tg() {
   $("#cp").classList.toggle("open");
   if (!CH.length)
     CH.push({
       r: "a",
-      t: "¡Hola! Soy tu coach. Dime si te duele algo, si quieres cambiar una comida o ejercicio, o pídeme una receta.",
+      t: hasAI()
+        ? "¡Hola! Soy tu coach. Dime si te duele algo, si quieres cambiar una comida o ejercicio, o pídeme una receta."
+        : "¡Hola" + (U.name ? ", " + U.name.split(" ")[0] : "") + "! 💪 Soy el coach de FORJA. Tengo cientos de respuestas preparadas sobre entrenamiento, dieta, suplementos, cocina y la app. Escríbeme tu duda o toca una sugerencia.",
     });
   rc();
 }
@@ -1330,6 +1325,11 @@ async function send(txt) {
   CH.push({ r: "u", t: txt }, { r: "a", t: "" });
   busy = 1;
   rc();
+  if (!hasAI() && typeof coachResponde == "function") {
+    const r = coachResponde(txt);
+    setTimeout(() => { Object.assign(CH[CH.length - 1], r); busy = 0; rc(); }, 450 + Math.min(900, r.t.length * 3));
+    return;
+  }
   let s = null;
   try {
     s = await getAI();
@@ -2500,7 +2500,7 @@ function app() {
   if (U.lang && U.lang != LANG && LANGS[U.lang]) { LANG = U.lang; trStart(); }
   const V = { ini, rut, prog, diet, sup, perf },
     N = [["ini", "Inicio"], ["rut", "Rutina"], ["prog", "Progreso"], ["diet", "Dieta"], ["sup", "Tienda"], ["perf", "Perfil"]];
-  $("#cw").style.display = hasAI() ? "block" : "none";
+  $("#cw").style.display = U.p ? "block" : "none";
   const zg = rankGlobal(zm()), L = LANGS[LANG] || LANGS.es;
   A.innerHTML = `<div class=shell><aside class=side><span class=logo>FORJA<span>.</span></span><div class=sideu><b>${esc(U.name || "")}</b><small>${GN[U.p.goal]}</small></div>${N.map(([k, t]) => `<button class="${T == k ? "on" : ""}" onclick="go2('${k}')">${ico(k)}<span>${t}</span></button>`).join("")}<div class=sidef><button class=rchip onclick="go2('prog')">${badge(zg, 24)}<span>${zg >= 0 ? R[zg] : "Sin rango"}</span></button><button class=langb onclick="langSheet()">${L[1]} ${L[0]}</button></div></aside>
 <div class=main><header><div class=wrap><span class=logo>FORJA<span>.</span></span><div class=hdr><button class=langb onclick="langSheet()" aria-label="Idioma">${L[1]}</button><button class=rchip onclick="go2('prog')">${badge(zg, 24)}<span>${zg >= 0 ? R[zg] : "Sin rango"}</span></button></div></div></header><main class="wrap v-${T}">${V[T]()}</main></div></div>
