@@ -237,6 +237,9 @@ for (const k in X5) {
     G[k][e].push(...X5[k][i].split("|")),
   );
 }
+// Lote 6 de ejercicios (2026-12)
+const X6 = {"pecho": ["Press banca con pausa|Press inclinado en máquina|Press declinado con mancuernas|Aperturas en máquina|Press guillotina|Press hammer|Cruces en polea media", "Flexiones con banda|Flexiones abiertas|Flexiones hindú|Flexiones a una mano asistida", "Fondos en barra recta|Flexiones de tigre|Flexiones con pies en barra"], "espalda": ["Remo Kroc|Remo Seal|Jalón con cuerda brazos rectos|Rack pull|Remo Yates|Dominadas agarre ancho", "Remo con mochila apoyado en silla|Pullover en suelo con garrafa|Remo renegado con garrafas", "Dominadas en L|Remo invertido con pies elevados|Dominadas negativas"], "pierna": ["Sentadilla con safety bar|Prensa a una pierna|Sentadilla Zercher|Peso muerto con trap bar|Sentadilla sissy|Curl femoral de pie|Belt squat", "Sentadilla cossack|Sentadilla con mochila|Sentadilla búlgara con salto|Sentadilla sissy en puerta", "Sentadilla pistol|Saltos de rana|Subida de gradas"], "hombro": ["Press militar sentado|Press landmine a una mano|Elevaciones laterales en máquina|Y-raise en banco inclinado|Press Bradford|Rotación externa en polea", "Rotación externa con banda|Y-T-W en suelo|Press Arnold con garrafas", "Pike push-up con pausa|Caminar en pino contra la pared"], "brazo": ["Curl araña|Curl bayesiano en polea|Curl inclinado con mancuernas|Press JM|Extensión de tríceps con cuerda|Curl Zottman|Curl invertido", "Curl isométrico con toalla|Extensión de tríceps en suelo con mochila|Curl martillo con mochila", "Curl de bíceps en barra baja|Fondos coreanos"], "core": ["Crunch en máquina|Rueda abdominal de pie|Rotación en polea|Paseo del granjero|Plancha con peso", "Bird dog|Plancha Copenhague|Crunch con toalla deslizante", "Front lever tuck|Elevación de piernas en espaldera"], "glúteo": ["Hip thrust en máquina|Pull-through en polea|Abducción en polea|Sentadilla búlgara con mancuernas", "Hip thrust a una pierna|Puente de glúteo con banda|Frog pump", "Saltos de zancada|Puente de glúteo en banco"], "cardio": ["SkiErg|Empuje de trineo|Cinta inclinada caminando|Bici de aire por intervalos", "Bear crawl|Saltos laterales|Escaladores cruzados", "Fartlek|Escaleras corriendo|Sprints en cuesta"]};
+for (const k in X6) ["gym", "home", "park"].forEach((e, i) => X6[k][i].split("|").forEach((n) => G[k][e].includes(n) || G[k][e].push(n)));
 const GI = {};
 for (const k in G)
   for (const e of ["gym", "home", "park"])
@@ -322,6 +325,15 @@ Object.assign(STY, {
     ["pierna", "cardio"],
     ["cardio", "hombro", "pecho"],
   ],
+});
+// Más estilos de rutina (2026-12)
+Object.assign(STY, {
+  fza: [["pierna", "pecho", "espalda"], ["pierna", "hombro", "espalda", "core"], ["pierna", "pecho", "espalda", "brazo"]],
+  phul: [["pecho", "espalda", "hombro"], ["pierna", "glúteo"], ["pecho", "espalda", "brazo"], ["pierna", "glúteo", "core"]],
+  brh: [["hombro", "brazo"], ["pierna", "glúteo", "core"], ["pecho", "espalda", "brazo"], ["hombro", "brazo", "core"], ["pierna", "espalda"]],
+  esp: [["espalda", "core", "glúteo"], ["pierna", "core", "cardio"], ["espalda", "hombro", "core"]],
+  ath: [["pierna", "core", "cardio"], ["pecho", "espalda", "cardio"], ["glúteo", "pierna", "core"], ["hombro", "brazo", "cardio"]],
+  ton: [["glúteo", "pierna", "core"], ["pecho", "espalda", "hombro"], ["cardio", "core", "glúteo"], ["brazo", "hombro", "pierna"]],
 });
 const SP = {
   2: [
@@ -657,6 +669,53 @@ MR.s.push(
   "Barritas caseras de avena y dátiles;gluten,frutos secos;avena:40,dátiles:30,almendras:15",
   "Batido verde de proteína;lactosa;proteína en polvo:30,espinacas:40,plátano:100,leche:200",
   "Sándwich de pavo y queso fresco;gluten,lactosa;pan integral:60,pavo:60,queso fresco:40,tomate:40",
+);
+// Más recetas (lote 2026-12)
+MR.d.push(
+  "Tostada de centeno con huevo y aguacate;gluten,huevo;pan de centeno:60,huevo:120,aguacate:50",
+  "Crepes de avena con requesón y fresas;gluten,huevo,lactosa;avena:40,claras:120,requesón:100,fresas:100",
+  "Bowl de yogur griego, granola y plátano;lactosa,gluten;yogur griego:250,granola:40,plátano:100",
+  "Tortilla de claras con pavo y tomate;huevo,gluten;claras:200,pavo:60,tomate:80,pan integral:50,aceite de oliva:5",
+  "Batido de avena, plátano y crema de cacahuete;lactosa,gluten,frutos secos;leche:300,avena:50,plátano:100,crema de cacahuete:15",
+  "Tostada de tomate y jamón serrano;gluten;pan integral:80,tomate:80,jamón serrano:40,aceite de oliva:5",
+  "Porridge de proteína con manzana;gluten,lactosa;avena:50,leche:250,proteína en polvo:20,manzana:120",
+);
+MR.c.push(
+  "Arroz tres delicias con pollo;huevo;arroz:80,pollo:150,huevo:60,guisantes:60,zanahoria:60,maíz:40,aceite de oliva:10",
+  "Wok de ternera con fideos de arroz;soja;ternera:160,fideos de arroz:80,pimiento:100,cebolla:60,calabacín:100,salsa de soja:15,aceite de oliva:10",
+  "Cuscús con pollo y verduras asadas;gluten;cuscús:80,pollo:160,calabacín:100,pimiento:100,cebolla:50,aceite de oliva:10",
+  "Salmón teriyaki con arroz y edamame;pescado,soja;salmón:160,arroz:80,edamame:80,salsa de soja:15,miel:10",
+  "Estofado de ternera con patata y zanahoria;;ternera:170,patata:250,zanahoria:100,cebolla:60,salsa de tomate:60,aceite de oliva:10",
+  "Alubias blancas con pollo y verduras;;judías blancas:90,pollo:130,pimiento:80,cebolla:60,zanahoria:60,aceite de oliva:10",
+  "Pasta integral con gambas y calabacín;gluten,marisco;pasta integral:90,gambas:150,calabacín:150,aceite de oliva:10",
+  "Bowl de pollo, boniato y aguacate;;pollo:170,boniato:220,aguacate:50,espinacas:60,aceite de oliva:5",
+  "Merluza en salsa verde con patata;pescado;merluza:220,patata:220,guisantes:60,cebolla:40,aceite de oliva:10",
+  "Chili de pavo con alubias y arroz;;pavo picado:160,judías blancas:60,salsa de tomate:120,pimiento:80,arroz:60,aceite de oliva:5",
+);
+MR.n.push(
+  "Sopa de verduras con huevo cocido;huevo;calabacín:150,zanahoria:80,judías verdes:100,cebolla:50,huevo:120,aceite de oliva:5",
+  "Brochetas de pollo con pimiento y cebolla;;pollo:180,pimiento:120,cebolla:80,calabacín:100,aceite de oliva:10",
+  "Sardinas a la plancha con ensalada de tomate;pescado,gluten;sardinas:180,tomate:150,ensalada:100,pan integral:40,aceite de oliva:5",
+  "Gambas al ajillo con calabacín;marisco,gluten;gambas:200,calabacín:200,aceite de oliva:10,pan integral:40",
+  "Tortilla de champiñones con ensalada;huevo;huevo:180,champiñón:150,ensalada:120,aceite de oliva:10",
+  "Ensalada de quinoa, pollo y pepino;;quinoa:60,pollo:150,pepino:120,tomate:100,aceite de oliva:10",
+  "Lubina a la plancha con espárragos;pescado;lubina:220,espárragos:200,patata:150,aceite de oliva:10",
+  "Pavo al curry con coliflor;;pavo:180,coliflor:200,leche de coco light:80,cebolla:50,arroz:40,aceite de oliva:5",
+  "Crema de calabaza con gambas;marisco,gluten;calabaza:300,gambas:150,cebolla:50,aceite de oliva:10,pan integral:30",
+  "Tofu al horno con verduras;soja;tofu:200,brócoli:150,pimiento:100,salsa de soja:15,arroz:40,aceite de oliva:10",
+);
+MR.s.push(
+  "Tostada de requesón con miel y nueces;gluten,lactosa,frutos secos;pan integral:50,requesón:100,miel:10,nueces:10",
+  "Yogur griego con granola y fresas;lactosa,gluten;yogur griego:200,granola:30,fresas:100",
+  "Batido de kéfir y frutos rojos;lactosa;kéfir:250,arándanos:60,fresas:80",
+  "Tortitas de arroz con atún y tomate;pescado;tortita de arroz:30,atún:80,tomate:60",
+  "Rollitos de pavo con queso fresco y pepino;lactosa;pavo:80,queso fresco:60,pepino:80",
+  "Plátano con almendras;frutos secos;plátano:120,almendras:20",
+);
+MR.r.push(
+  "Queso cottage con nueces;lactosa,frutos secos;queso cottage:150,nueces:15",
+  "Kéfir con chía;lactosa;kéfir:200,chía:10",
+  "Yogur griego con cacao;lactosa;yogur griego:200,cacao puro:8",
 );
 const MEAT = [
     "pollo",

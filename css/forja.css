@@ -251,3 +251,4 @@ nav button.on svg{transform:translateY(-1px) scale(1.06)}
 .ckall li{cursor:pointer;color:var(--mut)}.ckall li b{color:var(--fg)}.ckall li.on b{color:var(--acc)}.ckall li.ok{opacity:.65}
 .msug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.msug .chip{font-size:12px;padding:5px 9px;text-align:left}
 .tdots{display:inline-flex;gap:4px}.tdots i{width:6px;height:6px;border-radius:50%;background:var(--mut,#888);animation:tdot 1s infinite}.tdots i:nth-child(2){animation-delay:.15s}.tdots i:nth-child(3){animation-delay:.3s}@keyframes tdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.exlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exl{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card2);color:var(--fg,inherit);text-decoration:none;font-size:13px;font-weight:600}.exl span{font-size:17px}.exl:active{transform:scale(.97)}

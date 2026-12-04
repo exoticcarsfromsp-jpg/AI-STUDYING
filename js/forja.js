@@ -569,7 +569,7 @@ function pickEx(g, where, n, i, lv) {
   return out;
 }
 const DTN = { omni: "🍗 Omnívora", med: "🫒 Mediterránea", hp: "🥩 Alta en proteína", veg: "🥚 Vegetariana", vgn: "🌱 Vegana", lc: "🥑 Baja en hidratos", ayuno: "⏱️ Ayuno 16:8", eco: "💶 Económica", sg: "🌾 Sin gluten" };
-const STYN = { fb: "Full body", ul: "Torso / Pierna", ppl: "Push / Pull / Legs", bro: "Un músculo por día", glu: "Enfoque glúteo y pierna", def: "Definición con cardio", arn: "Estilo Arnold", sup: "Énfasis tren superior", inf: "Énfasis tren inferior", cal: "Calistenia (parque)", hiit: "Cardio y HIIT", pplul: "PPL + Torso/Pierna (5 días)", sal: "Salud y forma" };
+const STYN = { fb: "Full body", ul: "Torso / Pierna", ppl: "Push / Pull / Legs", bro: "Un músculo por día", glu: "Enfoque glúteo y pierna", def: "Definición con cardio", arn: "Estilo Arnold", sup: "Énfasis tren superior", inf: "Énfasis tren inferior", cal: "Calistenia (parque)", hiit: "Cardio y HIIT", pplul: "PPL + Torso/Pierna (5 días)", sal: "Salud y forma", fza: "Fuerza en básicos", phul: "Potencia + hipertrofia (PHUL)", brh: "Especialización brazos y hombros", esp: "Espalda sana y core", ath: "Atlético y funcional", ton: "Tonificación completa" };
 // Elige el mejor estilo de rutina para la persona y explica por qué
 function recSty(p) {
   const d = p.days, b = p.lv == "b";
@@ -1559,6 +1559,29 @@ function evo(n) {
       : ""
   }<small>Volumen en este ejercicio: ${vol.toLocaleString(LANGS[LANG][2])} kg · En total: ${ses} registros y ${vt.toLocaleString(LANGS[LANG][2])} kg movidos.</small>`;
 }
+// Enlaces externos de cada ejercicio (vídeo, errores, guías e imágenes) y alternativas del mismo grupo
+const enName = (n) => { const r = (window.TRD || []).find((x) => x[0] == n); return (r && r[1]) || n; };
+function exLinks(n) {
+  const q = encodeURIComponent, loc = tr(n), en = enName(n), YT = "https://www.youtube.com/results?search_query=", GO = "https://www.google.com/search?q=";
+  const T = { es: ["técnica correcta", "errores comunes"], en: ["proper form", "common mistakes"], ca: ["tècnica correcta", "errors comuns"], fr: ["bonne technique", "erreurs courantes"], pt: ["técnica correta", "erros comuns"] }[LANG] || ["técnica correcta", "errores comunes"];
+  return [
+    ["▶", "Vídeo de técnica", YT + q(loc + " " + T[0])],
+    ["⚠️", "Errores comunes", YT + q(loc + " " + T[1])],
+    ["⏱", "Vídeo corto (Shorts)", YT + q(en + " #shorts")],
+    ["💪", "Ficha en MuscleWiki", GO + q("site:musclewiki.com " + en)],
+    ["📖", "Guía paso a paso", GO + q(en + " exercise how to guide")],
+    ["🖼", "Imágenes de la postura", GO + q(en + " exercise") + "&tbm=isch"],
+  ].map(([i, t, u]) => `<a class=exl target=_blank rel=noopener href="${u}"><span>${i}</span>${t}</a>`).join("");
+}
+function exAlt(e, j) {
+  const g = eg(e), pool = (G[g] && G[g][U.p.where || "gym"]) || [], my = animOf(e), en = new Set(U.routine[D].ex.map((x) => x.n));
+  const alt = pool.filter((n) => !en.has(n)).sort((a, b) => (animOf({ n: b, g }) == my) - (animOf({ n: a, g }) == my)).slice(0, 6);
+  return alt.length ? `<h2>Alternativas</h2><small class=mut>Si no tienes la máquina o te molesta, cámbialo por uno parecido:</small><div class=chips style="margin-top:8px">${alt.map((n) => `<button class=chip onclick="exSwap(${j},'${n.replace(/'/g, "\\'")}')">⇄ ${esc(n)}</button>`).join("")}</div>` : "";
+}
+function exSwap(j, n) {
+  const e = U.routine[D].ex[j]; if (!e) return;
+  e.n = n; sv(); cm(); app(); toast("Ejercicio cambiado ✓"); setTimeout(() => info(j), 60);
+}
 function info(j) {
   const e = U.routine[D].ex[j],
     g = eg(e),
@@ -1573,12 +1596,14 @@ function info(j) {
 <div class=row style="gap:12px;margin-top:10px;align-items:flex-start"><div style="width:170px;flex:none">${body(zm(), zs.pri, 2)}</div><div style="flex:1;font-size:13px"><b>Músculo principal</b><br>${m[0]}<b style="display:block;margin-top:6px">Secundarios</b>${m[1]}<b style="display:block;margin-top:6px">Recomendado</b>${r.s} series × ${r.r}${r.d != "—" ? "<br>descanso " + r.d : ""}<b style="display:block;margin-top:6px">Dificultad</b><span style="color:var(--acc)">${"★".repeat(Math.max(1, dif(e.n)))}${"☆".repeat(5 - Math.max(1, dif(e.n)))}</span><br><small>Tu rango se ajusta a este ejercicio</small>${k ? `<br><span class=bdg style="--c:${C[k.i]};margin-top:6px">Tu rango: ${R[k.i]}</span>` : ""}</div></div>
 ${acc.length ? `<h2>Accesorios recomendados</h2><div class=accs>${acc.map((a) => `<a class=acc target=_blank rel=noopener href="${ACRT[0][1] + encodeURIComponent(a.s)}"><span>${a.ic}</span><b>${a.n}</b><small>${a.why}</small></a>`).join("")}</div>` : ""}<h2>En qué consiste</h2><p style="margin:0">${ds}</p><h2>Qué deberías notar</h2><p style="margin:0">${fe}</p><h2>Consejo técnico</h2><p style="margin:0">${tp}</p>
 <h2>Tu evolución</h2><div class=card style="margin:0">${evo(e.n)}</div>
-<div class=row style="margin-top:14px;gap:8px"><a class=vid target=_blank rel=noopener href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n + " técnica correcta")}">▶ Vídeo</a>${hasAI() ? `<button class=btn style="width:auto" onclick="aiex(${j})">🤖 Explícamelo a mi nivel</button>` : ""}</div><div id=aiex style="margin-top:10px">${U.exinfo && U.exinfo[e.n] ? `<div class=card>${md(U.exinfo[e.n])}</div>` : ""}</div></div>`;
+<h2>Vídeos y guías</h2><div class=exlinks>${exLinks(e.n)}</div>${exAlt(e, j)}
+<div class=row style="margin-top:14px;gap:8px">${hasAI() ? `<button class=btn style="width:auto" onclick="aiex(${j})">🤖 Explícamelo a mi nivel</button>` : ""}</div><div id=aiex style="margin-top:10px">${U.exinfo && U.exinfo[e.n] ? `<div class=card>${md(U.exinfo[e.n])}</div>` : ""}</div></div>`;
   $("#xm").classList.add("open");
   mount3d(e);
 }
 // Animación 3D según el nombre del ejercicio
 const ANIM = [
+  [/rack pull/i, "pesomuerto"], [/caminar en pino/i, "press_militar"], [/y-raise/i, "elevacion_lateral"], [/rotación externa/i, "face_pull"], [/y-t-w/i, "pajaros"], [/press jm/i, "press_frances"], [/paseo del granjero/i, "encogimientos"], [/rotación en polea/i, "russian_twist"], [/elevación de piernas en espaldera/i, "elevacion_piernas"], [/pull-through/i, "rumano"],
   [/swing de hombros/i, "dominada"], [/handstand|hold de pino/i, "press_militar"], [/face pull|remo al mentón|remo alto|pallof/i, "face_pull"],
   [/pájaros|elevaciones posteriores/i, "pajaros"], [/tríceps|extensión sobre|extensión tras|extensión con|extensión en anillas/i, "extension_triceps"], [/francés/i, "press_frances"],
   [/press.*inclinad|aperturas.*inclinad|flexiones inclinadas|inclinado en smith/i, "banca_inclinada"], [/apertura|cruces|peck|pullover/i, "aperturas"], [/fondos/i, "fondos"],
@@ -1597,7 +1622,7 @@ const ANIM = [
   [/swing|kettlebell/i, "swing"],
 ];
 // Cardio: animación según el aparato
-const ANIMC = [[/bici|spinning|assault/i, "bici"], [/remo/i, "remo_sentado"], [/swing|kettlebell/i, "swing"], [/jumping|tijera|comba|plank jacks/i, "jacks"], [/burpee|jump squat|salto|cajón/i, "sentadilla"], [/escalador|mountain/i, "plancha"]];
+const ANIMC = [[/bear crawl/i, "plancha"], [/skierg/i, "remo_sentado"], [/bici|spinning|assault/i, "bici"], [/remo/i, "remo_sentado"], [/swing|kettlebell/i, "swing"], [/jumping|tijera|comba|plank jacks/i, "jacks"], [/burpee|jump squat|salto|cajón/i, "sentadilla"], [/escalador|mountain/i, "plancha"]];
 const ANIMG = { pecho: "banca", espalda: "remo", pierna: "sentadilla", hombro: "press_militar", brazo: "curl", core: "crunch", glúteo: "hip_thrust", cardio: "correr", gemelo: "gemelos" };
 const animOf = (e) => (eg(e) == "cardio" ? (ANIMC.find(([r]) => r.test(e.n)) || [0, "correr"])[1] : (ANIM.find(([r]) => r.test(e.n)) || [0, ANIMG[eg(e)] || "curl"])[1]);
 let V3 = null;
