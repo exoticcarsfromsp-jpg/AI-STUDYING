@@ -1178,12 +1178,12 @@ const md = (s) =>
     .replace(/\n/g, "<br>");
 function rc() {
   $("#cm").innerHTML = CH.map(
-    (m) => `<div class="m ${m.r}">${m.t ? md(m.t) : '<span class=tdots><i></i><i></i><i></i></span>'}${m.links ? `<div class=msug>${m.links.map(([t, u]) => `<a class=chip target=_blank rel=noopener href="${u}">${t}</a>`).join("")}</div>` : ""}${m.sug && m.sug.length ? `<div class=msug>${m.sug.map((q) => `<button class=chip onclick="send(this.textContent)">${esc(q)}</button>`).join("")}</div>` : ""}</div>`,
+    (m) => `<div class="m ${m.r}">${m.t ? md(m.t) : '<span class=tdots><i></i><i></i><i></i></span>'}${m.links ? `<div class=msug>${m.links.map(([t, u]) => `<a class=chip target=_blank rel=noopener href="${u}">${t}</a>`).join("")}</div>` : ""}${m.sug && m.sug.length ? `<div class=msug>${m.sug.map((q) => `<button class=chip data-q="${esc(q)}" onclick="send(this.dataset.q)">${esc(q)}</button>`).join("")}</div>` : ""}</div>`,
   ).join("");
   $("#cm").scrollTop = 1e9;
   $("#cs").innerHTML = CH.length <= 1
     ? ["¿Cuánta proteína necesito?", "¿Qué me toca hoy?", "¿Cómo pierdo grasa?", "¿Sirve la creatina?", "¿Cuánto tiempo cuezo la pasta?", "Me duele la rodilla"]
-        .map((x) => `<button class=chip onclick="send(this.textContent)">${x}</button>`).join("")
+        .map((x) => `<button class=chip data-q="${x}" onclick="send(this.dataset.q)">${x}</button>`).join("")
     : "";
 }
 function tg() {
@@ -1193,7 +1193,7 @@ function tg() {
       r: "a",
       t: hasAI()
         ? "¡Hola! Soy tu coach. Dime si te duele algo, si quieres cambiar una comida o ejercicio, o pídeme una receta."
-        : "¡Hola" + (U.name ? ", " + U.name.split(" ")[0] : "") + "! 💪 Soy el coach de FORJA. Tengo cientos de respuestas preparadas sobre entrenamiento, dieta, suplementos, cocina y la app. Escríbeme tu duda o toca una sugerencia.",
+        : "¡Hola" + (U.name ? ", " + U.name.split(" ")[0] : "") + "! 💪 Soy el coach de FORJA. Tengo cientos de respuestas preparadas sobre entrenamiento, dieta, suplementos, cocina y la app. Escríbeme tu duda o toca una sugerencia." + (LANG != "es" ? "\n\n" + L("(Por ahora respondo en español.)") : ""),
     });
   rc();
 }

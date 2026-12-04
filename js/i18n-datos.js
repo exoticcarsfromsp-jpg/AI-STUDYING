@@ -625,6 +625,7 @@ window.TRD=[["# años · # cm · # kg","# years · # cm · # kg","# anys · # cm
 ["¿Sirve la creatina?","Does creatine work?","Serveix la creatina?","La créatine est-elle utile ?","A creatina funciona?"],
 ["¿Cuánto tiempo cuezo la pasta?","How long do I cook pasta?","Quant de temps cou la pasta?","Combien de temps cuire les pâtes ?","Quanto tempo cozo a massa?"],
 ["Me duele la rodilla","My knee hurts","Em fa mal el genoll","J'ai mal au genou","Dói-me o joelho"],
+["(Por ahora respondo en español.)","(For now I answer in Spanish.)","(De moment responc en castellà.)","(Pour l’instant, je réponds en espagnol.)","(Por agora respondo em espanhol.)"],
 ["Compara el precio por toma, no por bote.","Compare the price per serving, not per tub.","Compara el preu per presa, no per pot.","Compare le prix par dose, pas par pot.","Compara o preço por toma, não por embalagem."],
 ["Complementos","Gear","Complements","Accessoires","Acessórios"],
 ["Compra al fabricante, en una tienda conocida o en una farmacia: evita vendedores desconocidos de marketplaces.","Buy from the manufacturer, a well-known shop or a pharmacy: avoid unknown marketplace sellers.","Compra al fabricant, en una botiga coneguda o en una farmàcia: evita venedors desconeguts de marketplaces.","Achète chez le fabricant, dans une boutique connue ou en pharmacie : évite les vendeurs inconnus des marketplaces.","Compra ao fabricante, numa loja conhecida ou numa farmácia: evita vendedores desconhecidos de marketplaces."],
