@@ -22,7 +22,7 @@ const P = {
   press_militar: { ground: true, props: ['barra:manos'], a: S({ shF: 40, shA: 40, el: 140 }), b: S({ shF: 172, shA: 12 }) },
   remo: { ground: true, props: ['barra:manos'], a: S({ lean: 60, shF: 60, hipF: 22, kn: 28 }), b: S({ lean: 60, shF: -5, shA: 12, el: 95, hipF: 22, kn: 28 }) },
   remo_sentado: { rx: 0, y: 0.18, props: ['polea:frente-bajo', 'cuerpo:suelo'], a: S({ lean: 20, shF: 70, hipF: 85, kn: 18 }), b: S({ lean: -8, shF: -12, el: 100, hipF: 85, kn: 18 }) },
-  dominada: { lockHands: [0, 2.15, 0], props: ['barra_fija'], a: S({ shF: 172, shA: 22, kn: 35, hipF: 10 }), b: S({ shF: 25, shA: 62, el: 135, kn: 35, hipF: 15, lean: -10 }) },
+  dominada: { lockHands: [0, 2.42, 0], props: ['barra_fija'], a: S({ shF: 172, shA: 22, kn: 35, hipF: 10 }), b: S({ shF: 25, shA: 62, el: 135, kn: 35, hipF: 15, lean: -10 }) },
   jalon: { y: 0.55, props: ['polea:alta', 'asiento'], a: S({ shF: 168, shA: 25, hipF: 90, kn: 90 }), b: S({ shF: 20, shA: 60, el: 130, hipF: 90, kn: 90, lean: -12 }) },
   curl: { ground: true, props: ['peso:manos'], a: S({ shF: 5, el: 5 }), b: S({ shF: 12, el: 140 }), dur: 2.2 },
   extension_triceps: { ground: true, props: ['polea:alta-cerca'], a: S({ lean: 12, shF: 18, el: 110 }), b: S({ lean: 12, shF: 2, el: 2 }) },
@@ -31,11 +31,11 @@ const P = {
   pajaros: { ground: true, props: ['mancuernas'], a: S({ lean: 75, shF: 75, hipF: 20, kn: 25, el: 15 }), b: S({ lean: 75, shF: 75, shA: 80, el: 15, hipF: 20, kn: 25 }) },
   face_pull: { ground: true, props: ['polea:frente-alto'], a: S({ shF: 85, el: 5 }), b: S({ shF: 85, shA: 70, el: 125 }) },
   aperturas: { rx: -90, y: 0.62, props: ['mancuernas', 'banco:plano'], a: S({ shF: 90, shA: 8, el: 15, hipF: -30, kn: 75 }), b: S({ shF: 90, shA: 82, el: 22, hipF: -30, kn: 75 }) },
-  flexion: { lockHands: [0, 0.02, 0.0], props: [], a: S({ rx: 72, shF: 78, shA: 6 }), b: S({ rx: 86, shF: 22, shA: 40, el: 95 }) },
+  flexion: { props: [], a: S({ rx: 70, shF: 78, shA: 6 }), b: S({ rx: 79, shF: 22, shA: 40, el: 95 }) },
   fondos: { lockHands: [0, 1.25, 0], props: ['paralelas'], a: S({ shF: 0, shA: 12, kn: 70, hipF: 20, lean: 8 }), b: S({ shF: -55, shA: 15, el: 100, kn: 70, hipF: 30, lean: 28 }) },
-  plancha: { y: 0.22, props: [], a: S({ rx: 90, shF: 90, el: 90 }), b: S({ rx: 88, shF: 90, el: 90 }), dur: 3 },
+  plancha: { props: [], a: S({ rx: 77, shF: 88, el: 92 }), b: S({ rx: 76, shF: 90, el: 92, lean: -2 }), dur: 3.2 },
   crunch: { rx: -90, y: 0.12, props: [], a: S({ shF: 150, shA: 40, el: 140, hipF: 55, kn: 105 }), b: S({ lean: 38, shF: 150, shA: 40, el: 140, hipF: 55, kn: 105 }) },
-  elevacion_piernas: { lockHands: [0, 2.15, 0], props: ['barra_fija'], a: S({ shF: 172, shA: 22 }), b: S({ shF: 172, shA: 22, hipF: 100, kn: 15 }) },
+  elevacion_piernas: { lockHands: [0, 2.42, 0], props: ['barra_fija'], a: S({ shF: 172, shA: 22 }), b: S({ shF: 172, shA: 22, hipF: 100, kn: 15 }) },
   prensa: { rx: -50, y: 0.55, props: ['plataforma', 'asiento:reclinado'], a: S({ hipF: 125, kn: 115, shA: 30 }), b: S({ hipF: 70, kn: 8, shA: 30 }) },
   extension_cuadriceps: { y: 0.62, props: ['asiento', 'rodillo:tobillos'], a: S({ hipF: 90, kn: 90, shA: 25 }), b: S({ hipF: 90, kn: 5, shA: 25 }) },
   curl_femoral: { rx: 90, y: 0.72, props: ['banco:plano-prono', 'rodillo:tobillos'], a: S({ shF: 150, el: 70 }), b: S({ shF: 150, el: 70, kn: 115 }) },
@@ -47,7 +47,7 @@ const P = {
   encogimientos: { ground: true, props: ['mancuernas'], a: S({ sy: 0 }), b: S({ sy: 0.07 }), dur: 1.6 },
   hiperextension: { rx: 45, y: 0.74, props: ['banco:romano'], a: S({ lean: 60, shF: 30, shA: 70, el: 130 }), b: S({ lean: 0, shF: 30, shA: 70, el: 130 }) },
   swing: { ground: true, props: ['kettlebell'], a: S({ lean: 60, shF: 50, hipF: 55, kn: 30, hipA: 12 }), b: S({ shF: 90, hipA: 12 }), dur: 1.4 },
-  correr: { ground: true, props: [], a: S({ hipF: 55, kn: 80, hipF_r: -20, kn_r: 35, shF_l: -35, shF_r: 45, el: 85, lean: 8 }), b: S({ hipF: -20, kn: 35, hipF_r: 55, kn_r: 80, shF_l: 45, shF_r: -35, el: 85, lean: 8 }), dur: .9 },
+  correr: { ground: true, props: ['cinta'], a: S({ hipF: 55, kn: 80, hipF_r: -20, kn_r: 35, shF_l: -35, shF_r: 45, el: 85, lean: 8 }), b: S({ hipF: -20, kn: 35, hipF_r: 55, kn_r: 80, shF_l: 45, shF_r: -35, el: 85, lean: 8 }), dur: .9 },
   bici: { y: 0.86, props: ['bici'], a: S({ lean: 28, shF: 70, el: 25, hipF: 95, kn: 110, hipF_r: 45, kn_r: 50 }), b: S({ lean: 28, shF: 70, el: 25, hipF: 45, kn: 50, hipF_r: 95, kn_r: 110 }), dur: 1.0 },
   jacks: { ground: true, props: [], a: S({ shA: 10, hipA: 3 }), b: S({ shA: 165, hipA: 18, lift: 1 }), dur: 1.0 },
   russian_twist: { y: 0.16, props: ['peso:centro'], a: S({ lean: -38, twist: 40, shF: 75, shA: 20, el: 70, hipF: 72, kn: 85 }), b: S({ lean: -38, twist: -40, shF: 75, shA: 20, el: 70, hipF: 72, kn: 85 }), dur: 1.8 },
@@ -61,6 +61,19 @@ const MUSC_PARTES = {
 };
 const HI = 0xff5a1f, HI2 = 0xffb547, PIEL = 0xc3c9d1;
 
+// ───────────── Motor de movimiento ─────────────
+// Tempo real: la fase excéntrica (bajar, estirar) es más lenta que la concéntrica (subir, contraer).
+// En estos patrones el paso a→b es la excéntrica; en los cíclicos el movimiento es continuo.
+const ECC = new Set(['sentadilla', 'rumano', 'banca', 'banca_inclinada', 'aperturas', 'press_frances', 'flexion', 'fondos', 'zancada']);
+const CICL = new Set(['correr', 'bici', 'jacks', 'russian_twist', 'swing', 'plancha']);
+// Pies que no se despegan del suelo (IK de piernas) y manos que agarran algo (dedos cerrados)
+const PIES_FIJOS = new Set(['sentadilla', 'pesomuerto', 'rumano', 'press_militar', 'remo', 'curl', 'extension_triceps', 'elevacion_lateral', 'pajaros', 'face_pull', 'zancada', 'hip_thrust', 'encogimientos', 'swing', 'flexion', 'plancha']);
+const REPS_SERIE = 8, DESCANSO = 2.6;
+// Rigidez de cada grupo de articulaciones: lo proximal guía y lo distal le sigue con un pequeño retraso
+const RIGIDEZ = { rx: 13, y: 13, z: 13, lean: 12, twist: 12, hipF: 15, hipF_r: 15, kn: 15, kn_r: 15, hipA: 15, ank: 17, shF: 11, shF_l: 11, shF_r: 11, shA: 11, el: 9, sy: 10 };
+const minJerk = (x) => x * x * x * (10 + x * (-15 + 6 * x)); // perfil de velocidad de un movimiento humano
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
+
 export class ExerciseViewer {
   constructor(container, ej) {
     this.container = container;
@@ -71,6 +84,12 @@ export class ExerciseViewer {
     this.speed = 1;
     this.playing = true;
     this.t = 0;
+    this.pat = { ...this.pat, nombre: ej.pat };
+    const d = CICL.has(ej.pat) ? (this.pat.dur || 2.4) : (this.pat.dur || 2.6) * 1.3;
+    this.tempo = CICL.has(ej.pat) ? { ab: d / 2, hb: 0, ba: d / 2, ha: 0, cicl: true }
+      : ECC.has(ej.pat) ? { ab: d * .52, hb: d * .08, ba: d * .32, ha: d * .08, ecc: 'ab' }
+      : { ab: d * .32, hb: d * .1, ba: d * .5, ha: d * .08, ecc: 'ba' };
+    this.ps = {}; // estado de los muelles de cada articulación
     this.init();
   }
 
@@ -114,7 +133,7 @@ export class ExerciseViewer {
     this.buildBody();
     this.buildProps();
     this.highlight();
-    this.ready = this.loadPro(this.ej.model || 'assets/3d/Xbot.glb').catch((e) => console.warn('Modelo 3D no disponible', e)).then(() => { if (!this._disposed) this.frame(); });
+    this.ready = this.loadPro(this.ej.model || 'assets/3d/Xbot.glb').catch((e) => console.warn('Modelo 3D no disponible', e)).then(() => { if (this._disposed) return; if (this.xbot && !this.mixer) this.anclar(); this.frame(); });
     if (this.props.respaldo) {
       this.pose(this.pat.b);
       const v = new THREE.Vector3(); this.torsoBarMount.getWorldPosition(v);
@@ -133,7 +152,7 @@ export class ExerciseViewer {
       this._raf = requestAnimationFrame(loop);
       const dt = Math.min(this.clock.getDelta(), 0.05);
       if (this.playing) this.t += dt * this.speed;
-      this.update();
+      this.update(this.playing ? dt * this.speed : 0);
       controls.update();
       renderer.render(scene, cam);
     };
@@ -263,8 +282,8 @@ export class ExerciseViewer {
       if (tipo === 'barra_fija' || tipo === 'paralelas') {
         const g = new THREE.Group();
         if (tipo === 'barra_fija') {
-          const bar = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.6, 10), metal); bar.rotation.z = Math.PI / 2; bar.position.set(0, 2.2, 0); g.add(bar);
-          for (const s of [-1, 1]) { const up = new THREE.Mesh(new THREE.BoxGeometry(.07, 2.4, .07), frame); up.position.set(s * .8, 1.2, 0); g.add(up); }
+          const bar = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.6, 10), metal); bar.rotation.z = Math.PI / 2; bar.position.set(0, 2.45, 0); g.add(bar);
+          for (const s of [-1, 1]) { const up = new THREE.Mesh(new THREE.BoxGeometry(.07, 2.6, .07), frame); up.position.set(s * .8, 1.3, 0); g.add(up); }
         } else {
           for (const s of [-1, 1]) {
             const bar = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.0, 10), metal); bar.rotation.x = Math.PI / 2; bar.position.set(s * .27, 1.2, 0); g.add(bar);
@@ -302,6 +321,25 @@ export class ExerciseViewer {
         const p = new THREE.Mesh(new THREE.BoxGeometry(.7, .7, .06), frame); this.scene.add(addShadow(p)); this.props.plataforma = p;
       }
       if (tipo === 'cuerpo') { /* sentado en el suelo */ }
+      if (tipo === 'cinta') {
+        // Cinta de correr: base, banda con listones, barandillas y consola
+        const g = new THREE.Group(), belt = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: .95 });
+        const base = new THREE.Mesh(new THREE.BoxGeometry(.8, .12, 2.0), frame); base.position.set(0, .07, 0); g.add(base);
+        const band = new THREE.Mesh(new THREE.BoxGeometry(.56, .02, 1.9), belt); band.position.set(0, .14, 0); g.add(band);
+        for (const s of [-1, 1]) {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(.1, .035, 1.95), pad); rail.position.set(s * .33, .145, 0); g.add(rail);
+          const up = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.15, .05), frame); up.position.set(s * .36, .7, .88); up.rotation.x = -.12; g.add(up);
+          const hand = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .5, 10), metal); hand.rotation.x = Math.PI / 2; hand.position.set(s * .36, 1.12, .7); g.add(hand);
+        }
+        const con = new THREE.Mesh(new THREE.BoxGeometry(.72, .3, .08), pad); con.position.set(0, 1.3, .95); con.rotation.x = -.5; g.add(con);
+        const scr = new THREE.Mesh(new THREE.PlaneGeometry(.4, .16), new THREE.MeshStandardMaterial({ color: 0x0b1a24, emissive: 0x4fd1ff, emissiveIntensity: .35 }));
+        scr.position.set(0, 1.315, .905); scr.rotation.x = -.5 + Math.PI; scr.rotation.y = Math.PI; g.add(scr);
+        // listones de la banda que se desplazan al correr
+        const lis = new THREE.Group();
+        for (let i = 0; i < 14; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(.54, .004, .03), new THREE.MeshStandardMaterial({ color: 0x23272e })); l.position.set(0, .152, -.9 + i * .135); lis.add(l); }
+        g.add(lis); this.props.cinta = lis;
+        this.scene.add(addShadow(g));
+      }
       if (tipo === 'bici') {
         const g = new THREE.Group();
         const base = new THREE.Mesh(new THREE.BoxGeometry(.2, .06, 1.0), frame); base.position.set(0, .03, .1); g.add(base);
@@ -337,6 +375,7 @@ export class ExerciseViewer {
     this.rest = new Map();
     for (const n in B) { const q = new THREE.Quaternion(); B[n].getWorldQuaternion(q); this.rest.set(n, { local: B[n].quaternion.clone(), world: q }); }
     // Color por zonas musculares usando pesos de piel y normales en la pose de reposo
+    this.musc = [];
     model.traverse((o) => {
       if (!o.isSkinnedMesh) return;
       o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
@@ -344,7 +383,7 @@ export class ExerciseViewer {
       const geo = o.geometry, pos = geo.attributes.position, nor = geo.attributes.normal, si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight;
       const bones = o.skeleton.bones.map((b) => b.name.replace('mixamorig', ''));
       const cols = new Float32Array(pos.count * 3), v = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3().getNormalMatrix(o.matrixWorld);
-      const pri = new Set(this.ej.pri), sec = new Set(this.ej.sec);
+      const pri = new Set(this.ej.pri), sec = new Set(this.ej.sec), iPri = [], iSec = [];
       const base = new THREE.Color(PIEL), c1 = new THREE.Color(HI), c2 = new THREE.Color(HI2);
       for (let i = 0; i < pos.count; i++) {
         let bi = 0, bw = -1;
@@ -353,45 +392,108 @@ export class ExerciseViewer {
         const z = zonaXbot(bones[bi] || '', v, n);
         const c = pri.has(z) ? c1 : sec.has(z) ? c2 : base;
         cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
+        if (pri.has(z)) iPri.push(i); else if (sec.has(z)) iSec.push(i);
       }
       geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+      this.musc.push({ attr: geo.attributes.color, iPri, iSec });
       o.material = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .15, roughness: .45 });
     });
     // El esqueleto guía deja de verse
     this.root.traverse((o) => { if (o.isMesh) o.visible = false; });
     this.xbot = model;
     this.armature = model.getObjectByName('Armature') || model.children[0];
+    // Carrera: captura de movimiento real (Mixamo) en lugar de la pose calculada
+    const run = this.pat.nombre === 'correr' && g.animations.find((a) => a.name === 'run');
+    if (run) {
+      this.mixer = new THREE.AnimationMixer(model);
+      this.mixer.clipAction(run).play();
+      this.clipDur = run.duration;
+    }
+    // Dedos: 3 falanges × 5 dedos por mano. Cierran el puño al agarrar barra, mancuerna o polea.
+    const pr = this.props, agarra = pr.barra || pr.db || pr.kb || pr.centro || (pr.polea && !pr.polea.pie) || /barra_fija|paralelas/.test(this.pat.props.join());
+    this.cierre = this.pat.nombre === 'flexion' || this.pat.nombre === 'plancha' ? .08 : agarra ? 1 : .3;
+    this.dedos = [];
+    for (const [S, s] of [['Left', 1], ['Right', -1]]) for (const f of ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky']) for (const k of [1, 2, 3]) {
+      const b = B[S + 'Hand' + f + k]; if (!b) continue;
+      const pulgar = f === 'Thumb';
+      // eje de flexión en el espacio del mundo en pose T (palma hacia abajo); el pulgar se cierra hacia la palma
+      const ax = pulgar ? new THREE.Vector3(.35 * s, .25, -.9 * s).normalize() : new THREE.Vector3(0, 0, -s);
+      const W = this.rest.get(S + 'Hand' + f + k).world;
+      const local = ax.clone().applyQuaternion(W.clone().invert()); // eje en el espacio local del hueso
+      const max = pulgar ? [0, 38, 42, 30][k] : f === 'Index' ? [0, 72, 88, 62][k] : [0, 80, 92, 64][k];
+      this.dedos.push({ b, local, max: D(max), rest: this.rest.get(S + 'Hand' + f + k).local });
+    }
   }
 
-  // Copia la postura del esqueleto guía al modelo
-  retarget() {
-    const B = this.B, rest = this.rest, tmpQ = new THREE.Quaternion(), pq = new THREE.Quaternion();
-    const setWorld = (name, wq) => {
-      const b = B[name]; b.parent.getWorldQuaternion(pq);
-      b.quaternion.copy(pq.invert().multiply(wq)); b.updateMatrixWorld(true);
-    };
+  // Copia la postura del esqueleto guía al modelo (51 articulaciones) y corrige con IK
+  setWorld(name, wq) {
+    const b = this.B[name]; b.parent.getWorldQuaternion(_q2);
+    b.quaternion.copy(_q2.invert().multiply(wq)); b.updateMatrixWorld(true);
+  }
+  rotWorld(name, axis, ang) {
+    if (!ang) return;
+    this.B[name].getWorldQuaternion(_q1);
+    this.setWorld(name, new THREE.Quaternion().setFromAxisAngle(axis, ang).multiply(_q1));
+  }
+  // Gira un hueso para que el punto «from» (que cuelga de él) apunte hacia «to»
+  aimAt(name, from, to) {
+    const o = this.B[name].getWorldPosition(new THREE.Vector3());
+    const a = from.clone().sub(o).normalize(), b = to.clone().sub(o).normalize();
+    if (a.lengthSq() < 1e-8 || b.lengthSq() < 1e-8) return;
+    this.B[name].getWorldQuaternion(_q1);
+    this.setWorld(name, new THREE.Quaternion().setFromUnitVectors(a, b).multiply(_q1));
+  }
+  // IK analítica de dos huesos (hombro-codo-mano o cadera-rodilla-tobillo) con vector polar
+  ik2(up, lo, end, t, pole) {
+    const B = this.B, a = B[up].getWorldPosition(new THREE.Vector3()), b = B[lo].getWorldPosition(new THREE.Vector3()), c = end();
+    const l1 = a.distanceTo(b), l2 = b.distanceTo(c);
+    const at = t.clone().sub(a), d = THREE.MathUtils.clamp(at.length(), Math.abs(l1 - l2) + 1e-3, (l1 + l2) * .9995);
+    const dir = at.normalize();
+    const x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+    const p = pole.clone().addScaledVector(dir, -pole.dot(dir));
+    if (p.lengthSq() < 1e-8) p.set(0, 0, 1).addScaledVector(dir, -dir.z);
+    p.normalize();
+    const elbow = a.clone().addScaledVector(dir, x).addScaledVector(p, h);
+    this.aimAt(up, b, elbow);
+    this.aimAt(lo, end(), a.clone().addScaledVector(dir, d));
+  }
+  retarget(p = {}) {
+    const B = this.B, rest = this.rest, g = (k, d = 0) => p[k] ?? d;
     const rootQ = new THREE.Quaternion(); this.root.getWorldQuaternion(rootQ);
     const torsoQ = this.torso.quaternion.clone();
     const I = new THREE.Quaternion();
-    // Cadera y columna
     for (const n in B) B[n].quaternion.copy(rest.get(n).local);
-    setWorld('Hips', rootQ.clone().multiply(rest.get('Hips').world));
-    const spine = [['Spine', 1 / 3], ['Spine1', 2 / 3], ['Spine2', 1]];
-    for (const [n, k] of spine) setWorld(n, rootQ.clone().multiply(I.clone().slerp(torsoQ, k)).multiply(rest.get(n).world));
-    for (const n of ['Neck', 'Head', 'LeftShoulder', 'RightShoulder']) setWorld(n, rootQ.clone().multiply(torsoQ).multiply(rest.get(n).world));
-    // Posición de la cadera = pelvis del esqueleto guía
-    const hp = new THREE.Vector3(); this.root.getWorldPosition(hp);
-    const off = new THREE.Vector3(0, .03, 0).applyQuaternion(rootQ); hp.add(off);
-    B.Hips.position.copy(B.Hips.parent.worldToLocal(hp)); B.Hips.updateMatrixWorld(true);
-    // Extremidades: apuntar cada hueso hacia la articulación del guía
+    this.setWorld('Hips', rootQ.clone().multiply(rest.get('Hips').world));
+    // Columna repartida en tres vértebras (lumbar 30 %, dorsal baja 35 %, dorsal alta 35 %)
+    for (const [n, k] of [['Spine', .3], ['Spine1', .65], ['Spine2', 1]]) this.setWorld(n, rootQ.clone().multiply(I.clone().slerp(torsoQ, k)).multiply(rest.get(n).world));
+    const tq = rootQ.clone().multiply(torsoQ);
+    const X = new THREE.Vector3(1, 0, 0).applyQuaternion(tq), Y = new THREE.Vector3(0, 1, 0).applyQuaternion(tq), Z = new THREE.Vector3(0, 0, 1).applyQuaternion(tq);
+    // Respiración: el pecho se expande y las clavículas suben un poco
+    const br = this.breath || 0;
+    this.rotWorld('Spine2', X, -D(1.6) * br);
+    for (const n of ['Neck', 'Head', 'LeftShoulder', 'RightShoulder']) this.setWorld(n, tq.clone().multiply(rest.get(n).world));
+    // Cabeza: la mirada se mantiene al frente aunque el torso se incline
+    const rx = g('rx', this.pat.rx || 0), lean = g('lean');
+    const comp = Math.abs(rx) < 40 ? THREE.MathUtils.clamp(lean + rx, -25, 70) * .55 : rx > 40 ? -14 : 6;
+    this.rotWorld('Neck', X, -D(comp * .4));
+    this.rotWorld('Head', X, -D(comp * .6));
+    this.rotWorld('Head', Y, D(1.6) * Math.sin(this.t * .55) * (this.descanso ? 3 : 1));
+    // Cintura escapular: las clavículas acompañan al brazo (ritmo escapulohumeral), se encogen y se retraen al remar
+    for (const [S, s] of [['Left', 1], ['Right', -1]]) {
+      const sf = g('shF_' + (s > 0 ? 'l' : 'r'), g('shF')), sa = g('shA');
+      const elev = THREE.MathUtils.clamp((Math.max(sf, sa) - 75) / 95, 0, 1) * 16 + g('sy') / .07 * 26 + br * 1.4;
+      const retr = g('el') > 60 && sf < 25 && sa < 75 ? 11 : sf > 70 && sf < 120 && this.pat.rx < -40 ? -6 : 0;
+      this.rotWorld(S + 'Shoulder', Z, s * D(elev));
+      this.rotWorld(S + 'Shoulder', Y, s * D(retr));
+    }
+    // Extremidades: cada hueso apunta hacia la articulación del guía
     const aim = (bone, child, from, to) => {
       const a = new THREE.Vector3(), b = new THREE.Vector3(), f = new THREE.Vector3(), t = new THREE.Vector3();
       B[bone].getWorldPosition(a); B[child].getWorldPosition(b); from.getWorldPosition(f); to.getWorldPosition(t);
       const cur = b.sub(a).normalize(), want = t.sub(f).normalize();
       if (cur.lengthSq() < 1e-8 || want.lengthSq() < 1e-8) return;
-      tmpQ.setFromUnitVectors(cur, want);
-      const wq = new THREE.Quaternion(); B[bone].getWorldQuaternion(wq);
-      setWorld(bone, tmpQ.multiply(wq));
+      B[bone].getWorldQuaternion(_q1);
+      this.setWorld(bone, new THREE.Quaternion().setFromUnitVectors(cur, want).multiply(_q1));
     };
     for (const [S, s] of [['Left', 'L'], ['Right', 'R']]) {
       aim(S + 'Arm', S + 'ForeArm', this.sh[s], this.el[s]);
@@ -400,17 +502,96 @@ export class ExerciseViewer {
       aim(S + 'Leg', S + 'Foot', this.kn[s], this.ank[s]);
       aim(S + 'Foot', S + 'ToeBase', this.ank[s], this.toe[s].toe);
     }
-    // Corrección final: pies en el suelo / manos en la barra con las medidas reales del modelo
+    // Dedos: cierre progresivo, falange a falange
+    if (this.dedos) for (const f of this.dedos) f.b.quaternion.copy(f.rest).multiply(_q1.setFromAxisAngle(f.local, f.max * this.cierre));
     const v = new THREE.Vector3();
+    // Apoyo: pies en el suelo, puntas fijas o manos en la barra
     if (this.pat.ground) {
       let minY = Infinity;
       for (const S of ['Left', 'Right']) for (const n of (this.pat.toes ? ['ToeBase', 'Toe_End'] : ['Foot', 'ToeBase', 'Toe_End'])) { B[S + n].getWorldPosition(v); minY = Math.min(minY, v.y - (n === 'Foot' ? .075 : .02)); }
       this.shift(new THREE.Vector3(0, -minY, 0));
+      // el centro de masas se reparte sobre los pies anclados (sin desplazar el cuerpo en vertical)
+      if (this.anc?.pies) {
+        const m = B.LeftFoot.getWorldPosition(new THREE.Vector3()).add(B.RightFoot.getWorldPosition(v)).multiplyScalar(.5);
+        const a = this.anc.pies.Left.pos.clone().add(this.anc.pies.Right.pos).multiplyScalar(.5);
+        this.shift(a.sub(m).setY(0));
+      }
     }
-    if (this.pat.lockHands) {
-      const m = this.gripMid();
-      this.shift(new THREE.Vector3(...this.pat.lockHands).sub(m));
+    if (this.anc?.puntas) {
+      const m = B.LeftToe_End.getWorldPosition(new THREE.Vector3()).add(B.RightToe_End.getWorldPosition(v)).multiplyScalar(.5);
+      this.shift(this.anc.puntas.clone().sub(m));
     }
+    if (this.pat.lockHands) this.shift(new THREE.Vector3(...this.pat.lockHands).sub(this.gripMid()));
+    if (!this.anc) return;
+    // IK de piernas: los pies no patinan
+    if (this.anc.pies) for (const [S, s] of [['Left', 1], ['Right', -1]]) {
+      const f = this.anc.pies[S]; if (!f) continue;
+      const knee = B[S + 'Leg'].getWorldPosition(new THREE.Vector3()).sub(B[S + 'UpLeg'].getWorldPosition(v));
+      this.ik2(S + 'UpLeg', S + 'Leg', () => B[S + 'Foot'].getWorldPosition(new THREE.Vector3()), f.pos, knee.add(Z.clone().multiplyScalar(.15)));
+      this.setWorld(S + 'Foot', f.q);
+    }
+    // IK de brazos: las manos agarran la barra o se apoyan en el suelo
+    const manos = this.manos?.(); if (manos) for (const [S, s] of [['Left', 1], ['Right', -1]]) {
+      const m = manos[S]; if (!m) continue;
+      this.ik2(S + 'Arm', S + 'ForeArm', () => this.grip(S === 'Left' ? 'L' : 'R'), m.pos, m.pole(s, { X, Y, Z }));
+      if (m.q) this.setWorld(S + 'Hand', m.q);
+    }
+  }
+  // Puntos de apoyo fijos medidos en la posición inicial del ejercicio
+  anclar() {
+    const pat = this.pat, n = pat.nombre, B = this.B;
+    this.anc = null; this.pose(pat.a); this.retarget(pat.a);
+    const anc = {};
+    if (n === 'flexion' || n === 'plancha') anc.puntas = B.LeftToe_End.getWorldPosition(new THREE.Vector3()).add(B.RightToe_End.getWorldPosition(new THREE.Vector3())).multiplyScalar(.5).setY(.012);
+    if (PIES_FIJOS.has(n) && n !== 'flexion' && n !== 'plancha') {
+      anc.pies = {};
+      for (const S of ['Left', 'Right']) anc.pies[S] = { pos: B[S + 'Foot'].getWorldPosition(new THREE.Vector3()), q: B[S + 'Foot'].getWorldQuaternion(new THREE.Quaternion()) };
+    }
+    const rW = (S) => this.rest.get(S + 'Hand').world;
+    const Ry = (a) => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), D(a)), Rz = (a) => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), D(a));
+    if (n === 'flexion') {
+      // manos planas en el suelo, dedos hacia delante y un poco hacia fuera
+      const hm = {};
+      for (const [S, s] of [['Left', 1], ['Right', -1]]) {
+        const pos = this.grip(S === 'Left' ? 'L' : 'R').setY(.035); pos.x = s * .3;
+        hm[S] = { pos, q: Ry(-s * 75).multiply(rW(S)), pole: (s, { Y }) => Y.clone().negate().add(new THREE.Vector3(s * .7, 0, 0)) };
+      }
+      this.manos = () => hm;
+    }
+    const barX = (S, s, w, y, z) => new THREE.Vector3(s * w, y, z);
+    if (pat.lockHands) {
+      const [x, y, z] = pat.lockHands, w = n === 'fondos' ? .27 : .36;
+      const colgado = y > 2;
+      this.manos = () => {
+        const o = {};
+        for (const [S, s] of [['Left', 1], ['Right', -1]]) o[S] = {
+          pos: barX(S, s, w, y, z),
+          q: colgado ? Ry(-s * 90).multiply(Rz(s * 90)).multiply(rW(S)) : null,
+          pole: colgado ? (s) => new THREE.Vector3(s, -.25, .25) : (s, { Z, Y }) => Z.clone().negate().addScaledVector(Y, -.4).add(new THREE.Vector3(s * .25, 0, 0)),
+        };
+        return o;
+      };
+    }
+    if (pat.props.includes('barra:espalda') && this.props.barra?.modo === 'espalda') {
+      this.manos = () => {
+        const c = this.barraEspalda(new THREE.Vector3()), o = {};
+        for (const [S, s] of [['Left', 1], ['Right', -1]]) o[S] = { pos: c.clone().add(new THREE.Vector3(s * .43, .01, .01)), pole: (s, { Y, Z }) => Y.clone().negate().addScaledVector(Z, -.45).add(new THREE.Vector3(s * .2, 0, 0)) };
+        return o;
+      };
+    }
+    if (pat.props.includes('barra:cadera') && this.props.barra) {
+      this.manos = () => {
+        const c = B.Hips.getWorldPosition(new THREE.Vector3()); c.y += .14; const o = {};
+        for (const [S, s] of [['Left', 1], ['Right', -1]]) o[S] = { pos: c.clone().add(new THREE.Vector3(s * .36, .02, 0)), pole: (s) => new THREE.Vector3(s, -.6, 0) };
+        return o;
+      };
+    }
+    this.anc = anc;
+  }
+  barraEspalda(out) {
+    this.B.Neck.getWorldPosition(out);
+    this.B.Spine2.getWorldQuaternion(_q1);
+    return out.add(new THREE.Vector3(0, -.02, -.1).applyQuaternion(_q1));
   }
   shift(d) {
     const B = this.B, w = new THREE.Vector3(); B.Hips.getWorldPosition(w); w.add(d);
@@ -471,26 +652,120 @@ export class ExerciseViewer {
     }
   }
 
-  update() {
-    const dur = (this.pat.dur || 2.4);
-    const ph = (this.t % dur) / dur;          // 0..1
-    // ida-vuelta con pausa en los extremos
-    let k = ph < .5 ? ph * 2 : (1 - ph) * 2;
-    k = Math.min(1, Math.max(0, (k - .1) / .8));
-    k = k * k * (3 - 2 * k);
-    const A = this.pat.a, B = this.pat.b;
-    const keys = new Set([...Object.keys(A), ...Object.keys(B)]);
-    const p = {};
-    for (const key of keys) {
-      const def = key === 'rx' ? (this.pat.rx || 0) : key === 'y' ? (this.pat.y ?? 0.96) : 0;
-      p[key] = (A[key] ?? def) + ((B[key] ?? def) - (A[key] ?? def)) * k;
+  // Duración de cada repetición: las últimas de la serie salen más lentas por la fatiga
+  repLen(r = 1) {
+    const T = this.tempo, f = 1 + .07 * Math.max(0, r - 5);
+    return T.ab * (T.ecc === 'ba' ? f : 1) + T.hb + T.ba * (T.ecc === 'ab' ? f : 1) + T.ha;
+  }
+  cycle() {
+    if (this.tempo.cicl) return this.tempo.ab + this.tempo.ba;
+    let s = DESCANSO; for (let r = 1; r <= REPS_SERIE; r++) s += this.repLen(r); return s;
+  }
+  // Dónde estamos en la serie: k = 0 (posición a) … 1 (posición b), fase y repetición
+  timeline(t) {
+    const T = this.tempo;
+    if (this.mixer) { const c = this.clipDur; return { k: 0, rep: Math.floor(t / c) + 1, fase: 'ciclo', serie: 1 }; }
+    if (T.cicl) {
+      const c = T.ab + T.ba, ph = (t % c) / c;
+      return { k: (1 - Math.cos(ph * Math.PI * 2)) / 2, rep: Math.floor(t / c) + 1, fase: 'ciclo', serie: 1 };
     }
-    this.pose(p);
-    if (this.xbot) this.retarget();
-    const rep = Math.floor(this.t / dur) + 1;
-    if (this.repEl && rep !== this._rep) { this._rep = rep; this.repEl.innerHTML = `<b>${rep}</b><span>rep</span>`; }
+    const set = this.cycle(), serie = Math.floor(t / set) + 1;
+    let x = t % set;
+    for (let r = 1; r <= REPS_SERIE; r++) {
+      const f = 1 + .07 * Math.max(0, r - 5), ab = T.ab * (T.ecc === 'ba' ? f : 1), ba = T.ba * (T.ecc === 'ab' ? f : 1);
+      const L = ab + T.hb + ba + T.ha;
+      if (x >= L) { x -= L; continue; }
+      if (x < ab) return { k: minJerk(x / ab), rep: r, fase: T.ecc === 'ab' ? 'ecc' : 'con', serie };
+      x -= ab; if (x < T.hb) return { k: 1, rep: r, fase: 'pausa', serie };
+      x -= T.hb; if (x < ba) return { k: 1 - minJerk(x / ba), rep: r, fase: T.ecc === 'ba' ? 'ecc' : 'con', serie };
+      return { k: 0, rep: r, fase: 'pausa', serie };
+    }
+    return { k: 0, rep: REPS_SERIE, fase: 'descanso', serie };
+  }
+  // Postura intermedia entre a (k = 0) y b (k = 1); lo que no se indica vale su valor neutro
+  poseAt(k) {
+    const A = this.pat.a, Bp = this.pat.b, p = {};
+    for (const key of new Set([...Object.keys(A), ...Object.keys(Bp)])) {
+      const def = key === 'rx' ? (this.pat.rx || 0) : key === 'y' ? (this.pat.y ?? 0.96) : 0;
+      p[key] = (A[key] ?? def) + ((Bp[key] ?? def) - (A[key] ?? def)) * k;
+    }
+    return p;
+  }
+  update(dt = 0) {
+    const tl = this.timeline(this.t);
+    this.descanso = tl.fase === 'descanso';
+    // Respiración: espira al hacer fuerza, más profunda en el descanso
+    this.breath = Math.sin(this.t * (this.descanso ? 3.4 : 1.9)) * (this.descanso ? 1 : .45);
+    if (this.mixer) {
+      this.mixer.setTime(this.t % this.clipDur);
+      this.xbot.position.y = this.props.cinta ? .155 : 0;
+      this.xbot.updateMatrixWorld(true);
+      if (this.props.cinta) this.props.cinta.children.forEach((l, i) => { l.position.z = ((-.9 + i * .135 - this.t * 2.6) % 1.89 + 1.89) % 1.89 - .945; });
+    } else {
+      const p = this.poseAt(tl.k);
+      // Balanceo mínimo de pie (nadie está perfectamente quieto)
+      if (this.pat.ground) p.twist = (p.twist || 0) + Math.sin(this.t * .7) * .8;
+      // Muelles críticamente amortiguados por articulación: movimiento fluido, sin saltos
+      let q = p;
+      if (!this._snap) {
+        q = {};
+        const n = Math.ceil(dt / .008), h = dt / n;
+        for (const key in p) {
+          const s = this.ps[key] || (this.ps[key] = { x: p[key], v: 0 }), w = RIGIDEZ[key] || 12;
+          for (let i = 0; i < n; i++) { s.v += (w * w * (p[key] - s.x) - 2 * w * s.v) * h; s.x += s.v * h; }
+          q[key] = s.x;
+        }
+      }
+      this.pose(q);
+      if (this.xbot) this.retarget(q);
+    }
+    if (this.repEl) {
+      const key = tl.rep + tl.fase + tl.serie;
+      if (key !== this._rep) {
+        this._rep = key;
+        const tr = window.tr || ((s) => s);
+        const fase = { ecc: '▼ ' + tr('Excéntrica'), con: '▲ ' + tr('Concéntrica'), pausa: tr('Pausa'), descanso: tr('Descanso'), ciclo: tr('rep') }[tl.fase];
+        this.repEl.innerHTML = `<b>${tl.rep}</b><span>${fase}</span>${this.tempo.cicl || this.mixer ? '' : `<i>${tr('Serie')} ${tl.serie}</i>`}`;
+        this.repEl.dataset.f = tl.fase;
+      }
+    }
     this.updateProps();
-    this.phase = k;
+    this.updateTrail();
+    this.pulso(tl);
+    this.phase = tl.k;
+  }
+  // El músculo principal se enciende al contraerse (concéntrica) y baja al estirarse
+  pulso(tl) {
+    if (!this.musc?.length) return;
+    const obj = tl.fase === 'con' ? 1 : tl.fase === 'ecc' ? .72 : tl.fase === 'pausa' ? .82 : tl.fase === 'ciclo' ? .7 + .3 * tl.k : .45;
+    this._act = this._act == null ? obj : this._act + (obj - this._act) * .12;
+    const e = this._act;
+    if (this._actPintado != null && Math.abs(e - this._actPintado) < .015) return;
+    this._actPintado = e;
+    const base = new THREE.Color(PIEL), c1 = base.clone().lerp(new THREE.Color(HI), .35 + .65 * e), c2 = base.clone().lerp(new THREE.Color(HI2), .3 + .45 * e);
+    for (const m of this.musc) {
+      const a = m.attr.array;
+      for (const i of m.iPri) { a[i * 3] = c1.r; a[i * 3 + 1] = c1.g; a[i * 3 + 2] = c1.b; }
+      for (const i of m.iSec) { a[i * 3] = c2.r; a[i * 3 + 1] = c2.g; a[i * 3 + 2] = c2.b; }
+      m.attr.needsUpdate = true;
+    }
+  }
+  // Trayectoria del agarre (como el seguimiento de la barra de un entrenador)
+  updateTrail() {
+    if (!this.trail) return;
+    const T = this.trail, m = this.gripMid();
+    T.pts.push(m.x, m.y, m.z); if (T.pts.length > 3 * 160) T.pts.splice(0, 3);
+    const a = T.line.geometry.attributes.position;
+    for (let i = 0; i < 160; i++) { const j = Math.min(i, T.pts.length / 3 - 1) * 3; a.setXYZ(i, T.pts[j], T.pts[j + 1], T.pts[j + 2]); }
+    a.needsUpdate = true; T.line.geometry.computeBoundingSphere();
+  }
+  setTrail(on) {
+    if (on && !this.trail) {
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(160 * 3), 3));
+      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x4fd1ff, transparent: true, opacity: .9, depthTest: false }));
+      line.renderOrder = 10; this.scene.add(line); this.trail = { line, pts: [] };
+    } else if (!on && this.trail) { this.scene.remove(this.trail.line); this.trail.line.geometry.dispose(); this.trail = null; }
+    return !!this.trail;
   }
 
   updateProps() {
@@ -548,9 +823,10 @@ export class ExerciseViewer {
   // Encuadre automático: caja que ocupa el cuerpo en las dos posiciones del ejercicio
   frame() {
     const box = new THREE.Box3(), tmp = new THREE.Box3();
-    for (const p of [this.pat.a, this.pat.b]) {
-      this.pose({ ...this.pat.a, ...p }); if (this.xbot) this.retarget();
-      this.xbot ? tmp.setFromObject(this.xbot) : tmp.setFromObject(this.root);
+    for (const k of [0, .5, 1]) {
+      const q = this.poseAt(k); this.pose(q); if (this.xbot && !this.mixer) this.retarget(q); else if (this.mixer) this.update();
+      if (this.xbot) { tmp.makeEmpty(); const v = new THREE.Vector3(); for (const n in this.B) tmp.expandByPoint(this.B[n].getWorldPosition(v)); tmp.expandByScalar(.12); }
+      else tmp.setFromObject(this.root);
       box.union(tmp);
     }
     for (const o of Object.values(this.props)) if (o && o.isObject3D) box.expandByObject(o);

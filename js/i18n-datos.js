@@ -1587,4 +1587,12 @@ window.TRD=[["# años · # cm · # kg","# years · # cm · # kg","# anys · # cm
 ["Legs","Legs","Legs","Legs","Legs"],
 ["PHUL","PHUL","PHUL","PHUL","PHUL"],
 ["HIIT","HIIT","HIIT","HIIT","HIIT"],
-["# series × #-# reps","# sets × #-# reps","# sèries × #-# reps","# séries × #-# reps","# séries × #-# reps"]];
+["# series × #-# reps","# sets × #-# reps","# sèries × #-# reps","# séries × #-# reps","# séries × #-# reps"],
+["Excéntrica","Eccentric","Excèntrica","Excentrique","Excêntrica"],
+["Concéntrica","Concentric","Concèntrica","Concentrique","Concêntrica"],
+["Pausa","Pause","Pausa","Pause","Pausa"],
+["Descanso","Rest","Descans","Repos","Descanso"],
+["Serie","Set","Sèrie","Série","Série"],
+["rep","rep","rep","rép","rep"],
+["Trayectoria","Bar path","Trajectòria","Trajectoire","Trajetória"],
+["Tempo: # s de fase excéntrica, # s de pausa y # s de fase concéntrica. Las últimas repeticiones salen más lentas, como en una serie real.","Tempo: # s eccentric, # s pause and # s concentric. The last reps slow down, just like in a real set.","Tempo: # s de fase excèntrica, # s de pausa i # s de fase concèntrica. Les últimes repeticions surten més lentes, com en una sèrie real.","Tempo : # s de phase excentrique, # s de pause et # s de phase concentrique. Les dernières répétitions ralentissent, comme dans une vraie série.","Tempo: # s de fase excêntrica, # s de pausa e # s de fase concêntrica. As últimas repetições saem mais lentas, como numa série real."]];

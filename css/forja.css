@@ -159,7 +159,7 @@ details.more{position:relative}details.more summary{list-style:none;font-size:12
 .pcard.on{border-color:var(--acc)}.pic{font-size:30px;width:48px;height:48px;display:grid;place-items:center;background:var(--bg2);border-radius:14px}
 .phs{display:flex;flex-wrap:wrap;gap:6px}.phs span{font-size:12px;background:var(--bg2);border:1px solid var(--bd);border-radius:99px;padding:3px 10px}
 .note{font-size:14px;border-color:color-mix(in srgb,var(--blue) 40%,var(--bd))}
-.v3rep{position:absolute;top:10px;right:10px;background:rgba(11,14,19,.72);border:1px solid #2a3240;border-radius:12px;padding:4px 10px;color:#eef2f7;text-align:center;line-height:1;backdrop-filter:blur(6px)}.v3rep b{display:block;font:400 24px Anton,sans-serif;color:#ff8a4a}.v3rep span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#93a0b2}
+.v3rep{position:absolute;top:10px;right:10px;background:rgba(11,14,19,.72);border:1px solid #2a3240;border-radius:12px;padding:4px 10px;color:#eef2f7;text-align:center;line-height:1;backdrop-filter:blur(6px)}.v3rep b{display:block;font:400 24px Anton,sans-serif;color:#ff8a4a}.v3rep span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#93a0b2;white-space:nowrap}.v3rep i{display:block;font-style:normal;font-size:10px;color:#6f7b8c;margin-top:3px}.v3rep[data-f=ecc] span{color:#4fd1ff}.v3rep[data-f=con] span{color:#ff8a4a}.v3rep[data-f=descanso] b{color:#7ee2a8}.v3tempo{display:block;margin-top:6px;font-size:12px;line-height:1.45}
 /* ───── Estructura: barra lateral en escritorio, barra inferior en móvil ───── */
 .side{display:none}
 .hdr{display:flex;gap:8px;align-items:center}
