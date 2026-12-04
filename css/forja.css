@@ -220,3 +220,32 @@ nav button.on svg{transform:translateY(-1px) scale(1.06)}
 .wuclk{font-size:46px;font-weight:800;text-align:center;letter-spacing:1px;margin:6px 0 10px;font-variant-numeric:tabular-nums}
 .wudone{width:72px;height:72px;margin:10px auto 0;border-radius:50%;display:grid;place-items:center;font-size:36px;color:#fff;background:var(--ok);animation:pop .4s ease}
 @keyframes pop{from{transform:scale(.5);opacity:0}}
+/* Cocina paso a paso */
+.ckfu{position:absolute;top:10px;right:10px;z-index:2;background:rgba(10,12,16,.75);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.ckfu b{letter-spacing:-2px;margin-right:4px}
+.ckload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
+.ckpt{margin-top:10px}.ckpt>small{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.ckops{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ckops button{display:flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--card2);color:var(--fg);border-radius:12px;padding:7px 10px;font-size:13px;font-weight:600;cursor:pointer}
+.ckops button i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+.ckops button small{color:var(--mut);font-weight:500}
+.ckops button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card2))}
+.ckh{margin:12px 0 0;font:400 22px 'Anton',sans-serif;letter-spacing:.02em}
+.ckt{font-size:17px;line-height:1.5;font-weight:500;min-height:0;margin:6px 0 10px}
+.cklisto,.cktip{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;margin-bottom:8px;font-size:14px;line-height:1.45}
+.cklisto{background:color-mix(in srgb,var(--ok) 12%,var(--card2));border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);flex-direction:column;gap:2px}
+.cklisto b{color:var(--ok);font-size:13px}
+.cktip{background:var(--card2);border:1px solid var(--bd)}
+.cktm{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--bd);border-radius:18px;padding:12px;margin-bottom:10px}
+.cktm.fin{border-color:var(--acc);animation:ckpulse 1s ease-in-out infinite}
+@keyframes ckpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 25%,transparent)}}
+.ckring{--p:0%;width:104px;height:104px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) var(--p),var(--bd) 0)}
+.ckring b{width:88px;height:88px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font:400 28px 'Anton',sans-serif;font-variant-numeric:tabular-nums}
+.cktimers{display:flex;gap:6px;flex-wrap:wrap}
+.cktimers button{border:1px solid var(--bd);background:var(--card2);color:var(--fg);border-radius:99px;padding:5px 12px;font-size:12px;cursor:pointer}
+.cktimers button.fin{border-color:var(--acc);color:var(--acc);animation:ckpulse 1s infinite}
+.sdots i{cursor:pointer}
+.ckall{margin-top:14px;background:var(--card2);border-radius:14px;padding:10px 12px}
+.ckall summary{cursor:pointer;font-weight:700}
+.ckall ol{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;font-size:13px;line-height:1.4}
+.ckall li{cursor:pointer;color:var(--mut)}.ckall li b{color:var(--fg)}.ckall li.on b{color:var(--acc)}.ckall li.ok{opacity:.65}
