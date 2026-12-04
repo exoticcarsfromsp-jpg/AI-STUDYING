@@ -388,6 +388,13 @@ export class ExerciseViewer {
       const geo = A.cuerpo.geometry, n = A.zona.length;
       geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
       A.cuerpo.material = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .5, metalness: .05, clearcoat: .25, clearcoatRoughness: .55, sheen: .3, sheenRoughness: .8, sheenColor: new THREE.Color(0x8a96a8) });
+      // Músculo que se hincha al contraerse: desplaza los vértices del músculo trabajado según su normal
+      geo.setAttribute('aflex', new THREE.BufferAttribute(new Float32Array(n), 1));
+      this.uFlex = { value: 0 };
+      A.cuerpo.material.onBeforeCompile = (sh) => {
+        sh.uniforms.uFlex = this.uFlex;
+        sh.vertexShader = 'attribute float aflex;\nuniform float uFlex;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normal * aflex * uFlex;');
+      };
       const piel = new THREE.MeshPhysicalMaterial({ color: 0x40474f, roughness: .55, metalness: .05, clearcoat: .2 });
       for (const m of A.manos) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.material = piel; }
       this.pintar();
@@ -779,6 +786,15 @@ export class ExerciseViewer {
     for (let i = 0; i < n * 3; i += 3) if (Math.abs(rep[i] - act[i]) + Math.abs(rep[i + 1] - act[i + 1]) + Math.abs(rep[i + 2] - act[i + 2]) > .004) vivos.push(i);
     attr.array.set(rep); attr.needsUpdate = true;
     this.musc = [{ attr, rep, act, vivos }];
+    // peso del hinchado: vientre del músculo principal (máximo) y secundario (menos), nada en los bordes
+    const fa = A.cuerpo.geometry.attributes.aflex;
+    if (fa) {
+      const f3 = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { const z = A.zonas[A.zona[i]] || ''; const w = pri.has(z) ? 1 : sec.has(z) ? .5 : 0; f3[i * 3] = w * Math.pow(A.borde[i] / 255, 1.4); }
+      suavizar(f3, E, n, 3);
+      for (let i = 0; i < n; i++) fa.array[i] = f3[i * 3];
+      fa.needsUpdate = true;
+    }
     this._actPintado = null;
   }
   setRangos(r) { this.rangos = r || null; this.pintar(); return !!this.rangos; }
@@ -788,6 +804,8 @@ export class ExerciseViewer {
     const obj = tl.fase === 'con' ? 1 : tl.fase === 'ecc' ? .72 : tl.fase === 'pausa' ? .82 : tl.fase === 'ciclo' ? .7 + .3 * tl.k : .45;
     this._act = this._act == null ? obj : this._act + (obj - this._act) * .12;
     const e = this._act;
+    // hinchado: 3 mm en reposo, hasta ~1,4 cm en la contracción máxima (con la posición de la repetición)
+    if (this.uFlex) this.uFlex.value = .003 + .011 * Math.max(0, (e - .45) / .55) * (tl.fase === 'ciclo' ? 1 : .55 + .45 * tl.k);
     if (this._actPintado != null && Math.abs(e - this._actPintado) < .015) return;
     this._actPintado = e;
     for (const m of this.musc) {
