@@ -840,5 +840,29 @@ window.FOTOS = {
 "a": "!!!! scogle",
 "l": "CC BY 2.0",
 "u": "https://www.flickr.com/photos/11371367@N08/14692270047"
+},
+"Tostada de centeno con huevo y aguacate": {
+"f": "assets/img/comidas/tostada-de-centeno-con-huevo-y-aguacate.jpg",
+"a": "David Jackmanson",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/58301516@N00/53487701471"
+},
+"Porridge de proteína con manzana": {
+"f": "assets/img/comidas/porridge-de-proteina-con-manzana.jpg",
+"a": "lowfatchick",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/123849057@N05/14071683600"
+},
+"Arroz tres delicias con pollo": {
+"f": "assets/img/comidas/arroz-tres-delicias-con-pollo.jpg",
+"a": "Tobyotter",
+"l": "CC BY 2.0",
+"u": "https://www.flickr.com/photos/78428166@N00/6790151516"
+},
+"Wok de ternera con fideos de arroz": {
+"f": "assets/img/comidas/wok-de-ternera-con-fideos-de-arroz.jpg",
+"a": "CaiusChance",
+"l": "CC BY-ND 2.0",
+"u": "https://www.flickr.com/photos/64953413@N05/7155196997"
 }
 };
