@@ -92,89 +92,97 @@ function pasos(m, I) {
   // 1 · Preparar y cortar
   const cortables = I.filter(([a]) => CORTE[a] && !(crema && a === "calabaza" && false));
   const principales = cortables.slice(0, 3), resto = cortables.slice(3);
-  for (const [a, g] of principales) P({ a: "cortar", tit: "Preparar", t: L(CORTE[a], g), ing: [a], tips: CORTA_TIP[a] ? [CORTA_TIP[a]] : null });
+  for (const [a, g] of principales) P({ a: "cortar", v: a === "ensalada" ? "centrifugar" : undefined, tit: "Preparar", t: L(CORTE[a], g), ing: [a], pela: /^Pela/.test(CORTE[a]), tips: CORTA_TIP[a] ? [CORTA_TIP[a]] : null });
   if (resto.length) P({ a: "cortar", tit: "Preparar", t: L("Lava y corta en trozos de bocado: {0}.", lista(resto)), ing: resto.map((x) => x[0]) });
 
   // 2 · Hidratos que se cuecen (lo que más tarda va primero)
   if (has("patata") && !horno) {
     const g = has("patata")[1], l = litros(g, 4), p = punto("patata");
     P({ a: "hervir", f: "meter", tit: "Patatas a la olla", t: L("Pon los {0} g de patata en una olla con {1} L de agua FRÍA y {2} g de sal (≈ {3}). El agua debe cubrirlas dos dedos. Fuego alto.", g, nf(l), Math.round(l * 10), cuch(l * 10)), fuego: 3, seg: 8 * 60, ing: ["patata"], listo: "Cuando el agua hierva a borbotones, pasa al siguiente paso.", tips: ["Se empiezan en agua fría: así se cuecen igual por dentro que por fuera y no se deshacen."], alerta: "El agua ya debería estar hirviendo" });
-    P({ a: "hervir", f: "cocer", tit: "Cocer patatas", t: L("En cuanto hierva, baja a fuego medio y cuece {0} minutos con la olla medio tapada.", p[4]), fuego: 2, seg: p[4] * 60, ing: ["patata"], punto: "patata", listo: "Al pinchar una patata con un cuchillo entra sin resistencia.", tips: ["Mientras se cuecen puedes avanzar con los siguientes pasos.", "Si se rompen por fuera y siguen duras por dentro, el fuego está demasiado fuerte."], alerta: "¡Pincha una patata para comprobarla!" });
+    P({ a: "hervir", f: "cocer", tapa: 1, tit: "Cocer patatas", t: L("En cuanto hierva, baja a fuego medio y cuece {0} minutos con la olla medio tapada.", p[4]), fuego: 2, seg: p[4] * 60, ing: ["patata"], punto: "patata", listo: "Al pinchar una patata con un cuchillo entra sin resistencia.", tips: ["Mientras se cuecen puedes avanzar con los siguientes pasos.", "Si se rompen por fuera y siguen duras por dentro, el fuego está demasiado fuerte."], alerta: "¡Pincha una patata para comprobarla!" });
     P({ a: "hervir", f: "sacar", tit: "Escurrir", t: L("Saca las patatas con una espumadera o escúrrelas en un colador y deja que suelten el vapor 2 minutos."), ing: ["patata"], tips: ["Para ensalada, pásalas por agua fría: dejan de cocerse y quedan firmes."] });
   }
   if (has("boniato") || (has("patata") && horno)) {
     const tub = I.filter(([a]) => a === "patata" || a === "boniato");
     P({ a: "horno", f: "precalentar", tit: "Precalentar", t: L("Precalienta el horno a 200 °C, calor arriba y abajo."), fuego: 3, seg: 10 * 60, ing: tub.map((x) => x[0]), tips: ["Meterlo con el horno frío hace que se cuezan en vez de dorarse."] });
-    P({ a: "horno", f: "meter", tit: "A la bandeja", t: L("Mezcla {0} con 1 cucharadita de aceite, sal y pimentón o romero, y repártelo en la bandeja sin amontonar.", lista(tub)), ing: tub.map((x) => x[0]), tips: ["Si se tocan unos con otros, sueltan vapor y no se doran."] });
+    P({ a: "horno", f: "meter", v: "bandeja", tit: "A la bandeja", t: L("Mezcla {0} con 1 cucharadita de aceite, sal y pimentón o romero, y repártelo en la bandeja sin amontonar.", lista(tub)), ing: tub.map((x) => x[0]), tips: ["Si se tocan unos con otros, sueltan vapor y no se doran."] });
     P({ a: "horno", f: "cocer", tit: "Hornear", t: L("Hornea 25 minutos y dales la vuelta a mitad de tiempo."), seg: 25 * 60, fuego: 3, ing: tub.map((x) => x[0]), listo: "Dorados por fuera y tiernos al pincharlos.", alerta: "Revisa el horno: deberían estar dorados" });
   }
   for (const [a, g] of I.filter(([a]) => COCIDO[a])) {
     const c = Math.round(g * COCIDO[a]);
     if (/lentejas|garbanzos|judías/.test(a)) {
-      P({ a: "verter", tit: "Legumbre", t: L("Usa {0} de bote: escurre y lava bajo el grifo {1} g (equivalen a tus {2} g en seco). Así quitas el líquido salado del bote.", N(a), c, g), ing: [a], tips: ["Si las cueces tú desde seco: remojo 12 h y cocción 25-35 min en olla rápida."] });
-      P({ a: "hervir", f: "cocer", tit: "Calentar", t: L("Caliéntalas 5 minutos en un cazo con un chorrito de agua a fuego medio (o añádelas a la sartén con las verduras al final)."), seg: 300, fuego: 2, ing: [a] });
+      P({ a: "verter", v: "bote", tit: "Legumbre", t: L("Usa {0} de bote: escurre y lava bajo el grifo {1} g (equivalen a tus {2} g en seco). Así quitas el líquido salado del bote.", N(a), c, g), ing: [a], tips: ["Si las cueces tú desde seco: remojo 12 h y cocción 25-35 min en olla rápida."] });
+      P({ a: "hervir", f: "cocer", v: "cazo", tit: "Calentar", t: L("Caliéntalas 5 minutos en un cazo con un chorrito de agua a fuego medio (o añádelas a la sartén con las verduras al final)."), seg: 300, fuego: 2, ing: [a] });
     } else if (a === "cuscús") {
-      P({ a: "hervir", f: "agua", tit: "Hervir agua", t: L("Calienta {0} ml de agua con una pizca de sal hasta que hierva (en hervidor o en un cazo).", g), seg: 180, fuego: 3, ing: [a] });
-      P({ a: "reposar", tit: "Hidratar", t: L("Pon {0} g de cuscús en un bol, vierte encima el agua hirviendo, tapa con un plato y espera 5 minutos. Luego separa los granos con un tenedor (quedan ≈ {1} g).", g, c), seg: 300, ing: [a], listo: "Ha absorbido toda el agua y el grano está suelto.", tips: ["Una cucharadita de aceite antes de soltarlo con el tenedor evita que se apelmace."] });
+      P({ a: "hervir", f: "agua", v: "hervidor", tit: "Hervir agua", t: L("Calienta {0} ml de agua con una pizca de sal hasta que hierva (en hervidor o en un cazo).", g), seg: 180, fuego: 3, ing: [a] });
+      P({ a: "reposar", v: "cuscus", tit: "Hidratar", t: L("Pon {0} g de cuscús en un bol, vierte encima el agua hirviendo, tapa con un plato y espera 5 minutos. Luego separa los granos con un tenedor (quedan ≈ {1} g).", g, c), seg: 300, ing: [a], listo: "Ha absorbido toda el agua y el grano está suelto.", tips: ["Una cucharadita de aceite antes de soltarlo con el tenedor evita que se apelmace."] });
     } else if (a === "quinoa") {
-      P({ a: "mezclar", tit: "Lavar", t: L("Lava {0} g de quinoa en un colador fino frotándola con los dedos: así le quitas el amargor.", g), ing: [a] });
-      P({ a: "hervir", f: "cocer", tit: "Cocer quinoa", t: L("Ponla en un cazo con {0} ml de agua (el doble) y una pizca de sal. Cuando hierva, tapa y cuece 12 minutos a fuego bajo.", g * 2), seg: 12 * 60, fuego: 1, ing: [a], listo: "Se ve el «anillo» blanco del germen alrededor de cada grano.", alerta: "Apaga el fuego y deja reposar tapada" });
-      P({ a: "reposar", tit: "Reposar", t: L("Apaga y deja reposar 5 minutos sin destapar. Suelta con un tenedor (≈ {0} g).", c), seg: 300, ing: [a] });
+      P({ a: "mezclar", v: "lavar", tit: "Lavar", t: L("Lava {0} g de quinoa en un colador fino frotándola con los dedos: así le quitas el amargor.", g), ing: [a] });
+      P({ a: "hervir", f: "cocer", tapa: 1, tit: "Cocer quinoa", t: L("Ponla en un cazo con {0} ml de agua (el doble) y una pizca de sal. Cuando hierva, tapa y cuece 12 minutos a fuego bajo.", g * 2), seg: 12 * 60, fuego: 1, ing: [a], listo: "Se ve el «anillo» blanco del germen alrededor de cada grano.", alerta: "Apaga el fuego y deja reposar tapada" });
+      P({ a: "reposar", v: "olla", tit: "Reposar", t: L("Apaga y deja reposar 5 minutos sin destapar. Suelta con un tenedor (≈ {0} g).", c), seg: 300, ing: [a] });
     } else if (a === "arroz") {
       const l = litros(g, 10), p = punto("arroz");
-      P({ a: "mezclar", tit: "Lavar", t: L("Lava {0} g de arroz bajo el grifo removiendo con la mano hasta que el agua salga casi transparente.", g), ing: [a], tips: ["Lavarlo quita el almidón suelto: queda más suelto y no se pega."] });
+      P({ a: "mezclar", v: "lavar", tit: "Lavar", t: L("Lava {0} g de arroz bajo el grifo removiendo con la mano hasta que el agua salga casi transparente.", g), ing: [a], tips: ["Lavarlo quita el almidón suelto: queda más suelto y no se pega."] });
       P({ a: "hervir", f: "agua", tit: "Hervir agua", t: L("Pon a hervir {0} L de agua con {1} g de sal a fuego alto.", nf(l), Math.round(l * 8)), seg: 7 * 60, fuego: 3, ing: [a], alerta: "El agua ya hierve: echa el arroz" });
       P({ a: "hervir", f: "meter", tit: "Echar el arroz", t: L("Echa el arroz cuando hierva y remueve una vez para que no se pegue al fondo."), ing: [a] });
       P({ a: "hervir", f: "cocer", tit: "Cocer arroz", t: L("Cuece {0} minutos a fuego medio sin tapar.", p[4]), seg: p[4] * 60, fuego: 2, ing: [a], punto: "arroz", listo: "El grano está tierno pero entero, sin centro duro.", tips: ["Si es integral, cuécelo 30-35 minutos."], alerta: "¡Prueba un grano!" });
-      P({ a: "hervir", f: "sacar", tit: "Escurrir", t: L("Escúrrelo en un colador y déjalo reposar 2 minutos (quedan ≈ {0} g cocidos).", c), ing: [a] });
+      P({ a: "hervir", f: "sacar", v: "escurrir", tit: "Escurrir", t: L("Escúrrelo en un colador y déjalo reposar 2 minutos (quedan ≈ {0} g cocidos).", c), ing: [a] });
     } else {
       const l = litros(g, 10), p = punto("pasta"), base = /legumbres/.test(a) ? 8 : /fideos/.test(a) ? 4 : 11, mn = base + p[4];
       P({ a: "hervir", f: "agua", tit: "Hervir agua", t: L("Pon a hervir {0} L de agua en una olla grande a fuego alto (1 litro por cada 100 g de pasta).", nf(l)), seg: 8 * 60, fuego: 3, ing: [a], tips: ["Con la tapa puesta hierve antes y gastas menos."], alerta: "El agua ya hierve: añade sal y pasta" });
       P({ a: "hervir", f: "meter", tit: "Echar la pasta", t: L("Cuando hierva a borbotones añade {0} g de sal y después {1}. Remueve durante el primer minuto para que no se pegue.", Math.round(l * 10), gtxt(a, g)), ing: [a], tips: ["No eches aceite al agua: no evita que se pegue y luego la salsa resbala."] });
       P({ a: "hervir", f: "cocer", tit: "Cocer pasta", t: L("Cuece {0} minutos a fuego medio-alto, removiendo de vez en cuando (mira también el tiempo del paquete).", mn), seg: mn * 60, fuego: 2, ing: [a], punto: "pasta", listo: "Muerde una: tierna por fuera con un punto firme en el centro.", alerta: "¡Prueba la pasta!" });
-      P({ a: "hervir", f: "sacar", tit: "Escurrir", t: L("Escúrrela y guarda medio vaso del agua de cocción para ligar la salsa (quedan ≈ {0} g cocidos).", c), ing: [a] });
+      P({ a: "hervir", f: "sacar", v: "escurrir", tit: "Escurrir", t: L("Escúrrela y guarda medio vaso del agua de cocción para ligar la salsa (quedan ≈ {0} g cocidos).", c), ing: [a] });
     }
   }
   if (has("avena") && !/tortita|tortilla/.test(n)) {
     const liq = has("leche") || has("bebida de avena");
-    P({ a: "hervir", f: "cocer", tit: "Gachas", t: liq ? L("Pon en un cazo {0} y {1}. Fuego medio y remueve sin parar 4-5 minutos.", gtxt("avena", has("avena")[1]), gtxt(liq[0], liq[1])) : L("Pon en un cazo {0} con el doble de agua. Fuego medio y remueve sin parar 4-5 minutos.", gtxt("avena", has("avena")[1])), seg: 270, fuego: 2, ing: ["avena"], listo: "La cuchara deja surco y la textura es cremosa.", tips: ["Si espesa demasiado, añade un chorrito de leche o agua."] });
+    P({ a: "hervir", f: "cocer", v: "cazo", tit: "Gachas", t: liq ? L("Pon en un cazo {0} y {1}. Fuego medio y remueve sin parar 4-5 minutos.", gtxt("avena", has("avena")[1]), gtxt(liq[0], liq[1])) : L("Pon en un cazo {0} con el doble de agua. Fuego medio y remueve sin parar 4-5 minutos.", gtxt("avena", has("avena")[1])), seg: 270, fuego: 2, ing: ["avena"], listo: "La cuchara deja surco y la textura es cremosa.", tips: ["Si espesa demasiado, añade un chorrito de leche o agua."] });
   }
 
   // 3 · Huevos
-  const hv = has("huevo"), cl = has("claras"), huevos = [hv, cl].filter(Boolean);
+  const hv = has("huevo"), cl = has("claras"), huevos = [hv, cl].filter(Boolean), yaHecho = new Set();
   if (huevos.length) {
     const nh = hv ? Math.max(1, Math.round(hv[1] / 60)) : 0, h = lista(huevos);
     if (/tortilla|tortitas/.test(n)) {
-      P({ a: "batir", f: "bol", tit: "Batir", t: has("avena") ? L("Bate {0} con una pizca de sal y {1} hasta que no queden grumos.", h, gtxt("avena", has("avena")[1])) : L("Bate {0} con una pizca de sal hasta que haga algo de espuma.", h) + (nh ? " " + L("(≈ {0} huevos)", nh) : ""), ing: huevos.map((x) => x[0]) });
+      P({ a: "batir", f: "bol", v: "batirh", tit: "Batir", t: has("avena") ? L("Bate {0} con una pizca de sal y {1} hasta que no queden grumos.", h, gtxt("avena", has("avena")[1])) : L("Bate {0} con una pizca de sal hasta que haga algo de espuma.", h) + (nh ? " " + L("(≈ {0} huevos)", nh) : ""), ing: huevos.map((x) => x[0]) });
       P({ a: "plancha", f: "calentar", tit: "Calentar sartén", t: L("Sartén antiadherente a fuego medio con unas gotas de aceite extendidas con papel."), seg: 60, fuego: 2, ing: ["huevo"] });
-      P({ a: "plancha", f: "cocer", tit: "Cuajar", t: L("Vierte el huevo, deja que cuaje 2 minutos sin tocar, dale la vuelta ayudándote de un plato y cocina 1 minuto más."), seg: 180, fuego: 2, ing: ["huevo"], listo: "Los bordes se despegan solos y el centro ya no tiembla.", alerta: "Dale la vuelta o sácala" });
+      P({ a: "plancha", f: "cocer", v: "tortilla", tit: "Cuajar", t: L("Vierte el huevo, deja que cuaje 2 minutos sin tocar, dale la vuelta ayudándote de un plato y cocina 1 minuto más."), seg: 180, fuego: 2, ing: ["huevo"], listo: "Los bordes se despegan solos y el centro ya no tiembla.", alerta: "Dale la vuelta o sácala" });
     } else if (/revuelto|revueltos/.test(n)) {
       const p = punto("revuelto");
-      P({ a: "batir", f: "bol", tit: "Batir", t: L("Bate {0} con una pizca de sal.", h), ing: huevos.map((x) => x[0]) });
-      P({ a: "saltear", f: "remover", tit: "Revolver", t: L("Fuego bajo y unas gotas de aceite. Echa el huevo y remueve sin parar con una espátula {0} minutos.", p[4]), seg: p[4] * 60, fuego: 1, ing: ["huevo"], punto: "revuelto", listo: "Retíralo cuando aún brille: termina de cuajar fuera del fuego.", tips: ["El fuego bajo es el secreto de un revuelto cremoso."] });
+      P({ a: "batir", f: "bol", v: "batirh", tit: "Batir", t: L("Bate {0} con una pizca de sal.", h), ing: huevos.map((x) => x[0]) });
+      // las verduras del revuelto se hacen antes, en la misma sartén
+      const vr = I.filter(([a]) => ["champiñón", "espinacas", "cebolla", "pimiento", "calabacín", "espárragos", "gambas"].includes(a));
+      if (vr.length) { vr.forEach(([a]) => yaHecho.add(a)); P({ a: "saltear", f: "remover", tit: "Saltear", t: L("Saltea primero {0} 4 minutos a fuego medio con unas gotas de aceite, hasta que suelten el agua.", lista(vr)), seg: 240, fuego: 2, ing: vr.map((x) => x[0]), listo: "Doradas y sin líquido en la sartén." }); }
+      P({ a: "saltear", f: "remover", v: "revuelto", con: [...yaHecho], tit: "Revolver", t: L("Fuego bajo y unas gotas de aceite. Echa el huevo y remueve sin parar con una espátula {0} minutos.", p[4]), seg: p[4] * 60, fuego: 1, ing: ["huevo"], punto: "revuelto", listo: "Retíralo cuando aún brille: termina de cuajar fuera del fuego.", tips: ["El fuego bajo es el secreto de un revuelto cremoso."] });
     } else if (/al plato/.test(n)) {
-      P({ a: "horno", f: "cocer", tit: "Huevos al horno", t: L("Casca {0} sobre la salsa caliente y hornea a 200 °C.", h), seg: 600, fuego: 3, ing: huevos.map((x) => x[0]), listo: "La clara está blanca y cuajada y la yema aún brilla." });
+      // orden real: horno encendido → verdura → salsa → huevos encima → horno
+      const vr = I.filter(([a]) => ["calabacín", "pimiento", "cebolla", "champiñón", "espinacas", "berenjena", "espárragos", "guisantes"].includes(a)), sz = has("salsa de tomate");
+      P({ a: "horno", f: "precalentar", tit: "Precalentar", t: L("Precalienta el horno a 200 °C."), seg: 600, fuego: 3, ing: huevos.map((x) => x[0]) });
+      if (vr.length) { vr.forEach(([a]) => yaHecho.add(a)); P({ a: "saltear", f: "remover", tit: "Saltear", t: L("Saltea primero {0} 4 minutos a fuego medio con unas gotas de aceite, hasta que suelten el agua.", lista(vr)), seg: 240, fuego: 2, ing: vr.map((x) => x[0]), listo: "Doradas y sin líquido en la sartén." }); }
+      if (sz) { yaHecho.add("salsa de tomate"); P({ a: "saltear", f: "remover", tit: "Salsa", t: L("Añade {0} y deja que se caliente 2 minutos. Pásalo todo a una cazuela apta para horno.", gtxt("salsa de tomate", sz[1])), seg: 120, fuego: 2, ing: ["salsa de tomate", ...vr.map((x) => x[0])] }); }
+      P({ a: "horno", f: "cocer", v: "cazuela", tit: "Huevos al horno", t: L("Haz huecos en la salsa con una cuchara, casca {0} dentro y hornea a 200 °C 8-10 minutos.", h), seg: 540, fuego: 3, ing: huevos.map((x) => x[0]), listo: "La clara está blanca y cuajada y la yema aún brilla.", alerta: "Saca la cazuela del horno", tips: ["Casca cada huevo primero en un vaso: si se rompe la yema o cae cáscara, lo arreglas antes de echarlo."] });
     } else if (hv) {
       const p = punto("huevo");
       P({ a: "hervir", f: "agua", tit: "Hervir agua", t: L("Pon a hervir agua suficiente para cubrir los huevos dos dedos (≈ 1 L).", nh), seg: 6 * 60, fuego: 3, ing: ["huevo"], alerta: "El agua ya hierve: mete los huevos" });
-      P({ a: "hervir", f: "meter", tit: "Meter huevos", t: L("Baja a fuego medio y mete con cuidado {0} huevos con una cuchara para que no choquen con el fondo.", nh), ing: ["huevo"], tips: ["Mejor a temperatura ambiente: si salen de la nevera se agrietan más."] });
+      P({ a: "hervir", f: "meter", v: "cuchara", tit: "Meter huevos", t: L("Baja a fuego medio y mete con cuidado {0} huevos con una cuchara para que no choquen con el fondo.", nh), ing: ["huevo"], tips: ["Mejor a temperatura ambiente: si salen de la nevera se agrietan más."] });
       P({ a: "hervir", f: "cocer", tit: "Cocer huevos", t: L("Cuece {0} minutos exactos desde que entran en el agua.", p[4]), seg: p[4] * 60, fuego: 2, ing: ["huevo"], punto: "huevo", listo: p[0] === "agua" ? "Clara apenas cuajada y yema líquida." : p[0] === "mollet" ? "Clara cuajada y yema cremosa, como mermelada." : "Yema firme y amarilla, sin anillo verde.", alerta: "¡Saca los huevos ya!" });
-      P({ a: "hervir", f: "sacar", tit: "Enfriar y pelar", t: L("Sácalos a un bol con agua y hielo 2 minutos y pélalos bajo el grifo, empezando por la parte ancha."), seg: 120, ing: ["huevo"], tips: ["El choque de frío corta la cocción y hace que la cáscara salga entera."] });
+      P({ a: "hervir", f: "sacar", v: "pelar", tit: "Enfriar y pelar", t: L("Sácalos a un bol con agua y hielo 2 minutos y pélalos bajo el grifo, empezando por la parte ancha."), seg: 120, ing: ["huevo"], tips: ["El choque de frío corta la cocción y hace que la cáscara salga entera."] });
     }
   }
 
   // Verduras: al vapor o en crema antes de la proteína (así la carne se sirve recién hecha); salteadas después
   function verduras(vaporAhora) {
   const VAP = { brócoli: [4, 6], "judías verdes": [6, 8], espárragos: [3, 5], coliflor: [5, 8], guisantes: [3, 4] };
-  const verd = I.filter(([a]) => ["brócoli", "judías verdes", "espárragos", "coliflor", "calabacín", "berenjena", "pimiento", "champiñón", "espinacas", "calabaza", "cebolla", "guisantes"].includes(a));
+  const verd = I.filter(([a]) => ["brócoli", "judías verdes", "espárragos", "coliflor", "calabacín", "berenjena", "pimiento", "champiñón", "espinacas", "calabaza", "cebolla", "guisantes"].includes(a) && !yaHecho.has(a));
   const vap = crema || (verd.length && verd.every(([a]) => VAP[a]));
   if (verd.length && vap === vaporAhora) {
     if (crema) {
       P({ a: "hervir", f: "cocer", tit: "Cocer verduras", t: L("Pon {0} en una olla, cúbrelas justo con agua, añade sal y cuece 15 minutos a fuego medio.", lista(verd)), seg: 900, fuego: 2, ing: verd.map((x) => x[0]), listo: "Se aplastan fácilmente con una cuchara." });
-      P({ a: "batir", f: "crema", tit: "Triturar", t: L("Quita parte del caldo (guárdalo) y tritura con la batidora; ve añadiendo caldo hasta la textura que te guste."), seg: 60, ing: verd.map((x) => x[0]), tips: ["Un chorrito de aceite de oliva en crudo al final la hace más fina."] });
+      P({ a: "batir", f: "crema", v: "minipimer", tit: "Triturar", t: L("Quita parte del caldo (guárdalo) y tritura con la batidora; ve añadiendo caldo hasta la textura que te guste."), seg: 60, ing: verd.map((x) => x[0]), tips: ["Un chorrito de aceite de oliva en crudo al final la hace más fina."] });
     } else if (verd.every(([a]) => VAP[a])) {
       const p = punto("verdura"), mn = Math.round(Math.max(...verd.map(([a]) => VAP[a][p[0] === "cruj" ? 0 : 1])));
-      P({ a: "hervir", f: "agua", tit: "Preparar vapor", t: L("Pon tres dedos de agua en una olla, coloca la vaporera encima y llévala a ebullición a fuego alto."), seg: 300, fuego: 3, ing: verd.map((x) => x[0]) });
+      P({ a: "hervir", f: "agua", v: "vaporera", tit: "Preparar vapor", t: L("Pon tres dedos de agua en una olla, coloca la vaporera encima y llévala a ebullición a fuego alto."), seg: 300, fuego: 3, ing: verd.map((x) => x[0]) });
       P({ a: "hervir", f: "vapor", tit: "Al vapor", t: L("Mete {0} en la vaporera, tapa y cuece {1} minutos.", lista(verd), mn), seg: mn * 60, fuego: 2, ing: verd.map((x) => x[0]), punto: "verdura", listo: p[0] === "cruj" ? "Verde intenso y aún crujiente al morder." : "Tierno al pincharlo, pero sin deshacerse.", alerta: "Saca la verdura", tips: ["Al vapor conserva más vitaminas que hervida."] });
     } else {
       const duras = verd.filter(([a]) => ["cebolla", "pimiento", "calabaza", "berenjena"].includes(a)), tiernas = verd.filter((x) => !duras.includes(x));
@@ -187,20 +195,20 @@ function pasos(m, I) {
   verduras(true);
   // 4 · Proteína principal
   const PROT = ["pollo", "pavo", "ternera", "cerdo magro", "ternera picada", "pavo picado", "salmón", "merluza", "bacalao", "lubina", "dorada", "sardinas", "caballa", "sepia", "pulpo", "gambas", "mejillones", "tofu", "tempeh"];
-  for (const [a, g] of I.filter(([a]) => PROT.includes(a))) {
+  for (const [a, g] of I.filter(([a]) => PROT.includes(a) && !yaHecho.has(a))) {
     const grueso = g > 200 ? 1 : 0;
     if (/picad/.test(a)) {
       P({ a: "saltear", f: "remover", tit: "Dorar la carne", t: L("Sartén a fuego medio-alto con 1 cucharadita de aceite. Echa {0} y no la toques el primer minuto; luego desmenúzala con la espátula y cocina 6-7 minutos.", gtxt(a, g)), seg: 7 * 60, fuego: 3, ing: [a], listo: "No queda ninguna zona rosada y ha soltado el agua.", tips: ["Si la mueves al principio, cuece en su jugo en lugar de dorarse."] });
     } else if (a === "pavo" && /tortita|sándwich|pan de|tostada|tomate$|wrap|ensalada/i.test(n)) {
-      P({ a: "emplatar", tit: "Pavo", t: L("Coloca {0} de pavo en lonchas (no necesita cocinarse).", g), ing: [a] });
+      P({ a: "emplatar", v: "lonchas", tit: "Pavo", t: L("Coloca {0} de pavo en lonchas (no necesita cocinarse).", g + " g"), ing: [a] });
     } else if (a === "gambas") {
       P({ a: "saltear", f: "remover", tit: "Saltear gambas", t: L("Sartén muy caliente con unas gotas de aceite (y un ajo laminado si te gusta). Saltea {0} 1-2 minutos por cada lado.", gtxt(a, g)), seg: 150, fuego: 3, ing: [a], listo: "Rosadas y curvadas en forma de C. Si se cierran en O, se han pasado.", alerta: "¡Fuera del fuego!" });
     } else if (a === "mejillones") {
-      P({ a: "hervir", f: "cocer", tit: "Al vapor", t: L("Lava {0} y ponlos en una olla con un dedo de agua, tapada y a fuego alto.", gtxt(a, g)), seg: 300, fuego: 3, ing: [a], listo: "Se han abierto todos; tira los que sigan cerrados." });
+      P({ a: "hervir", f: "cocer", v: "mejillones", tit: "Al vapor", t: L("Lava {0} y ponlos en una olla con un dedo de agua, tapada y a fuego alto.", gtxt(a, g)), seg: 300, fuego: 3, ing: [a], listo: "Se han abierto todos; tira los que sigan cerrados." });
     } else if (a === "pulpo") {
       P({ a: "plancha", f: "cocer", tit: "Marcar pulpo", t: L("Corta {0} (ya cocido) en rodajas y márcalo 1 minuto por lado en la plancha muy caliente.", gtxt(a, g)), seg: 120, fuego: 3, ing: [a] });
     } else if (a === "tofu" || a === "tempeh") {
-      P({ a: "cortar", tit: "Secar y cortar", t: L("Envuelve {0} en papel de cocina y aprieta 5 minutos con algo de peso encima; córtalo en dados de 2 cm.", gtxt(a, g)), seg: 300, ing: [a], tips: ["Cuanto más seco, más crujiente queda."] });
+      P({ a: "cortar", v: "prensar", tit: "Secar y cortar", t: L("Envuelve {0} en papel de cocina y aprieta 5 minutos con algo de peso encima; córtalo en dados de 2 cm.", gtxt(a, g)), seg: 300, ing: [a], tips: ["Cuanto más seco, más crujiente queda."] });
       P({ a: "saltear", f: "remover", tit: "Dorar", t: L("Dóralo 7 minutos a fuego medio-alto con 1 cucharadita de aceite, girando los dados para que se doren por todas las caras."), seg: 420, fuego: 3, ing: [a], listo: "Costra dorada por todos los lados.", tips: ["Un chorrito de salsa de soja al final le da mucho sabor."] });
     } else if (horno && /salmón|merluza|bacalao|lubina|dorada/.test(a)) {
       const mn = /lubina|dorada/.test(a) ? 18 : a === "salmón" ? (punto("salmon")[0] === "jugoso" ? 10 : 13) : 12;
@@ -228,11 +236,11 @@ function pasos(m, I) {
   verduras(false);
   // 6 · Pan, wraps y fríos
   if (has("pan integral") || has("pan de centeno")) P({ a: "tostar", tit: "Tostar", t: L("Tuesta {0} 2-3 minutos.", lista(I.filter(([a]) => /^pan/.test(a)))), seg: 150, fuego: 2, ing: I.filter(([a]) => /^pan/.test(a)).map((x) => x[0]), listo: "Dorado y crujiente por fuera." });
-  if (has("wrap") || has("tortilla de maíz")) P({ a: "plancha", f: "pan", tit: "Calentar", t: L("Calienta {0} 30 segundos por cada lado en la sartén sin aceite: así se dobla sin romperse.", lista(I.filter(([a]) => a === "wrap" || a === "tortilla de maíz"))), seg: 60, fuego: 2, ing: I.filter(([a]) => a === "wrap" || a === "tortilla de maíz").map((x) => x[0]) });
-  const frios = I.filter(([a]) => ["yogur griego", "kéfir", "queso cottage", "requesón", "queso fresco", "hummus", "leche", "bebida de avena", "salsa de tomate"].includes(a) && !((a === "leche" || a === "bebida de avena") && has("avena")));
-  if (frios.length) P({ a: "verter", tit: "Servir", t: L("Pesa y sirve {0}.", lista(frios)), ing: frios.map((x) => x[0]) });
+  if (has("wrap") || has("tortilla de maíz")) P({ a: "plancha", f: "pan", v: "wrap", tit: "Calentar", t: L("Calienta {0} 30 segundos por cada lado en la sartén sin aceite: así se dobla sin romperse.", lista(I.filter(([a]) => a === "wrap" || a === "tortilla de maíz"))), seg: 60, fuego: 2, ing: I.filter(([a]) => a === "wrap" || a === "tortilla de maíz").map((x) => x[0]) });
+  const frios = I.filter(([a]) => ["yogur griego", "kéfir", "queso cottage", "requesón", "queso fresco", "hummus", "leche", "bebida de avena", "salsa de tomate"].includes(a) && !yaHecho.has(a) && !((a === "leche" || a === "bebida de avena") && has("avena")));
+  if (frios.length) P({ a: "verter", v: "servir", tit: "Servir", t: L("Pesa y sirve {0}.", lista(frios)), ing: frios.map((x) => x[0]), pesos: frios, tips: ["Pon el bol en la báscula y pulsa «tara» antes de echar cada cosa: así pesas solo lo que añades."] });
   const top = I.filter(([a]) => ["nueces", "almendras", "chía", "miel", "granola", "semillas de calabaza", "cacao puro", "crema de cacahuete", "mantequilla de almendra", "arándanos", "dátiles", "aceitunas", "mozzarella light", "jamón serrano", "atún", "maíz", "edamame", "proteína en polvo", "queso parmesano", "salsa de soja"].includes(a));
-  if (top.length) P({ a: "mezclar", tit: "Añadir", t: L("Añade y mezcla: {0}.", lista(top)), ing: top.map((x) => x[0]), tips: has("proteína en polvo") ? ["La proteína en polvo, siempre fuera del fuego: si hierve se apelmaza."] : null });
+  if (top.length) P({ a: "mezclar", v: "toppings", tit: "Añadir", t: L("Añade y mezcla: {0}.", lista(top)), ing: top.map((x) => x[0]), tips: has("proteína en polvo") ? ["La proteína en polvo, siempre fuera del fuego: si hierve se apelmaza."] : null });
   const oil = !aceiteUsado && has("aceite de oliva");
   P({ a: "emplatar", tit: "Emplatar", t: oil ? L("Emplata y aliña con {0} (≈ {1}). ¡Listo para comer!", gtxt("aceite de oliva", oil[1]), cuch(oil[1] * 1.2).replace(L(" rasas"), "").replace(L(" rasa"), "")) : L("Emplata todo junto. ¡Listo para comer!"), ing: I.map((x) => x[0]), tips: ["Pesa la ración en el plato: así las calorías del día cuadran al gramo."] });
   return S;
@@ -269,7 +277,7 @@ async function cook(d, tp) {
 function ckBuild() {
   const x = CK.x;
   CK.steps = pasos(x.m, x.I);
-  CK.rec = { id: x.m.n, ing: x.I.map(([a]) => ({ n: a, col: (ICOL[a] || ["#ccc"])[0], forma: (ICOL[a] || [0, "cubo"])[1] })), recipiente: recipiente(x.m.n), punto: CK.punto };
+  CK.rec = { id: x.m.n, ing: x.I.map(([a, g]) => ({ n: a, g, col: (ICOL[a] || ["#ccc"])[0], forma: (ICOL[a] || [0, "cubo"])[1] })), recipiente: recipiente(x.m.n), punto: CK.punto };
   CK.i = Math.min(CK.i, CK.steps.length - 1);
   const ks = [...new Set(CK.steps.map((s) => s.punto).filter(Boolean))];
   CK.pks = ks;

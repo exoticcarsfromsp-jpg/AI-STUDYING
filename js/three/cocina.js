@@ -5,6 +5,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
 import { Cocinero } from './cocinero.js';
+import { crearPieza, huevoCascado } from './comida.js';
+import { ESC } from './escenas.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -42,7 +44,7 @@ export class KitchenScene {
     Object.assign(key.shadow.camera, { left: -1.5, right: 1.5, top: 2.2, bottom: -.5, near: .5, far: 8 });
     scene.add(key);
     const fill = new THREE.DirectionalLight(0xbcd4ff, .6); fill.position.set(-2.5, 2, 1); scene.add(fill);
-    this.glow = new THREE.PointLight(0xff7a2a, 0, 1.2); this.glow.position.copy(G0).add(V(0, .1, 0)); scene.add(this.glow);
+    this.glow = new THREE.PointLight(0xff7a2a, 0, 1.2); this.glow.position.copy(G0).add(V(0, .004, 0)); // a ras del fuego: ilumina la sartén y el entorno sin quemar el color de la comida scene.add(this.glow);
     this.cocina();
 
     this.group = new THREE.Group(); this.group.position.copy(G0); scene.add(this.group);
@@ -104,30 +106,7 @@ export class KitchenScene {
   reposo(t) { return { R: this.w(.2, .05 + Math.sin(t) * .004, -.2), L: this.w(-.2, .05, -.2), lean: 8, look: this.w(0, .05, 0), cR: .3, cL: .3 }; }
 
   // ───────── alimentos (tamaño real) ─────────
-  pieza(ing, s = 1) {
-    const mat = this.m(new THREE.Color(ing.col), { roughness: .55 });
-    let geo;
-    switch (ing.forma) {
-      case 'grano': geo = new THREE.CapsuleGeometry(.004 * s, .008 * s, 3, 6); break;
-      case 'hoja': geo = new THREE.SphereGeometry(.03 * s, 10, 6); break;
-      case 'loncha': geo = new THREE.BoxGeometry(.07 * s, .004 * s, .05 * s); break;
-      case 'esfera': geo = new THREE.SphereGeometry(.014 * s, 12, 10); break;
-      case 'filete': geo = new THREE.BoxGeometry(.14 * s, .022 * s, .09 * s, 4, 1, 4); break;
-      case 'rodaja': geo = new THREE.CylinderGeometry(.022 * s, .022 * s, .007 * s, 16); break;
-      case 'tira': geo = new THREE.BoxGeometry(.06 * s, .008 * s, .01 * s); break;
-      case 'polvo': geo = new THREE.SphereGeometry(.004 * s, 6, 4); break;
-      case 'huevo': geo = new THREE.SphereGeometry(.022 * s, 16, 12); break;
-      case 'pan': geo = new THREE.BoxGeometry(.1 * s, .015 * s, .09 * s); break;
-      case 'liquido': geo = new THREE.SphereGeometry(.01 * s, 8, 6); break;
-      default: geo = new THREE.BoxGeometry(.024 * s, .022 * s, .024 * s);
-    }
-    if (ing.forma === 'filete') { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setX(i, x * (1 - .25 * (z / (.045 * s)) ** 2)); } geo.computeVertexNormals(); }
-    const mesh = new THREE.Mesh(geo, mat);
-    if (ing.forma === 'hoja') mesh.scale.set(1, .15, .6);
-    if (ing.forma === 'huevo') mesh.scale.set(1, 1.3, 1);
-    mesh.castShadow = true;
-    return mesh;
-  }
+  pieza(ing, s = 1) { return crearPieza(ing, s); }
   // ───────── utensilios ─────────
   olla() {
     const g = new THREE.Group(), mat = this.m(0xc3c8cf, { metalness: .85, roughness: .22, side: THREE.DoubleSide });
@@ -143,7 +122,8 @@ export class KitchenScene {
     const base = new THREE.Mesh(new THREE.CylinderGeometry(.13, .11, .04, 40, 1, true), mat); base.position.y = .02; g.add(base);
     const bot = new THREE.Mesh(new THREE.CircleGeometry(.11, 40), mat); bot.rotation.x = -Math.PI / 2; bot.position.y = .004; g.add(bot);
     const mango = new THREE.Mesh(new THREE.CylinderGeometry(.011, .014, .2, 12), this.m(0x151515)); mango.rotation.z = Math.PI / 2 - .12; mango.position.set(.22, .04, 0); g.add(mango);
-    g.userData.mango = V(.3, .05, 0);
+    g.rotation.y = .6; // mango girado hacia el cocinero (así lo coge sin estirarse)
+    g.userData.mango = V(.25, .05, -.17);
     g.traverse((o) => (o.castShadow = true));
     return g;
   }
@@ -215,6 +195,9 @@ export class KitchenScene {
   // ───────── escenas ─────────
   setStep(step, rec, idx) {
     this.clear(); this.t0 = this.tt;
+    // escena específica para lo que dice el paso (lavar, voltear la tortilla, pelar huevos...)
+    const vis = step.v || (step.a === 'cortar' ? 'cortar' : null);
+    if (vis && ESC[vis]) { try { ESC[vis](this, step, rec); return; } catch (e) { console.warn('escena', vis, e); this.clear(); this.t0 = this.tt; } }
     const G = this.group, a = step.a, f = step.f || '';
     const sol = this.ingDe(rec, step, (i) => !['liquido', 'polvo'].includes(i.forma));
     const pick = (l, k) => l[k % l.length];
@@ -224,14 +207,14 @@ export class KitchenScene {
       const fu = this.fuego(); G.add(fu);
       const pot = this.olla(); pot.position.y = .012; G.add(pot);
       const lleno = f === 'agua' ? .4 : 1;
-      const water = new THREE.Mesh(new THREE.CircleGeometry(.122, 40), this.m(/avena/.test(sol[0]?.n || '') ? '#e9dcc0' : '#8cc4e0', { transparent: true, opacity: .8, roughness: .05, metalness: .1 }));
+      const water = new THREE.Mesh(new THREE.CircleGeometry(.122, 40), this.m(/avena/.test(sol[0]?.n || '') ? '#e9dcc0' : /pasta|arroz|fideos/.test(sol[0]?.n || '') ? '#d8e4e4' : '#8cc4e0', { transparent: true, opacity: .55, roughness: .05, metalness: .1, depthWrite: false }));
       water.rotation.x = -Math.PI / 2; water.position.y = .11; G.add(water);
       const nivel = f === 'vapor' ? 0 : 1;
       const dentro = [], fuera = [];
       const vaporera = f === 'vapor';
       if (vaporera) { const cesta = new THREE.Mesh(new THREE.CylinderGeometry(.12, .1, .05, 30, 1, true), this.m(0xc8ccd2, { metalness: .8, roughness: .3, side: THREE.DoubleSide, wireframe: false })); cesta.position.y = .13; G.add(cesta); }
       const nDentro = f === 'meter' ? 0 : f === 'agua' ? 0 : 12;
-      for (let i = 0; i < nDentro; i++) { const p = this.pieza(pick(sol, i)); const r = rnd(0, .08), an = rnd(0, 6.3); p.userData = { x: Math.cos(an) * r, z: Math.sin(an) * r, o: rnd(0, 6) }; p.position.set(p.userData.x, vaporera ? .14 : .1, p.userData.z); G.add(p); dentro.push(p); }
+      for (let i = 0; i < nDentro; i++) { const ing = pick(sol, i), p = this.pieza(ing); const r = rnd(0, .08), an = rnd(0, 6.3), hondo = ['huevo', 'patata', 'boniato'].includes(ing.n) || ing.forma === 'huevo'; p.userData = { x: Math.cos(an) * r, z: Math.sin(an) * r, o: rnd(0, 6), y: vaporera ? .14 : hondo ? rnd(.03, .05) : rnd(.04, .1) }; if (ing.forma === 'huevo') p.rotation.z = Math.PI / 2; p.position.set(p.userData.x, p.userData.y, p.userData.z); G.add(p); dentro.push(p); }
       const burbujas = [], bm = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .55 });
       for (let i = 0; i < 30; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(rnd(.003, .008), 8, 6), bm); b.userData = { x: rnd(-.1, .1), z: rnd(-.1, .1), o: Math.random() }; G.add(b); burbujas.push(b); }
       const v = this.vapor(16, .13, .09); G.add(v);
@@ -256,10 +239,13 @@ export class KitchenScene {
           if (c !== ciclo) { ciclo = c; const src = enBol[c % enBol.length]; mano.material = src.material; mano.geometry = src.geometry; }
           const lleva = k > .3 && k < .66; mano.visible = lleva;
           enBol[ciclo % enBol.length].visible = !(k > .26 && k < 1) || c >= enBol.length * 3;
-          if (k > .66 && !caen.find((x) => x.userData.c === c)) { const p = mano.clone(); p.position.copy(mano.position); p.userData = { c, vy: 0, x: rnd(-.06, .06), z: rnd(-.06, .06), r: rnd(1, 4) }; p.visible = true; G.add(p); caen.push(p); if (caen.length > 14) G.remove(caen.shift()); }
+          if (k > .66 && !caen.find((x) => x.userData.c === c)) { const p = mano.clone(); p.position.copy(mano.position); p.userData = { c, vy: 0, x: rnd(-.06, .06), z: rnd(-.06, .06), r: rnd(1, 4), fondo: rnd(.03, .07) }; p.visible = true; G.add(p); caen.push(p); if (caen.length > 14) G.remove(caen.shift()); }
           for (const p of caen) {
-            if (p.position.y > .105) { p.userData.vy -= 9.8 * dt; p.position.y = Math.max(.1, p.position.y + p.userData.vy * dt); p.position.x += (p.userData.x - p.position.x) * .1; p.position.z += (p.userData.z - p.position.z) * .1; p.rotation.x += p.userData.r * dt; }
-            else p.position.y = .1 + Math.sin(t * 3 + p.userData.r) * .003;
+            // cae, entra en el agua y se hunde despacio hasta el fondo
+            const u = p.userData;
+            if (p.position.y > .11) { u.vy -= 9.8 * dt; p.position.y += u.vy * dt; p.position.x += (u.x - p.position.x) * .1; p.position.z += (u.z - p.position.z) * .1; p.rotation.x += u.r * dt; }
+            else if (p.position.y > u.fondo) { u.vy = Math.max(u.vy * .9, -.08); p.position.y = Math.max(u.fondo, p.position.y + u.vy * dt); }
+            else p.position.y = u.fondo + Math.sin(t * 3 + u.r) * .002;
           }
           burbujas.forEach((b) => { const q = (t * 1.2 + b.userData.o) % 1; b.position.set(b.userData.x, .02 + q * .09, b.userData.z); b.scale.setScalar(.5 + q); b.visible = q < .95; });
           this.llamas(fu, t, step.fuego || 3); this.animVapor(v, t, .6);
@@ -291,19 +277,19 @@ export class KitchenScene {
         // agua calentándose o cocción: remover de vez en cuando con la cuchara; la tapa a medias
         const cuch = this.herramienta('cuchara'); this.sujetar('Right', cuch, V(0, 0, 0));
         const remueve = f === 'cocer' && !vaporera;
-        if (vaporera) { const tapa = new THREE.Mesh(new THREE.SphereGeometry(.13, 30, 10, 0, Math.PI * 2, 0, Math.PI / 5), this.m(0xc3c8cf, { metalness: .85, roughness: .25, side: THREE.DoubleSide })); tapa.position.y = .06; G.add(tapa); }
+        if (vaporera || step.tapa) { const tapa = new THREE.Mesh(new THREE.SphereGeometry(.2, 30, 10, 0, Math.PI * 2, 0, .7), this.m(0xc3c8cf, { metalness: .85, roughness: .25, side: THREE.DoubleSide })); tapa.position.set(step.tapa && !vaporera ? .045 : 0, .14 - .2 * Math.cos(.7) + (vaporera ? .05 : 0), 0); tapa.rotation.z = step.tapa && !vaporera ? -.12 : 0; const pomo = new THREE.Mesh(new THREE.CylinderGeometry(.012, .018, .02, 14), this.m(0x1b1b1d)); pomo.position.y = .2 + .008; tapa.add(pomo); G.add(tapa); }
         this.mano = (t) => {
           const k = (t % 6) / 6;
           if (f === 'agua') return { R: this.w(.12 + Math.sin(t * 2) * .01, .05, .2), L: this.w(-.15, .13, -.02), lean: 20, look: this.w(0, .1, 0), cR: .75, cL: .7, palmaL: 'dentro', palmaR: 'dentro' };
-          const R = remueve && k < .55 ? this.w(Math.cos(t * 4) * .05, .32, Math.sin(t * 4) * .05) : this.w(.2, .06, -.18);
+          const R = remueve && k < .55 && !step.tapa ? this.w(Math.cos(t * 4) * .05, .32, Math.sin(t * 4) * .05) : this.w(.2, .06, -.18);
           return { R, L: this.w(-.15, .13, -.02), lean: 14, look: this.w(0, .1, 0), cR: .85, cL: .7, palmaR: 'dentro', palmaL: 'dentro' };
         };
         this.anim = (t) => {
-          cuch.visible = remueve; cuch.rotation.set(0, 0, 0);
+          cuch.visible = remueve && !step.tapa; cuch.rotation.set(0, 0, 0);
           const hierve = f === 'agua' ? Math.min(1, t / 8) : 1;
           burbujas.forEach((b) => { const q = (t * (.5 + hierve) + b.userData.o) % 1; b.position.set(b.userData.x, .02 + q * .09, b.userData.z); b.scale.setScalar(.5 + q); b.visible = q < hierve; });
           water.position.y = f === 'agua' ? .04 + lleno * .07 + Math.min(1, t / 3) * .0 : .11 + Math.sin(t * 9) * .001;
-          dentro.forEach((p, i) => { p.position.x = p.userData.x + Math.sin(t * 1.5 + i) * .004; p.position.y = (vaporera ? .14 : .1) + Math.sin(t * 3 + p.userData.o) * .004; p.rotation.y += .004; });
+          dentro.forEach((p, i) => { p.position.x = p.userData.x + Math.sin(t * 1.5 + i) * .004; p.position.y = p.userData.y + Math.sin(t * 3 + p.userData.o) * .004; p.rotation.y += .004; });
           this.llamas(fu, t, step.fuego ?? 2); this.animVapor(v, t, hierve);
           fu.userData.mando.rotation.y = f === 'agua' ? Math.sin(t * 2) * .3 : 0;
         };
@@ -333,7 +319,7 @@ export class KitchenScene {
       } else if (f === 'calentar') {
         const gota = new THREE.Mesh(new THREE.CircleGeometry(.03, 20), this.m(0xc9b13a, { roughness: .05, transparent: true, opacity: .7 })); gota.rotation.x = -Math.PI / 2; gota.position.y = .007; pan.add(gota);
         this.glow.intensity = 1;
-        this.mano = (t) => ({ R: this.w(.02, .13 + Math.sin(t * 1.3) * .01, -.02), L: this.w(.3, .07, .0), lean: 16, look: this.w(0, .02, 0), cR: .1, cL: .8, palmaL: 'dentro' });
+        this.mano = (t) => ({ R: this.w(.02, .13 + Math.sin(t * 1.3) * .01, -.02), L: this.w(.23, .09, -.19), lean: 16, look: this.w(0, .02, 0), cR: .1, cL: .8, palmaL: 'dentro' });
         this.anim = (t) => { gota.scale.setScalar(1 + Math.min(1, t / 5) * 1.5); gota.material.opacity = .7 - Math.min(.4, t / 10); this.llamas(fu, t, step.fuego || 3); this.animVapor(v, t, Math.min(1, t / 6) * .5); };
       } else if (grill) {
         const ing = sol.find((i) => i.forma === 'filete') || sol[0];
@@ -342,7 +328,7 @@ export class KitchenScene {
         const piezas = [];
         for (let i = 0; i < n; i++) {
           const pz = this.pieza(ing.forma === 'huevo' ? { col: '#f6d872', forma: 'pan' } : ing.forma === 'filete' ? ing : { ...ing, forma: ing.forma === 'grano' ? 'pan' : ing.forma }, ing.forma === 'filete' ? 1 : 1.2);
-          const mats = [pz.material.clone(), pz.material.clone()]; pz.userData = { mats, x: (i - (n - 1) / 2) * .07 };
+          const mats = [pz.material.clone(), pz.material.clone()]; pz.userData = { ...pz.userData, mats, x: (i - (n - 1) / 2) * .07 };
           pz.material = mats[0]; pz.position.set(pz.userData.x, .022, 0); pan.add(pz); piezas.push(pz);
         }
         const pinz = this.herramienta('pinzas'); this.sujetar('Right', pinz, V(0, 0, 0));
@@ -350,14 +336,14 @@ export class KitchenScene {
         this.mano = (t) => {
           const k = (t % 5) / 5;
           const R = voltea ? ruta([[0, this.w(.12, .14, .1)], [.3, this.w(.02, .06, .08)], [.5, this.w(.0, .16, .06)], [.62, this.w(-.02, .07, .05)], [1, this.w(.12, .14, .1)]], k) : this.w(.14 + Math.sin(t) * .01, .12, .12);
-          return { R, L: this.w(.32, .07, .0), lean: 16, look: this.w(0, .02, 0), cR: .7, cL: .85, palmaR: 'dentro', palmaL: 'dentro' };
+          return { R, L: this.w(.23, .09, -.19), lean: 16, look: this.w(0, .02, 0), cR: .7, cL: .85, palmaR: 'dentro', palmaL: 'dentro' };
         };
         this.anim = (t, dt) => {
           const k = (t % 5) / 5;
           piezas.forEach((p) => {
             // la cara de abajo se dora con el tiempo
             const tostado = Math.min(.75, t / (step.seg || 180) * 1.2 + .1);
-            p.material.color.copy(base).lerp(dorado, voltea ? .75 : tostado);
+            p.material.color.copy(p.userData.base || base).lerp(dorado, (voltea ? .75 : tostado) * (p.userData.vc ? .8 : 1));
             if (voltea && k > .45 && k < .62) { const q = (k - .45) / .17; p.rotation.x = q * Math.PI; p.position.y = .022 + Math.sin(q * Math.PI) * .07; }
             else if (voltea) { p.rotation.x = k >= .62 ? Math.PI : 0; p.position.y = .022; }
             else p.position.y = .022 + Math.sin(t * 30) * .0008;
@@ -374,12 +360,12 @@ export class KitchenScene {
         const esp = this.herramienta('espatula'); this.sujetar('Right', esp, V(0, 0, 0));
         this.mano = (t) => {
           const c = (t * .5) % 1, salto = c < .2 ? Math.sin(c / .2 * Math.PI) : 0;
-          return { R: this.w(Math.cos(t * 3) * .05, .1, -.06 + Math.sin(t * 3) * .03), L: this.w(.3 - salto * .03, .07 + salto * .05, 0), lean: 16, look: this.w(0, .02, 0), cR: .85, cL: .9, palmaR: 'dentro', palmaL: 'dentro' };
+          return { R: this.w(Math.cos(t * 3) * .05 - .02, .21, -.13 + Math.sin(t * 3) * .03), L: this.w(.23 - salto * .03, .09 + salto * .05, -.19), lean: 16, look: this.w(0, .02, 0), cR: .85, cL: .9, palmaR: 'dentro', palmaL: 'dentro' };
         };
         this.anim = (t) => {
           const c = (t * .5) % 1, salto = c < .2 ? Math.sin(c / .2 * Math.PI) : 0;
           pan.rotation.z = salto * .15; pan.position.y = .012 + salto * .03;
-          esp.rotation.set(-1.1, 0, 0);
+          esp.rotation.set(1.0, 0, 0);
           piezas.forEach((p) => { const s = c < .3 ? Math.max(0, Math.sin((c + p.userData.o * .05) / .3 * Math.PI)) : 0; p.position.set(p.userData.x + Math.sin(t * 3) * .006, .02 + s * .09, p.userData.z); p.rotation.x += s * .2; p.material.color.lerp(new THREE.Color(0x7a4a22), .0004); });
           chisp.forEach((ch) => { const q = (t * 1.4 + ch.userData.o) % 1; ch.position.set(ch.userData.x, .03 + q * .12, ch.userData.z); ch.visible = q < .5; });
           this.llamas(fu, t, step.fuego || 3); this.animVapor(v, t, .7);
@@ -444,10 +430,30 @@ export class KitchenScene {
         }
         const cuchillo = this.herramienta('cuchillo'); this.sujetar('Right', cuchillo, V(0, 0, 0));
         const tenedor = new THREE.Mesh(new THREE.BoxGeometry(.008, .004, .16), this.m(0xdfe3e8, { metalness: .9, roughness: .2 })); G.add(tenedor); this.sujetar('Left', tenedor, V(0, -.01, .04));
-        this.mano = (t) => { const k = (t % 3) / 3; return { R: this.w(.1, .08 + Math.abs(Math.sin(t * 4)) * .02, .07), L: this.w(-.08, .07, .03), lean: 20, look: this.w(0, .03, 0), cR: .9, cL: .9, palmaR: 'dentro', palmaL: 'dentro' }; };
+        // 1) reposa entera (cubiertos en la tabla, reloj de arena y vapor) · 2) se corta y se ve el punto
+        const cuchT = this.herramienta('cuchillo'); G.add(cuchT); cuchT.position.set(.12, .02, .02); cuchT.rotation.set(0, -.25, Math.PI / 2);
+        const tenT = tenedor.clone(); G.add(tenT); tenT.position.set(.155, .014, .0); tenT.rotation.set(0, -.2, 0);
+        const glass = this.m(0xbfe3ff, { transparent: true, opacity: .35 }), reloj = new THREE.Group();
+        const r1 = new THREE.Mesh(new THREE.ConeGeometry(.022, .036, 18), glass); r1.position.y = .018; r1.rotation.x = Math.PI; reloj.add(r1);
+        const r2 = new THREE.Mesh(new THREE.ConeGeometry(.022, .036, 18), glass); r2.position.y = .054; reloj.add(r2);
+        const arA = new THREE.Mesh(new THREE.ConeGeometry(.016, .022, 18), this.m(0xffb347)); arA.position.y = .045; reloj.add(arA);
+        const arB = new THREE.Mesh(new THREE.ConeGeometry(.016, .022, 18), this.m(0xffb347)); arB.position.y = .011; reloj.add(arB);
+        reloj.position.set(-.13, .012, .05); reloj.scale.setScalar(1.3); G.add(reloj);
+        const entero = new THREE.Mesh(new THREE.BoxGeometry(.158, .025, .086), this.m(0x6b3b1e, { roughness: .6 })); entero.position.set(.005, .03, 0); G.add(entero);
+        const vap = []; for (let i = 0; i < 5; i++) { const v = new THREE.Mesh(new THREE.SphereGeometry(.012, 8, 6), this.m(0xffffff, { transparent: true, opacity: .25, depthWrite: false })); G.add(v); vap.push(v); }
+        const T1 = 5.5, CIC = 10;
+        this.mano = (t) => {
+          const c = t % CIC;
+          if (c < T1) return { ...this.reposo(t), look: this.w(0, .03, 0) };
+          return { R: this.w(.1, .08 + Math.abs(Math.sin(t * 4)) * .02, .07), L: this.w(-.08, .07, .03), lean: 20, look: this.w(0, .03, 0), cR: .9, cL: .9, palmaR: 'dentro', palmaL: 'dentro' };
+        };
         this.anim = (t) => {
+          const c = t % CIC, corta = c >= T1, k = Math.min(1, c / T1);
+          cuchillo.visible = tenedor.visible = corta; cuchT.visible = tenT.visible = entero.visible = !corta; lonchas.forEach((l) => (l.visible = corta));
           cuchillo.rotation.set(-.2, -Math.PI / 2 + .2, 0); tenedor.rotation.set(.8, .3, 0);
-          lonchas.forEach((l, i) => { const ab = Math.min(1, Math.max(0, t / 2 - i * .25)); l.position.x = -.06 + i * .026 + ab * i * .012; l.rotation.z = -ab * .5; });
+          arA.scale.setScalar(Math.max(.05, 1 - k)); arB.scale.setScalar(Math.max(.05, k));
+          vap.forEach((v, i) => { const u = (c * .35 + i / 5) % 1; v.visible = !corta; v.position.set(Math.sin(u * 6 + i) * .02 + (i - 2) * .018, .05 + u * .16, Math.cos(u * 5 + i) * .01); v.scale.setScalar(.6 + u * 1.4); v.material.opacity = .28 * (1 - u); });
+          lonchas.forEach((l, i) => { const ab = corta ? Math.min(1, Math.max(0, (c - T1) / 1.6 - i * .25)) : 0; l.position.x = -.06 + i * .026 + ab * i * .012; l.rotation.z = -ab * .5; });
         };
         this.toma = { p: V(.08, .26, .36), o: V(0, .03, 0) };
       } else {
@@ -504,7 +510,16 @@ export class KitchenScene {
       const res = new THREE.Mesh(new THREE.BoxGeometry(.38, .006, .006), new THREE.MeshBasicMaterial({ color: 0xff4400 })); res.position.set(0, .26, 0); oven.add(res);
       const bandeja = new THREE.Group(); const tray = new THREE.Mesh(new THREE.BoxGeometry(.34, .01, .24), this.m(0x9a9a9a, { metalness: .8 })); bandeja.add(tray);
       const ingL = this.ingDe(rec, step), base = ingL.map((i) => new THREE.Color(i.col)), piezas = [];
-      for (let i = 0; i < 12; i++) { const p = this.pieza(pick(ingL, i), 1.1); p.position.set(rnd(-.14, .14), .015, rnd(-.09, .09)); p.rotation.y = rnd(0, 3); p.userData.c = base[i % base.length]; bandeja.add(p); piezas.push(p); }
+      const nH = ingL.some((i) => i.forma === 'filete') ? 2 : 14;
+      if (step.v === 'cazuela') {
+        // cazuela de barro con la salsa y los huevos cascados encima
+        const pts = [new THREE.Vector2(0, 0), new THREE.Vector2(.11, 0), new THREE.Vector2(.125, .04), new THREE.Vector2(.13, .045)];
+        const caz = new THREE.Mesh(new THREE.LatheGeometry(pts, 40), this.m(0xa0522d, { roughness: .7, side: THREE.DoubleSide })); caz.position.y = .006; bandeja.add(caz);
+        const salsa = new THREE.Mesh(new THREE.CircleGeometry(.115, 36), this.m(0xb8261c, { roughness: .35 })); salsa.rotation.x = -Math.PI / 2; salsa.position.y = .036; bandeja.add(salsa);
+        for (let i = 0; i < 2; i++) { const h = huevoCascado(); h.position.set(i ? .04 : -.04, .038, i ? .02 : -.02); h.rotation.y = i * 2; bandeja.add(h); piezas.push(h); }
+        tray.visible = false;
+      } else for (let i = 0; i < nH; i++) { const ing = pick(ingL, i), p = this.pieza(ing, nH === 2 ? 1 : 1.1); p.position.set(nH === 2 ? (i - .5) * .14 : rnd(-.14, .14), .015, nH === 2 ? 0 : rnd(-.09, .09)); p.rotation.y = nH === 2 ? 0 : rnd(0, 3); p.userData.c = p.userData.base || base[i % base.length]; bandeja.add(p); piezas.push(p); }
+      if (nH === 2 && step.v !== 'cazuela') for (let i = 0; i < 4; i++) { const l = this.pieza({ n: 'limón', col: '#f2e05a', forma: 'rodaja' }); l.position.set(rnd(-.12, .12), .03, rnd(-.07, .07)); bandeja.add(l); }
       bandeja.position.set(0, .08, f === 'meter' ? .3 : 0); oven.add(bandeja);
       oven.position.set(0, 0, -.02); G.add(oven);
       const luz = new THREE.PointLight(0xff7a1a, f === 'meter' ? 0 : 1.6, .6); luz.position.set(0, .18, 0); oven.add(luz);
@@ -520,7 +535,7 @@ export class KitchenScene {
         if (f === 'precalentar') knob.rotation.y = Math.min(1.8, t * 1.2);
         luz.intensity = f === 'meter' ? 0 : 1.4 + Math.sin(t * 3) * .3;
         res.material.color.setHSL(.03, 1, .4 + Math.min(1, t / 4) * .1 + Math.sin(t * 3) * .05);
-        if (f === 'cocer') piezas.forEach((p) => p.material.color.copy(p.userData.c).lerp(new THREE.Color(0x8a4b1c), Math.min(.55, t / 40)));
+        if (f === 'cocer') piezas.forEach((p) => { if (p.userData.clara) { const k = Math.min(1, t / 10); p.userData.clara.material.opacity = .55 + k * .45; return; } p.material.color.copy(p.userData.c).lerp(new THREE.Color(0x8a4b1c), Math.min(.55, t / 40)); });
       };
     }
 
@@ -547,12 +562,15 @@ export class KitchenScene {
         const plato = rec.recipiente === 'bol' ? this.bol(0x1f4e5f, .1) : this.plato(); G.add(plato);
         const piezas = [];
         rec.ing.forEach((ing, i) => {
-          const n = ['filete', 'pan', 'huevo'].includes(ing.forma) ? 1 + (ing.forma === 'huevo') : ing.forma === 'polvo' ? 10 : ing.forma === 'grano' ? 24 : 5;
+          const n = ['filete', 'pan', 'huevo'].includes(ing.forma) ? 1 + (ing.forma === 'huevo') : ing.forma === 'polvo' ? 10 : ing.forma === 'grano' ? 30 : ing.forma === 'liquido' ? 0 : 9;
           const ang = i / rec.ing.length * Math.PI * 2;
+          // los granos (arroz, cuscús, quinoa, lentejas...) forman un montoncito
+          if (ing.forma === 'grano' || ing.forma === 'liquido') { const mo = new THREE.Mesh(new THREE.SphereGeometry(ing.forma === 'grano' ? .05 : .035, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), this.m(ing.col, { roughness: ing.forma === 'grano' ? .85 : .2 })); mo.scale.y = ing.forma === 'grano' ? .45 : .12; const r0 = i === 0 ? 0 : .055; mo.userData = { x: Math.cos(ang) * r0, z: Math.sin(ang) * r0, d: i * .7, monte: 1 }; G.add(mo); piezas.push(mo); }
           for (let k = 0; k < n; k++) {
             const p = this.pieza(ing);
             const r = i === 0 ? rnd(0, .025) : rnd(.03, .08);
-            p.userData = { x: Math.cos(ang) * r + rnd(-.015, .015), z: Math.sin(ang) * r + rnd(-.015, .015), d: i * .7 + k * .05 };
+            const rr = ing.forma === 'grano' ? (i === 0 ? rnd(0, .035) : .055 + rnd(-.03, .03)) : r;
+            p.userData = { x: Math.cos(ang) * rr + rnd(-.015, .015) * (ing.forma === 'grano' ? 0 : 1), z: Math.sin(ang) * rr + rnd(-.015, .015) * (ing.forma === 'grano' ? 0 : 1), d: i * .7 + k * .05, sobre: ing.forma === 'grano' };
             p.rotation.y = rnd(0, 6); G.add(p); piezas.push(p);
           }
         });
@@ -560,7 +578,7 @@ export class KitchenScene {
         this.mano = (t) => { const tt = t % T, i = Math.min(rec.ing.length - 1, Math.floor(tt / .7)), ang = i / rec.ing.length * Math.PI * 2; return { R: this.w(Math.cos(ang) * .06, .12 + Math.abs(Math.sin(tt * Math.PI / .7)) * .05, Math.sin(ang) * .06), L: this.w(-.18, .05, -.05), lean: 16, look: this.w(0, .02, 0), cR: .6, cL: .3 }; };
         this.anim = (t) => {
           const tt = t % T;
-          piezas.forEach((p) => { const k = Math.min(1, Math.max(0, (tt - p.userData.d) / .4)), e = 1 - Math.pow(1 - k, 3); p.visible = k > 0; p.position.set(p.userData.x, (rec.recipiente === 'bol' ? .03 : .015) + (1 - e) * .12, p.userData.z); });
+          piezas.forEach((p) => { const k = Math.min(1, Math.max(0, (tt - p.userData.d) / .4)), e = 1 - Math.pow(1 - k, 3); p.visible = k > 0; if (p.userData.monte) { p.position.set(p.userData.x, rec.recipiente === 'bol' ? .025 : .012, p.userData.z); p.scale.x = p.scale.z = Math.max(.01, e); return; } p.position.set(p.userData.x, (rec.recipiente === 'bol' ? .03 : .015) + (1 - e) * .12 + (p.userData.sobre ? .018 : 0), p.userData.z); });
         };
         this.toma = { p: V(.04, .34, .42), o: V(0, .02, 0) };
       }

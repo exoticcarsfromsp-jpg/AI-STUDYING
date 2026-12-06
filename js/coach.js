@@ -257,6 +257,33 @@ const KB = [
   ["coc", "¿Cuánto aceite uso?|cuanto aceite|cucharada de aceite|aceite de oliva", "1 cucharada = 10 g = 90 kcal. Para la plancha basta con 1 cucharadita (5 g) extendida con papel. Mídelo: es donde más calorías se cuelan."],
   ["coc", "¿Cómo conservo el arroz cocido?|arroz recalentado|guardar arroz", "Enfríalo rápido (extendido en un plato) y a la nevera en menos de 1 h. Consúmelo en 1-2 días y recaliéntalo bien caliente."],
   ["coc", "¿Qué utensilios necesito para cocinar sano?|utensilios cocina|que necesito en la cocina", "Báscula de cocina, sartén antiadherente, olla, bandeja de horno, táperes y, si puedes, una freidora de aire o vaporera. Con eso haces todo el plan."],
+  // ───── Ampliación 2026-12: app, rutinas nuevas y dudas frecuentes ─────
+  ["app", "¿Cómo cambio un ejercicio por otro?|cambiar un ejercicio|sustituir ejercicio|no me gusta este ejercicio|reemplazar ejercicio|quitar un ejercicio", "En la pestaña Rutina, cada ejercicio tiene el botón **⇄ Cambiar ejercicio**. Se abre un buscador: arriba salen los **parecidos** (mismo movimiento) y puedes filtrar por músculo o escribir el nombre. Toca el que quieras y se cambia manteniendo series y repeticiones. También puedes decirme «cambia el press banca» y te doy opciones."],
+  ["app", "¿Cómo funciona el temporizador de descanso?|temporizador|cronometro|timer|descanso entre series app|cuenta atras", "Al pulsar «Guardar ✓» en una serie arranca solo el **descanso** recomendado para ese ejercicio (aro naranja arriba). Puedes sumar o restar 15 s, o saltarlo con ✕. Suena un pitido en los últimos 3 segundos. También hay un botón «⏱ Descanso» en cada ejercicio, y en los isométricos (plancha, hollow…) un «▶ Cronómetro de la serie». Si me escribes «pon un temporizador de 90 segundos», lo arranco yo."],
+  ["app", "¿Qué rutinas hay?|tipos de rutina|estilos de rutina|que estilos hay|lista de rutinas", "Tienes 27 estilos: full body, torso/pierna, push/pull/legs, un músculo por día, Arnold, PHUL, powerbuilding, fuerza en básicos, superseries antagonistas, torso/pierna/full body, glúteo y pierna, tren superior, tren inferior, brazos y hombros, espalda sana, abdomen y core, calistenia, cardio y HIIT, definición, recomposición, tonificación, atlético, fuerza para corredores, exprés corto, salud y forma y mayores de 50. Cámbialo en Rutina › «Rehacer mi plan» › «Elegir estilo manualmente»."],
+  ["ent", "¿Qué es el powerbuilding?|powerbuilding|fuerza e hipertrofia|mezclar fuerza y musculo", "El **powerbuilding** mezcla fuerza y estética: los días pesados haces los básicos (sentadilla, press banca, peso muerto) a 3-6 repeticiones con descansos largos, y luego accesorios a 8-15 repeticiones para ganar músculo. Es ideal si ya tienes base y quieres subir marcas sin dejar de ganar tamaño."],
+  ["ent", "¿Qué son las superseries antagonistas?|antagonistas|superserie pecho espalda|biserie|ejercicios emparejados", "Son parejas de ejercicios de músculos opuestos hechas seguidas: pecho + espalda, bíceps + tríceps, cuádriceps + isquios. Mientras uno trabaja, el otro descansa, así ahorras hasta un 40 % del tiempo sin perder rendimiento. Descansa 60-90 s después de cada pareja."],
+  ["ent", "Rutina para corredores|soy corredor|corro y quiero hacer pesas|fuerza para correr|running y gimnasio", "Para correr mejor y lesionarte menos: 2-3 días de fuerza con sentadilla o zancadas, peso muerto rumano, hip thrust, gemelos y core (plancha, pallof). Pocas series pesadas (3-6 reps) y alejadas de tus series de calidad. Elige el estilo «Fuerza para corredores» en tu plan."],
+  ["ent", "¿Cómo calculo mi 1RM?|1rm|repeticion maxima|maximo en press banca|cuanto levanto como maximo", "Tu 1RM es el peso máximo que levantas una vez. No hace falta probarlo: con una serie de 3-8 repeticiones se estima con la fórmula de Epley: **peso × (1 + reps / 30)**. Ejemplo: 80 kg × 6 reps ≈ 96 kg. FORJA lo usa para calcular tus rangos."],
+  ["ent", "¿Cómo tener hombros más anchos?|hombros anchos|espalda en v|cuerpo en v|ensanchar", "La «V» sale de deltoides laterales y dorsales: elevaciones laterales (3-4 series de 12-20, 2-3 veces por semana), dominadas o jalón, y press militar. Bajar grasa también ayuda mucho: la cintura se estrecha y la V se marca más."],
+  ["ent", "Mis gemelos no crecen|gemelos pequeños|gemelos no crecen|aumentar gemelos|pantorrillas", "Los gemelos tienen mucha genética, pero responden a: recorrido completo (estira abajo 2 s), 3-4 días por semana, 10-20 reps y combinar de pie (gemelo) y sentado (sóleo). Muchos solo hacen medio recorrido rápido: ahí está el fallo."],
+  ["ent", "Tengo las piernas delgadas|piernas de pollo|no tengo piernas|aumentar piernas|muslos delgados", "Sentadilla (o prensa), peso muerto rumano, zancadas y curl femoral, 2 días por semana, 10-16 series semanales y progresión de peso. Y nunca te saltes el día de pierna 😉."],
+  ["ent", "¿Calistenia o pesas?|calistenia vs gimnasio|peso corporal o pesas|se puede ganar musculo sin pesas", "Con calistenia se gana mucho músculo si progresas en dificultad (más reps, versiones más duras, lastre). Las pesas facilitan subir la carga poco a poco, sobre todo en piernas. Si entrenas en parque, FORJA te da progresiones de dominadas, fondos y pierna."],
+  ["ent", "¿En qué orden hago los ejercicios?|orden de los ejercicios|primero que ejercicio|que ejercicio va primero", "Primero los multiarticulares pesados (sentadilla, press, peso muerto, dominadas) cuando estás fresco, después los accesorios y al final el aislamiento y el core. Si quieres priorizar un músculo, ponlo al principio."],
+  ["ent", "¿Qué son las series de aproximación?|series de aproximacion|calentar con peso|series de calentamiento|rampa", "Son 2-3 series ligeras antes de las efectivas para preparar articulaciones y técnica: por ejemplo 50 % × 10, 70 % × 5 y 85 % × 2. No cuentan como series de trabajo y no deben cansarte."],
+  ["ent", "¿Qué es la progresión doble?|progresion doble|cuando subo de peso|cuando aumentar peso|subir kilos", "Eliges un rango, por ejemplo 8-12 reps. Cuando llegas a 12 en todas las series, subes el peso (2,5 kg en barra, el siguiente par de mancuernas) y vuelves a 8. Así progresas siempre sin estancarte."],
+  ["ent", "¿Es malo entrenar por la noche?|entrenar de noche|entrenar tarde|ejercicio antes de dormir|mejor hora para entrenar", "La mejor hora es la que puedes mantener. Entrenar de noche no es malo; solo evita cafeína por la tarde y deja 1-2 horas entre el entreno y la cama si te cuesta dormirte."],
+  ["ent", "¿Puedo entrenar dos veces al día?|doble sesion|entrenar mañana y tarde|dos entrenos al dia", "Puedes, por ejemplo fuerza por la mañana y cardio suave por la tarde, pero no hace falta para progresar. Si lo haces, separa 6 horas, come bien entre medias y no dupliques el mismo músculo."],
+  ["ent", "¿Uso straps o correas?|straps|correas de agarre|me falla el agarre|se me resbala la barra", "Los straps ayudan en peso muerto o remos pesados cuando el agarre falla antes que la espalda. Úsalos solo en las series más pesadas y entrena el agarre aparte (paseo del granjero, colgarte de la barra)."],
+  ["ent", "¿Qué zapatillas uso para entrenar?|zapatillas gimnasio|calzado sentadilla|entrenar descalzo", "Para pesas, una suela plana y firme (o descalzo/calcetín en peso muerto). Las de correr, muy amortiguadas, son inestables en sentadilla. Para correr, al revés: las de running."],
+  ["ent", "¿Sirve el foam roller?|foam roller|rodillo de espuma|automasaje|liberacion miofascial", "Sí, para sentirte más suelto antes de entrenar o aliviar molestias: 30-60 s por zona, sin buscar dolor fuerte. No «rompe» fascias ni quita agujetas por arte de magia, pero mejora la sensación y la movilidad a corto plazo."],
+  ["ent", "¿Sauna o baño de hielo?|sauna|baño de hielo|agua fria despues de entrenar|crioterapia", "La sauna relaja y no perjudica. El baño de hielo justo después de pesas puede **reducir** un poco la ganancia de músculo; resérvalo para competiciones o cuando necesites recuperar rápido entre partidos."],
+  ["ent", "Me crujen las rodillas|crujido rodilla|rodilla suena|chasquido articulacion", "Los crujidos sin dolor ni hinchazón son normales y no indican lesión. Si cruje **y** duele, se hincha o se bloquea, consulta a un fisioterapeuta o médico."],
+  ["ent", "¿Cuánto descanso entre rutinas o días?|dias de descanso|cuantos dias descanso|descansar entre dias|necesito descansar", "Cada músculo necesita unas 48-72 h para recuperarse de un entreno duro. Con full body, deja un día entre sesiones; con rutinas divididas puedes entrenar días seguidos porque cambias de músculo. 1-2 días completos de descanso a la semana es lo habitual."],
+  ["sal", "¿Qué es la celulitis y se puede quitar?|celulitis|piel de naranja|quitar celulitis", "La celulitis es la forma en que la grasa empuja la piel; la tiene el 80-90 % de las mujeres, también deportistas. No hay crema milagro. Lo que más la mejora: ganar músculo en piernas y glúteo, bajar algo de grasa y moverte a diario."],
+  ["sal", "¿Cómo evito la flacidez al adelgazar?|flacidez|piel flacida|piel colgando|perder grasa sin flacidez", "Pierde peso despacio (0,5-1 % por semana), entrena fuerza para mantener el músculo y come proteína suficiente ({prot} g al día para ti). La piel se adapta mejor así que con dietas muy agresivas."],
+  ["sal", "Tengo la espalda encorvada|postura encorvada|chepa|hombros hacia delante|corregir postura", "Fortalece la espalda alta (remos, face pull, pájaros: el doble de series de tirón que de empuje), estira pecho y mueve la columna torácica. Y levántate cada hora si trabajas sentado. Tienes el estilo «Espalda sana y core»."],
+  ["nut", "¿Qué como si tengo hambre a todas horas?|siempre tengo hambre|hambre constante|saciar el hambre|ansiedad por comer", "Sube la proteína y la fibra (verdura en cada comida, legumbres, fruta entera), bebe agua, duerme bien y no hagas déficits enormes. Platos voluminosos y poco calóricos (ensaladas grandes, cremas, yogur con fruta) sacian mucho."],
   // ───── Fuera de tema y varios ─────
   ["fuera", "fútbol|mundial|partido|liga|real madrid|barça|baloncesto|resultado", "Lo siento, de deportes y resultados no sé nada 🙈. Lo mío es ayudarte a entrenar y comer mejor. ¿Te ayudo con tu rutina o tu dieta?"],
   ["fuera", "política|noticias|elecciones|gobierno|economía|bolsa|bitcoin", "Lo siento, de eso no te puedo decir nada: solo sé de entrenamiento, nutrición, cocina y de la app FORJA."],
@@ -270,7 +297,7 @@ const KB = [
 
 // ───────── Motor de búsqueda ─────────
 const STOP = new Set("quien eres de la el los las un una unos unas y o u a al del en por para con sin que como cual cuales cuanto cuanta cuantos cuantas es son soy eres me mi mis tu tus te se lo le les su sus mas muy ya hay ser estar esta este esto eso esa pero si no ni hago hacer debo deberia puedo podria quiero tengo necesito tiene tener sobre entre cuando donde algo mucho poco bien mal yo vez veces dia dias the a an is are am of to in on for with do does how what can i my me should it and or be".split(" "));
-const SYN = { kcal: "caloria", calorias: "caloria", prote: "proteina", protein: "proteina", proteinas: "proteina", gym: "gimnasio", gimnasio: "gimnasio", abs: "abdominal", abdominales: "abdominal", doms: "agujeta", creatine: "creatina", weight: "peso", lose: "perder", fat: "grasa", muscle: "musculo", gain: "ganar", squat: "sentadilla", bench: "banca", deadlift: "muerto", pullup: "dominada", pullups: "dominada", pushup: "flexion", pushups: "flexion", water: "agua", sleep: "dormir", sueño: "dormir", sueno: "dormir", rest: "descanso", run: "correr", running: "correr", reps: "repeticion", rep: "repeticion", series: "serie", sets: "serie", carbos: "hidrato", carbs: "hidrato", carbohidratos: "hidrato", adelgazar: "perder", bajar: "perder", engordar: "ganar", huevos: "huevo", egg: "huevo", eggs: "huevo", chicken: "pollo", rice: "arroz", potato: "patata", patatas: "patata", papas: "patata", papa: "patata", steak: "carne", filete: "carne", ternera: "carne", dolor: "duele", duelen: "duele", molestia: "duele", hurt: "duele", pain: "duele", tripa: "barriga", abdomen: "barriga", panza: "barriga", hambre: "hambre", supplement: "suplemento", suplementos: "suplemento", whey: "proteina", batido: "batido", shake: "batido" };
+const SYN = { pechuga: "pollo", pechugas: "pollo", kcal: "caloria", calorias: "caloria", prote: "proteina", protein: "proteina", proteinas: "proteina", gym: "gimnasio", gimnasio: "gimnasio", abs: "abdominal", abdominales: "abdominal", doms: "agujeta", creatine: "creatina", weight: "peso", lose: "perder", fat: "grasa", muscle: "musculo", gain: "ganar", squat: "sentadilla", bench: "banca", deadlift: "muerto", pullup: "dominada", pullups: "dominada", pushup: "flexion", pushups: "flexion", water: "agua", sleep: "dormir", sueño: "dormir", sueno: "dormir", rest: "descanso", run: "correr", running: "correr", reps: "repeticion", rep: "repeticion", series: "serie", sets: "serie", carbos: "hidrato", carbs: "hidrato", carbohidratos: "hidrato", adelgazar: "perder", bajar: "perder", engordar: "ganar", huevos: "huevo", egg: "huevo", eggs: "huevo", chicken: "pollo", rice: "arroz", potato: "patata", patatas: "patata", papas: "patata", papa: "patata", steak: "carne", filete: "carne", ternera: "carne", dolor: "duele", duelen: "duele", molestia: "duele", hurt: "duele", pain: "duele", tripa: "barriga", abdomen: "barriga", panza: "barriga", hambre: "hambre", supplement: "suplemento", suplementos: "suplemento", whey: "proteina", batido: "batido", shake: "batido" };
 const nrm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]+/g, " ").replace(/\s+/g, " ").trim();
 // fonética simple para perdonar faltas típicas: ll/y, v/b, h muda, z/c/s, qu/k
 const fon = (w) => w.replace(/ll/g, "y").replace(/v/g, "b").replace(/^h|([^c])h/g, "$1").replace(/z/g, "s").replace(/c([ei])/g, "s$1").replace(/qu([ei])/g, "k$1").replace(/c/g, "k").replace(/x/g, "ks");
@@ -295,7 +322,7 @@ function lev(a, b) {
   return d[a.length][b.length];
 }
 // ¿se parecen dos palabras? exacta, una contiene a la otra (raíces largas) o una falta de ortografía
-const casa = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && (a.startsWith(b) || b.startsWith(a))) || (a[0] === b[0] && a.length >= 5 && b.length >= 5 && lev(a, b) <= (a.length >= 8 ? 2 : 1));
+const casa = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && (a.startsWith(b) || b.startsWith(a))) || (a[0] === b[0] && a.length >= 6 && b.length >= 6 && lev(a, b) <= (a.length >= 8 ? 2 : 1));
 function kbBuscar(txt) {
   if (!KBI) kbIndex();
   const Q = toks(txt); if (!Q.length) return [];
@@ -405,7 +432,8 @@ const _coachKB = coachResponde;
 coachResponde = function (txt) {
   const r = _coachKB(txt), Q = toks(txt), q = nrm(txt), ent = entBuscar(Q);
   const kbTop = KBI && kbBuscar(txt)[0];
-  if (ent && !(kbTop && kbTop.s >= .85 && !(ent.tipo === "ali" && QUIERE_ALI.test(q)))) {
+  const cocina = ent && ent.tipo === "ej" && /\ba la plancha\b|\bsarten\b|\bcocin|\breceta\b|\bpechuga\b|\bfilete\b/.test(q);
+  if (ent && !cocina && !(kbTop && kbTop.s >= .85 && !(ent.tipo === "ali" && QUIERE_ALI.test(q)))) {
     try {
       if (ent.tipo === "ej") return { ...respEj(ent.n), sug: ["¿Cuántas series hago por músculo?", "¿Cuánto descanso entre series?", "¿Cómo progreso?"] };
       if (ent.tipo === "plato" && (QUIERE_PLATO.test(q) || ent.T.length >= 3)) return { ...respPlato(ent.n), sug: ["¿Cuántas calorías debo comer?", "¿Qué es el meal prep?", "¿Cómo cambio una comida que no me gusta?"] };
@@ -414,3 +442,151 @@ coachResponde = function (txt) {
   }
   return r;
 };
+
+// ───────── Capa conversacional: temporizador, cambios de ejercicio, comparaciones, gramos, listas por músculo,
+// preguntas de seguimiento («¿y en casa?», «¿y cuánta grasa tiene?») y varias preguntas en un mismo mensaje ─────────
+const GRP = [["pecho", /\b(pecho|pectoral)/], ["espalda", /\b(espalda|dorsal)/], ["hombro", /\b(hombro|deltoide)/], ["brazo", /\b(brazo|bicep|tricep)/], ["glúteo", /\b(gluteo|culo|trasero|pompi)/], ["core", /\b(abdomen|abdominal|abs|core|tableta|barriga|oblicuo|six ?pack)/], ["pierna", /\b(pierna|cuadricep|isquio|muslo|gemelo)/], ["cardio", /\b(cardio|aerobic)/]];
+const PLC = [["home", /\b(casa|sin material|sin pesas|habitacion|salon)/], ["park", /\b(parque|calistenia|aire libre)/], ["gym", /\b(gimnasio|gym|maquina|polea)/]];
+const PLN = { gym: "en el gimnasio", home: "en casa", park: "en el parque" };
+const CCTX = { ent: null, g: null, gr: 0, n: 0, en: -9 };
+const grupoDe = (q) => (GRP.find(([, r]) => r.test(q)) || [])[0];
+const lugarDe = (q) => (PLC.find(([, r]) => r.test(q)) || [])[0];
+const capi = (s) => s[0].toUpperCase() + s.slice(1);
+const cerrarChat = () => { const c = $("#cp"); c && c.classList.remove("open"); };
+// ejercicio de TU rutina que nombras («cambia el press banca» → Press banca con barra)
+function enRutina(Q) {
+  let best = null;
+  (U.routine || []).forEach((d, di) => d.ex.forEach((e, j) => {
+    const T = toks(e.n), m = T.filter((t) => Q.some((w) => casa(w, t))).length;
+    if (m && (m >= Math.min(2, T.length)) && (!best || m > best.m || (m === best.m && di === D))) best = { di, j, n: e.n, m };
+  }));
+  return best;
+}
+function altDe(n, g, k = 5) {
+  const w = (U.p && U.p.where) || "gym", pool = (G[g] && G[g][w]) || [], my = animOf({ n, g }), en = new Set(U.routine.flatMap((d) => d.ex.map((x) => x.n)));
+  return pool.filter((x) => x !== n && !en.has(x)).sort((a, b) => (animOf({ n: b, g }) == my) - (animOf({ n: a, g }) == my)).slice(0, k);
+}
+function respCambio(r, ent) {
+  if (!r) {
+    const g = GI[ent.n], alt = altDe(ent.n, g);
+    return { t: `**${ent.n}** no está en tu rutina ahora mismo. Si buscas algo parecido:\n\n${alt.map((a) => "• " + a).join("\n")}`, sug: ["¿Cómo cambio un ejercicio por otro?", "¿Qué me toca hoy?"] };
+  }
+  const e = U.routine[r.di].ex[r.j], g = e.g in G ? e.g : GI[e.n] || "pierna", alt = altDe(e.n, g);
+  return {
+    t: `Vale, cambiamos **${e.n}** (${U.routine[r.di].t}). Estos hacen un movimiento parecido; toca uno y lo cambio al momento, manteniendo tus series y repeticiones:`,
+    acts: [...alt.map((a) => ["⇄ " + a, () => { const x = U.routine[r.di].ex[r.j]; if (!x) return; const o = x.n; x.n = a; x.g = g; sv(); app(); toast(`⇄ ${o} → ${a}`); }]), ["🔎 Ver todos y buscar", () => { D = r.di; cerrarChat(); app(); swapPick(r.j); }]],
+    sug: ["¿Cuántas series hago por músculo?"],
+  };
+}
+function respLista(g, w) {
+  w = w || (U.p && U.p.where) || "gym";
+  const L = (G[g] && G[g][w]) || [], d = U.routine[D] || U.routine[0], hoy = new Set(d ? d.ex.map((e) => e.n) : []), top = L.slice(0, 8);
+  return {
+    t: `**${capi(g)} ${PLN[w]}**: tengo ${L.length} ejercicios. Los más completos:\n\n${top.map((n) => "• " + n + " · " + String(pat({ n, g })[1]).toLowerCase()).join("\n")}\n\nPregúntame por cualquiera y te explico la técnica. ¿Añado alguno a tu día de hoy?`,
+    acts: d ? top.filter((n) => !hoy.has(n)).slice(0, 3).map((n) => ["➕ " + n, () => { d.ex.push(g == "cardio" ? { n, g, s: 1, r: "15-20 min" } : { n, g, s: 3, r: "8-12" }); sv(); app(); toast("➕ " + n); }]) : [],
+    sug: Object.keys(PLN).filter((x) => x != w).map((x) => "¿Y " + PLN[x] + "?").concat(["¿Cuántas series hago por músculo?"]),
+  };
+}
+function respAliG(n, gr) {
+  const N = NUT[n], f = gr / 100, k = Math.round((ING[n] || 0) * f);
+  return { t: `**${gr} g de ${n}** (en crudo o escurrido)\n\n🔥 ${k} kcal\n🥩 ${cf1(N[0] * f)} g proteína\n🍞 ${cf1(N[1] * f)} g hidratos\n🥑 ${cf1(N[2] * f)} g grasa\n🌾 ${cf1(N[3] * f)} g fibra`, sug: ["¿Cuánta proteína necesito?", "¿Cuántas calorías debo comer?"] };
+}
+// todos los alimentos nombrados, quitando los que están contenidos en otro más concreto («aceite» dentro de «aceite de oliva»)
+function alisEn(Q) {
+  if (!ENTS) entIndex();
+  const f = ENTS.filter((e) => e.tipo === "ali" && e.T.every((t) => Q.some((w) => casa(w, t))));
+  return f.filter((a) => !f.some((b) => b !== a && b.T.length > a.T.length && a.T.every((t) => b.T.includes(t)))).map((e) => e.n);
+}
+function respCompara(A, q) {
+  const NN = [["proteína", 0, /prote/], ["hidratos", 1, /hidrato|carbo/], ["grasa", 2, /grasa/], ["fibra", 3, /fibra/], ["calorías", "k", /caloria|kcal|engorda|ligero/]];
+  const val = (n, i) => (i === "k" ? ING[n] || 0 : NUT[n][i]);
+  const pide = NN.find((x) => x[2].test(q)) || NN[0];
+  const fila = (n) => `• **${capi(n)}**: ${Math.round(ING[n] || 0)} kcal · ${cf1(NUT[n][0])} g prot · ${cf1(NUT[n][1])} g hidr · ${cf1(NUT[n][2])} g grasa`;
+  const ord = [...A].sort((a, b) => val(b, pide[1]) - val(a, pide[1])), mn = /menos|ligero|engorda/.test(q);
+  const g = mn ? ord[ord.length - 1] : ord[0];
+  return { t: `Por cada 100 g:\n\n${A.map(fila).join("\n")}\n\n👉 ${mn ? "Menos" : "Más"} ${pide[0]}: **${g}** (${pide[1] === "k" ? Math.round(val(g, "k")) + " kcal" : cf1(val(g, pide[1])) + " g"}).`, sug: ["¿Cuánta proteína necesito?", "¿Qué macros debo seguir?"] };
+}
+function respTimer(txt) {
+  const m = txt.toLowerCase().match(/(\d+(?:[.,]\d+)?)\s*(segundos?|seg|s|minutos?|min|m)\b/);
+  if (m) {
+    const s = Math.round(parseFloat(m[1].replace(",", ".")) * (/^m/.test(m[2]) ? 60 : 1));
+    if (s > 0 && s <= 3600) { rest(s); return { t: `⏱ Temporizador en marcha: **${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}**. Lo ves arriba; suena al terminar y puedes sumar o restar 15 s.`, sug: ["¿Cuánto descanso entre series?"] }; }
+  }
+  return { t: "¿Cuánto tiempo pongo?", acts: [60, 90, 120, 180].map((s) => ["⏱ " + (s < 120 ? s + " s" : s / 60 + " min"), () => rest(s)]), sug: ["¿Cuánto descanso entre series?"] };
+}
+const NOSE = /^Lo siento, eso no/;
+function coachUno(txt, solo) {
+  const q = nrm(txt), Q = toks(txt), ent0 = entBuscar(Q), seguir = CCTX.n - CCTX.en <= 4;
+  const ent = ent0 && ent0.tipo === "ej" && /\ba la plancha\b|\bsarten\b|\bcocin|\breceta\b|\bpechuga\b|\bfilete\b/.test(q) ? null : ent0;
+  // 1 · varias preguntas en un mensaje
+  if (!solo) {
+    const parts = txt.split(/(?<=\?)\s+/).map((x) => x.trim()).filter((x) => toks(x).length && x.length > 3);
+    if (parts.length >= 2) {
+      const R = parts.slice(0, 3).map((p) => [p, coachUno(p, true)]).filter(([, r]) => !NOSE.test(r.t));
+      if (R.length >= 2) return { t: R.map(([p, r]) => `**${p.replace(/^¿|\?$/g, "").replace(/^\w/, (c) => c.toUpperCase())}**\n${r.t}`).join("\n\n"), sug: R[R.length - 1][1].sug, acts: R.flatMap(([, r]) => r.acts || []), links: R.flatMap(([, r]) => r.links || []) };
+    }
+  }
+  // 2 · temporizador
+  if (/\b(temporizador|cronometro|timer|cuenta atras)\b/.test(q) && !/\bcomo\b|\bfunciona|\bdonde\b|\bque es\b/.test(q)) return respTimer(txt);
+  // 3 · cambiar un ejercicio
+  if (/\b(cambi|sustitu|reemplaz|quit|en vez de|alternativ|no puedo hacer|no me gusta|me molesta|otro ejercicio)/.test(q)) {
+    const r = enRutina(Q);
+    if (r) { CCTX.ent = { tipo: "ej", n: r.n }; CCTX.en = CCTX.n; return respCambio(r); }
+    if (ent && ent.tipo === "ej") return respCambio(null, ent);
+    if (!ent && seguir && CCTX.ent && CCTX.ent.tipo === "ej" && Q.length <= 4) return respCambio(enRutina(toks(CCTX.ent.n)), CCTX.ent);
+  }
+  // 4 · comparar alimentos
+  const A = alisEn(Q);
+  if (A.length >= 2 && /\b(o|vs|versus|mas|menos|mejor|compar|diferencia|entre)\b/.test(q)) { CCTX.ent = null; CCTX.gr = 0; CCTX.en = CCTX.n; return respCompara(A.slice(0, 4), q); }
+  // 5 · cantidades: «200 g de pollo»
+  const gm = txt.toLowerCase().match(/(\d+(?:[.,]\d+)?)\s*(kg|kilos?|g|gr|grs|gramos?)\b/), gr = gm ? Math.round(parseFloat(gm[1].replace(",", ".")) * (/^k/.test(gm[2]) ? 1000 : 1)) : 0;
+  const aliG = A[0] || (seguir && CCTX.ent && CCTX.ent.tipo === "ali" ? CCTX.ent.n : null);
+  if (gr > 0 && gr <= 5000 && aliG) { CCTX.ent = ENTS.find((e) => e.n === aliG); CCTX.en = CCTX.n; CCTX.gr = gr; return respAliG(aliG, gr); }
+  // 6 · ejercicios por músculo y lugar
+  const g = grupoDe(q), w = lugarDe(q);
+  if (g && (!ent || ent.tipo !== "ej") && /\b(ejercicio|rutina|entren|trabaj|ejercit|fortalec|muscul|dame|recomiend|que hago|como (saco|marco|fortalezco)|para)/.test(q)) {
+    const kb = kbBuscar(txt)[0], lista = /\b(ejercicios? (de|para)|rutina (de|para)|dame|recomiend|que ejercicios|lista)/.test(q);
+    if (lista || !kb || kb.s < .6) { CCTX.g = g; CCTX.en = CCTX.n; CCTX.ent = null; CCTX.gr = 0; return respLista(g, w); }
+  }
+  // 7 · seguimiento sin nombrar de nuevo la cosa
+  const corta = Q.length <= 4 || /^(y|e|pues|vale y|y si|y el|y la|y en)\b/.test(q);
+  if (!ent && seguir && corta) {
+    const kb = kbBuscar(txt)[0], E0 = CCTX.ent, NUTQ = /prote|caloria|kcal|hidrato|carbo|grasa|fibra|macro/;
+    // «¿y en casa?» tras hablar de un músculo, «¿y de grasa?» tras un alimento: el contexto manda
+    const yy = /^(y|e|pues|vale y)\b/.test(q), reciente = CCTX.n - CCTX.en <= 2;
+    if (w && CCTX.g && (yy || Q.length <= 1)) return respLista(CCTX.g, w);
+    if (E0 && E0.tipo === "ali" && reciente && NUTQ.test(q) && (yy || (Q.length <= 2 && Q.every((t) => NUTQ.test(t))))) {
+      const NI = [[/prote/, 0, "proteína"], [/hidrato|carbo/, 1, "hidratos"], [/grasa/, 2, "grasa"], [/fibra/, 3, "fibra"]].find(([r]) => r.test(q)), f = (CCTX.gr || 100) / 100;
+      const r = CCTX.gr ? respAliG(E0.n, CCTX.gr) : { ...respAli(E0.n), sug: ["¿Cuánta proteína necesito?", "¿Qué macros debo seguir?"] };
+      return NI ? { ...r, t: `👉 ${capi(E0.n)}: **${cf1(NUT[E0.n][NI[1]] * f)} g de ${NI[2]}** en ${CCTX.gr || 100} g.\n\n` + r.t } : r;
+    }
+    if (!kb || kb.s < .55) {
+      if (w && CCTX.g) return respLista(CCTX.g, w);
+      const E = CCTX.ent;
+      if (E && E.tipo === "ali" && (QUIERE_ALI.test(q) || /fibra/.test(q))) return { ...respAli(E.n), sug: ["¿Cuánta proteína necesito?", "¿Qué macros debo seguir?"] };
+      if (E && E.tipo === "plato" && /receta|como se hace|paso|ingrediente|caloria|kcal|macro|lleva|prepar/.test(q)) return { ...respPlato(E.n), sug: ["¿Qué es el meal prep?"] };
+      if (E && E.tipo === "ej" && (w || /alternativ|parecid|otro|casa|parque|sustitu/.test(q))) return respCambio(enRutina(toks(E.n)), E);
+      if (E && E.tipo === "ej" && /serie|repeticion|reps|peso|tecnica|como se hace|musculo|video/.test(q)) return { ...respEj(E.n), sug: ["¿Cuánto descanso entre series?", "¿Cómo progreso?"] };
+    }
+  }
+  // 8 · motor normal (base de preguntas + fichas de ejercicios, platos y alimentos)
+  const r = _coach2(txt);
+  if (ent) { CCTX.ent = ent; CCTX.en = CCTX.n; CCTX.g = null; CCTX.gr = 0; }
+  else if (g) { CCTX.g = g; CCTX.en = CCTX.n; }
+  return r;
+}
+const _coach2 = coachResponde;
+coachResponde = function (txt) {
+  let r;
+  try { r = coachUno(txt); } catch (e) { console.warn("coach", e); r = _coach2(txt); }
+  CCTX.n++;
+  return r;
+};
+// botones de acción dentro del chat (cambiar ejercicio, añadir, temporizador)
+function chAct(i, k) {
+  const m = CH[i], a = m && m.acts && m.acts[k];
+  if (!a || typeof a[1] != "function") return;
+  m.acts = null; m.hecho = a[0];
+  try { a[1](); } catch (e) { console.warn(e); }
+  rc();
+}

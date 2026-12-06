@@ -335,6 +335,20 @@ Object.assign(STY, {
   ath: [["pierna", "core", "cardio"], ["pecho", "espalda", "cardio"], ["glúteo", "pierna", "core"], ["hombro", "brazo", "cardio"]],
   ton: [["glúteo", "pierna", "core"], ["pecho", "espalda", "hombro"], ["cardio", "core", "glúteo"], ["brazo", "hombro", "pierna"]],
 });
+// Lote 7 de ejercicios (2026-12)
+const X7 = {"pecho": ["Press banca con cadenas|Press inclinado con agarre neutro|Press declinado en máquina|Aperturas en polea baja|Press en suelo con barra|Cruces en polea alta", "Flexiones arqueras|Flexiones con palmada|Flexiones diamante con pausa", "Fondos en paralelas con pausa|Flexiones arqueras en barra"], "espalda": ["Remo Pendlay con pausa|Jalón a una mano|Remo T con apoyo|Pullover en polea alta|Remo en polea baja agarre ancho|Dominadas agarre mixto", "Remo con banda a una mano|Superman con giro|Remo inclinado con mochila", "Dominadas arqueras|Remo australiano agarre supino"], "pierna": ["Sentadilla frontal con pausa|Prensa con pies altos|Hack squat inverso|Zancada inversa con barra|Peso muerto sumo|Extensión de cuádriceps a una pierna", "Zancada inversa con mochila|Step-up a silla|Sentadilla con salto suave", "Zancadas caminando|Step-up en banco del parque"], "hombro": ["Press militar con pausa|Elevaciones laterales en polea baja|Press Arnold sentado|Pájaros en máquina|Push press", "Elevaciones laterales con garrafas|Press militar con mochila|Pájaros con botellas", "Handstand push-up negativo"], "brazo": ["Curl predicador con mancuerna|Extensión de tríceps sobre la cabeza en polea|Curl martillo en polea|Press francés con mancuernas|Curl concentrado sentado|Patada de tríceps en polea", "Curl con banda a una mano|Fondos en silla con pausa|Curl martillo con garrafas", "Dominadas supinas cerradas|Flexiones diamante en banco"], "core": ["Crunch en polea alta|Pallof press|Elevación de rodillas en silla romana|Rueda abdominal con pausa", "Plancha lateral con elevación|Dead bug con pausa|V-ups alternos", "Elevación de piernas colgado con giro|L-sit en paralelas con pausa"], "glúteo": ["Hip thrust con pausa|Patada de glúteo en máquina|Peso muerto rumano a una pierna|Abducción en máquina inclinado", "Puente de glúteo a una pierna con pausa|Patada de glúteo en cuadrupedia|Sentadilla sumo con mochila", "Step-up alto en banco|Zancada búlgara en banco"], "cardio": ["Remo en máquina por intervalos|Bici estática en cuesta|Escaladora a intervalos", "Shadow boxing por intervalos|Saltos de esquiador|Tabata de burpees", "Carrera a ritmo suave|Series de 400 m"]};
+for (const k in X7) ["gym", "home", "park"].forEach((e, i) => X7[k][i].split("|").forEach((n) => { G[k][e].includes(n) || G[k][e].push(n); GI[n] = GI[n] || k; }));
+// Más estilos de rutina
+Object.assign(STY, {
+  ulf: [["pecho", "espalda", "hombro", "brazo"], ["pierna", "glúteo", "core"], ["pierna", "pecho", "espalda", "hombro"]],
+  ant: [["pecho", "espalda"], ["pierna", "glúteo", "core"], ["hombro", "brazo"], ["espalda", "pecho", "core"], ["pierna", "glúteo"]],
+  pwb: [["pierna", "espalda", "core"], ["pecho", "hombro", "brazo"], ["pierna", "glúteo"], ["espalda", "pecho", "brazo"], ["hombro", "brazo", "core"]],
+  rec: [["pecho", "espalda", "cardio"], ["pierna", "glúteo", "cardio"], ["hombro", "brazo", "core"], ["pierna", "espalda", "cardio"]],
+  cor: [["core", "pierna", "espalda"], ["core", "pecho", "hombro"], ["core", "glúteo", "cardio"]],
+  run: [["pierna", "glúteo", "core"], ["espalda", "hombro", "core"], ["glúteo", "pierna", "cardio"]],
+  exp: [["pierna", "pecho", "espalda"], ["glúteo", "hombro", "core"], ["pierna", "espalda", "brazo"]],
+  may: [["pierna", "espalda", "core"], ["cardio", "hombro", "core"], ["glúteo", "pecho", "cardio"]],
+});
 const SP = {
   2: [
     ["pecho", "espalda", "pierna", "core"],

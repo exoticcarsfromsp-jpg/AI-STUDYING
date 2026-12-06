@@ -569,11 +569,13 @@ function pickEx(g, where, n, i, lv) {
   return out;
 }
 const DTN = { omni: "🍗 Omnívora", med: "🫒 Mediterránea", hp: "🥩 Alta en proteína", veg: "🥚 Vegetariana", vgn: "🌱 Vegana", lc: "🥑 Baja en hidratos", ayuno: "⏱️ Ayuno 16:8", eco: "💶 Económica", sg: "🌾 Sin gluten" };
-const STYN = { fb: "Full body", ul: "Torso / Pierna", ppl: "Push / Pull / Legs", bro: "Un músculo por día", glu: "Enfoque glúteo y pierna", def: "Definición con cardio", arn: "Estilo Arnold", sup: "Énfasis tren superior", inf: "Énfasis tren inferior", cal: "Calistenia (parque)", hiit: "Cardio y HIIT", pplul: "PPL + Torso/Pierna (5 días)", sal: "Salud y forma", fza: "Fuerza en básicos", phul: "Potencia + hipertrofia (PHUL)", brh: "Especialización brazos y hombros", esp: "Espalda sana y core", ath: "Atlético y funcional", ton: "Tonificación completa" };
+const STYN = { fb: "Full body", ul: "Torso / Pierna", ppl: "Push / Pull / Legs", bro: "Un músculo por día", glu: "Enfoque glúteo y pierna", def: "Definición con cardio", arn: "Estilo Arnold", sup: "Énfasis tren superior", inf: "Énfasis tren inferior", cal: "Calistenia (parque)", hiit: "Cardio y HIIT", pplul: "PPL + Torso/Pierna (5 días)", sal: "Salud y forma", fza: "Fuerza en básicos", phul: "Potencia + hipertrofia (PHUL)", brh: "Especialización brazos y hombros", esp: "Espalda sana y core", ath: "Atlético y funcional", ton: "Tonificación completa" , ulf: "Torso / Pierna / Full body", ant: "Superseries antagonistas", pwb: "Powerbuilding", rec: "Recomposición (fuerza + cardio corto)", cor: "Abdomen y core fuerte", run: "Fuerza para corredores", exp: "Exprés: full body corto", may: "Mayores de 50: fuerza y movilidad" };
 // Elige el mejor estilo de rutina para la persona y explica por qué
 function recSty(p) {
   const d = p.days, b = p.lv == "b";
   if (p.where == "park") return { k: "cal", why: "Entrenas en parque: calistenia con progresiones de dominadas, fondos y piernas." };
+  if (p.age >= 55) return { k: "may", why: "A partir de los 55, fuerza en los básicos con movilidad y algo de cardio: protege articulaciones, huesos y equilibrio." };
+  if (p.mins && p.mins <= 30 && d <= 4) return { k: "exp", why: "Tienes sesiones cortas: full body exprés con pocos ejercicios grandes para aprovechar cada minuto." };
   if (p.focus == "inf") return { k: d >= 5 ? "glu" : "inf", why: "Quieres priorizar piernas y glúteo: más volumen de tren inferior manteniendo el torso." };
   if (p.focus == "sup") return { k: "sup", why: "Quieres priorizar el tren superior: pecho, espalda y brazos más veces por semana." };
   if (p.goal == "grasa") return d >= 5 ? { k: "def", why: "Con 5–6 días y objetivo de perder grasa combinamos fuerza (para no perder músculo) y cardio." } : { k: d <= 3 ? "fb" : "ul", why: L(d <= 3 ? "Con {0} días, full body trabaja cada músculo 2 veces por semana y quema más calorías por sesión." : "Con {0} días, torso/pierna trabaja cada músculo 2 veces por semana y quema más calorías por sesión.", d) };
@@ -941,9 +943,10 @@ function rut() {
           mx = iso ? 90 : dif(e.n) <= 1 ? 50 : 30,
           r0 = L ? L.r : iso ? 30 : 10,
           w0 = L ? L.w : 0;
-        return `<div class=card style="--i:${j}"><div class=row><div><b class=exn onclick="info(${j})">${esc(e.n)} ⓘ</b><br><small>${e.g[0].toUpperCase() + e.g.slice(1)} · objetivo ${progEx(e).s}×${progEx(e).r}</small></div><span class=row style="gap:4px"><button class=vid style="background:none;cursor:pointer" onclick="info(${j})">🧍 3D y técnica</button><a class=vid target=_blank rel=noopener href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n + " técnica correcta")}">▶ Vídeo</a><button class=lnk onclick="rm(${j})">✕</button></span></div>
+        return `<div class=card style="--i:${j}"><div class=row style="align-items:flex-start"><div><b class=exn onclick="info(${j})">${esc(e.n)} ⓘ</b><br><small>${e.g[0].toUpperCase() + e.g.slice(1)} · objetivo ${progEx(e).s}×${progEx(e).r}</small></div><button class=lnk onclick="rm(${j})" title="Quitar">✕</button></div><div class=exb><button class=vid style="background:none;cursor:pointer" onclick="info(${j})">🧍 3D y técnica</button><a class=vid target=_blank rel=noopener href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.n + " técnica correcta")}">▶ Vídeo</a><button class=swb onclick="swapPick(${j})" title="Cambiar ejercicio">⇄ Cambiar ejercicio</button></div>
 <div style="margin-top:10px">${wid(j, e, w0)}</div>
 <div class=row style="margin-top:12px"><label>${iso ? "Segundos · desliza" : "Repeticiones · desliza"}</label><b class=big id=rv${j}>${r0}</b></div><input id=r${j} class=rg type=range min=0 max=${mx} value=${r0} style="--p:${(r0 / mx) * 100}%" oninput="rg(${j},this)">
+<div class=tmr>${iso ? `<button class=chip onclick="hold(${j})">▶ Cronómetro de la serie</button>` : ""}<button class=chip onclick="rest(rsec(U.routine[D].ex[${j}]) || 90)">⏱ ${tr("Descanso")} <span data-notr>${rcm(e).d != "—" ? rcm(e).d : "90 s"}</span></button></div>
 <div class=g2 style="align-items:end;margin-top:6px"><div><label>Series</label><input id=s${j} type=number value=${parseInt(progEx(e).s) || 3}></div><button class=btn style="margin-bottom:10px" onclick="logEx(${j})">Guardar ✓</button></div>
 <div class=row style="gap:12px"><div id=fg${j} style="width:96px;flex:none">${body(zmap, zonesOf(e).pri)}</div><div id=pv${j} style="flex:1">${L ? pvh(L.w, L.r, wtt(e) != "bw", e.n) : pvh(0, 0)}</div></div>${L ? `<div class=row style="margin-top:6px"><small>${tr("Último")}: ${L.w ? L.w + " kg" : "peso corporal"} × ${L.r} · ${new Date(L.d + "T12:00:00").toLocaleDateString(LANGS[LANG][2], { day: "numeric", month: "short" })}</small>${spark(e.n)}</div>` : ""}</div>`;
       })
@@ -1178,7 +1181,7 @@ const md = (s) =>
     .replace(/\n/g, "<br>");
 function rc() {
   $("#cm").innerHTML = CH.map(
-    (m) => `<div class="m ${m.r}">${m.t ? md(m.t) : '<span class=tdots><i></i><i></i><i></i></span>'}${m.links ? `<div class=msug>${m.links.map(([t, u]) => `<a class=chip target=_blank rel=noopener href="${u}">${t}</a>`).join("")}</div>` : ""}${m.sug && m.sug.length ? `<div class=msug>${m.sug.map((q) => `<button class=chip data-q="${esc(q)}" onclick="send(this.dataset.q)">${esc(q)}</button>`).join("")}</div>` : ""}</div>`,
+    (m, i) => `<div class="m ${m.r}">${m.t ? md(m.t) : '<span class=tdots><i></i><i></i><i></i></span>'}${m.acts && m.acts.length ? `<div class=msug>${m.acts.map((a, k) => typeof a[1] == "function" ? `<button class="chip act" onclick="chAct(${i},${k})">${esc(a[0])}</button>` : "").join("")}</div>` : ""}${m.hecho ? `<div class=msug><span class="chip act on">✓ ${esc(m.hecho)}</span></div>` : ""}${m.links ? `<div class=msug>${m.links.map(([t, u]) => `<a class=chip target=_blank rel=noopener href="${u}">${t}</a>`).join("")}</div>` : ""}${m.sug && m.sug.length ? `<div class=msug>${m.sug.map((q) => `<button class=chip data-q="${esc(q)}" onclick="send(this.dataset.q)">${esc(q)}</button>`).join("")}</div>` : ""}</div>`,
   ).join("");
   $("#cm").scrollTop = 1e9;
   $("#cs").innerHTML = CH.length <= 1
@@ -1582,6 +1585,51 @@ function exSwap(j, n) {
   const e = U.routine[D].ex[j]; if (!e) return;
   e.n = n; sv(); cm(); app(); toast("Ejercicio cambiado ✓"); setTimeout(() => info(j), 60);
 }
+// Cambiar un ejercicio de la rutina: el usuario elige por cuál
+let SWJ = 0, SWG = "", SWL = [];
+function swapPick(j) {
+  const e = U.routine[D].ex[j]; if (!e) return;
+  SWJ = j; SWG = G[e.g] ? e.g : eg(e) == "gemelo" ? "pierna" : "";
+  $("#xm").innerHTML = `<div class="sheet swp"><div class=row><b style="font-size:18px">${tr("Cambiar")} «${esc(tr(e.n))}»</b><button class=lnk onclick="cm()">✕</button></div><small class=mut>${tr("Elige por cuál lo quieres cambiar. Se mantienen las series y repeticiones del día.")}</small>
+<input id=swq type=search placeholder="${tr("Buscar ejercicio…")}" oninput="swapList()" style="margin:12px 0 8px"><div class=chips id=swg>${["", ...Object.keys(G)].map((g) => `<button class="chip ${g == SWG ? "on" : ""}" onclick="SWG='${g}';$('#swq').value='';swapList()">${g ? tr(g[0].toUpperCase() + g.slice(1)) : tr("Todos los grupos")}</button>`).join("")}</div><div id=swl class=swl></div></div>`;
+  $("#xm").classList.add("open");
+  swapList();
+  setTimeout(() => { const q = $("#swq"); q && matchMedia("(pointer:fine)").matches && q.focus(); }, 50);
+}
+function swapList() {
+  const e = U.routine[D].ex[SWJ]; if (!e) return;
+  const q = ($("#swq") ? $("#swq").value : "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
+    nq = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
+    en = new Set(U.routine[D].ex.map((x) => x.n)), my = animOf(e), wh = U.p.where || "gym",
+    PL = { gym: "🏋️", home: "🏠", park: "🌳" }, seen = new Map();
+  document.querySelectorAll("#swg .chip").forEach((b, i) => b.classList.toggle("on", !q && ["", ...Object.keys(G)][i] == SWG));
+  for (const g of Object.keys(G)) {
+    if (SWG && g != SWG && !q) continue;
+    for (const w of ["gym", "home", "park"]) for (const n of G[g][w]) {
+      if (n == e.n) continue;
+      if (q && !nq(n).includes(q) && !nq(tr(n)).includes(q)) continue;
+      const k = seen.get(n) || { n, g, w: new Set() };
+      k.w.add(w); seen.set(n, k);
+    }
+  }
+  SWL = [...seen.values()].map((k) => ({ ...k, sim: animOf({ n: k.n, g: k.g }) == my, here: k.w.has(wh), dup: en.has(k.n) }))
+    .sort((a, b) => b.sim - a.sim || b.here - a.here || a.dup - b.dup || a.n.localeCompare(b.n)).slice(0, 160);
+  const it = (k, i) => `<button class=swi onclick="swapDo(${i})"${k.dup ? " style=opacity:.55" : ""}><span><b>${esc(k.n)}</b><small>${tr(k.g[0].toUpperCase() + k.g.slice(1))} · ${tr(pat({ n: k.n, g: k.g })[1])} · <span style="color:var(--acc)">${"★".repeat(Math.max(1, dif(k.n)))}</span>${k.dup ? " · " + tr("ya está en el día") : ""}</small></span><i>${[...k.w].map((w) => PL[w]).join("")}</i></button>`;
+  const a = SWL.map((k, i) => [k, i]), sim = a.filter(([k]) => k.sim), rest_ = a.filter(([k]) => !k.sim);
+  $("#swl").innerHTML = SWL.length
+    ? (sim.length ? `<h2>${tr("Parecidos (mismo movimiento)")}</h2>${sim.map(([k, i]) => it(k, i)).join("")}` : "") + (rest_.length ? `<h2>${sim.length ? tr("Otros") : tr("Ejercicios")}</h2>${rest_.map(([k, i]) => it(k, i)).join("")}` : "")
+    : `<p class=mut>${tr("No hay ejercicios con ese nombre. Prueba con otra palabra.")}</p>`;
+}
+function swapDo(i) {
+  const k = SWL[i], e = U.routine[D].ex[SWJ]; if (!k || !e) return;
+  const old = e.n; e.n = k.n; e.g = k.g; sv(); cm(); app();
+  toast(`⇄ ${old} → ${k.n}`);
+}
+// Cronómetro de la serie para ejercicios isométricos (plancha, hollow…)
+function hold(j) {
+  const s = +v("r" + j) || 30;
+  rest(s, "w", () => rest(rsec(U.routine[D].ex[j]) || 60));
+}
 function info(j) {
   const e = U.routine[D].ex[j],
     g = eg(e),
@@ -1603,6 +1651,7 @@ ${acc.length ? `<h2>Accesorios recomendados</h2><div class=accs>${acc.map((a) =>
 }
 // Animación 3D según el nombre del ejercicio
 const ANIM = [
+  [/press declinado|press en suelo/i, "banca"], [/silla romana/i, "elevacion_piernas"],
   [/rack pull/i, "pesomuerto"], [/caminar en pino/i, "press_militar"], [/y-raise/i, "elevacion_lateral"], [/rotación externa/i, "face_pull"], [/y-t-w/i, "pajaros"], [/press jm/i, "press_frances"], [/paseo del granjero/i, "encogimientos"], [/rotación en polea/i, "russian_twist"], [/elevación de piernas en espaldera/i, "elevacion_piernas"], [/pull-through/i, "rumano"],
   [/swing de hombros/i, "dominada"], [/handstand|hold de pino/i, "press_militar"], [/face pull|remo al mentón|remo alto|pallof/i, "face_pull"],
   [/pájaros|elevaciones posteriores/i, "pajaros"], [/tríceps|extensión sobre|extensión tras|extensión con|extensión en anillas/i, "extension_triceps"], [/francés/i, "press_frances"],
@@ -1622,7 +1671,7 @@ const ANIM = [
   [/swing|kettlebell/i, "swing"],
 ];
 // Cardio: animación según el aparato
-const ANIMC = [[/bear crawl/i, "plancha"], [/skierg/i, "remo_sentado"], [/bici|spinning|assault/i, "bici"], [/remo/i, "remo_sentado"], [/swing|kettlebell/i, "swing"], [/jumping|tijera|comba|plank jacks/i, "jacks"], [/burpee|jump squat|salto|cajón/i, "sentadilla"], [/escalador|mountain/i, "plancha"]];
+const ANIMC = [[/escaladora|escaleras|gradas/i, "correr"], [/bear crawl/i, "plancha"], [/skierg/i, "remo_sentado"], [/bici|spinning|assault/i, "bici"], [/remo/i, "remo_sentado"], [/swing|kettlebell/i, "swing"], [/jumping|tijera|comba|plank jacks/i, "jacks"], [/burpee|jump squat|salto|cajón/i, "sentadilla"], [/escalador|mountain/i, "plancha"]];
 const ANIMG = { pecho: "banca", espalda: "remo", pierna: "sentadilla", hombro: "press_militar", brazo: "curl", core: "crunch", glúteo: "hip_thrust", cardio: "correr", gemelo: "gemelos" };
 const animOf = (e) => (eg(e) == "cardio" ? (ANIMC.find(([r]) => r.test(e.n)) || [0, "correr"])[1] : (ANIM.find(([r]) => r.test(e.n)) || [0, ANIMG[eg(e)] || "curl"])[1]);
 let V3 = null;
@@ -1953,34 +2002,46 @@ const rsec = (e) => {
   const n = parseInt(d);
   return /min/.test(d) ? n * 60 : n;
 };
-function rest(s) {
+let RTS = null;
+function beep(f = 880, d = 0.12) {
+  try {
+    const A = (beep.a = beep.a || new (window.AudioContext || window.webkitAudioContext)()), o = A.createOscillator(), g = A.createGain();
+    o.frequency.value = f; o.connect(g); g.connect(A.destination);
+    g.gain.setValueAtTime(0.18, A.currentTime); g.gain.exponentialRampToValueAtTime(0.001, A.currentTime + d);
+    o.start(); o.stop(A.currentTime + d);
+  } catch (e) {}
+}
+// Temporizador flotante: descanso entre series (o trabajo, en isométricos) con aro de progreso, ±15 s y pitidos al final
+function rest(s, modo, fin) {
   clearInterval(RTI);
   const el = $("#rt");
-  if (!s) {
-    el.classList.remove("on");
-    return;
-  }
-  let t = s;
+  if (!s) { el.classList.remove("on"); return; }
+  RTS = { t: s, tot: s, w: modo == "w", fin };
   const f = () => {
-    el.textContent =
-      t > 0
-        ? `⏱ ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")} de descanso · toca para saltar`
-        : "¡A por la siguiente serie! 💪";
+    const R = RTS, t = R.t, k = R.tot ? Math.max(0, t) / R.tot : 0;
+    el.classList.toggle("wk", R.w);
+    el.innerHTML = t > 0
+      ? `<svg viewBox="0 0 36 36"><circle cx=18 cy=18 r=15.5 /><circle cx=18 cy=18 r=15.5 style="stroke-dasharray:97.4;stroke-dashoffset:${(97.4 * (1 - k)).toFixed(1)}"/></svg><span><b>${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}</b><small>${tr(R.w ? "Aguanta la posición" : "Descanso")}</small></span><button onclick="event.stopPropagation();radj(-15)">−15</button><button onclick="event.stopPropagation();radj(15)">+15</button><button onclick="event.stopPropagation();rs()" title="${tr("Saltar")}">✕</button>`
+      : `<span><b>${tr(R.w ? "¡Serie completada! 💪" : "¡A por la siguiente serie! 💪")}</b></span>`;
+    if (t > 0 && t <= 3) beep(660);
     if (t <= 0) {
-      clearInterval(RTI);
-      try {
-        navigator.vibrate && navigator.vibrate(250);
-      } catch (e) {}
-      setTimeout(() => el.classList.remove("on"), 2500);
+      clearInterval(RTI); beep(990, 0.35);
+      try { navigator.vibrate && navigator.vibrate(R.w ? [120, 80, 120] : 250); } catch (e) {}
+      if (R.fin) { const g = R.fin; setTimeout(() => g(), 1200); }
+      else setTimeout(() => el.classList.remove("on"), 2500);
     }
-    t--;
+    R.t--;
   };
   el.classList.add("on");
   f();
   RTI = setInterval(f, 1000);
 }
+function radj(d) {
+  if (!RTS) return;
+  RTS.t = Math.max(1, RTS.t + d); RTS.tot = Math.max(RTS.tot, RTS.t);
+}
 function rs() {
-  clearInterval(RTI);
+  clearInterval(RTI); RTS = null;
   $("#rt").classList.remove("on");
 }
 const RTL = [
