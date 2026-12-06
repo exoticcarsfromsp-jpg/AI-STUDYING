@@ -51,7 +51,7 @@ const P = {
   correr: { ground: true, props: ['cinta'], a: S({ hipF: 55, kn: 80, hipF_r: -20, kn_r: 35, shF_l: -35, shF_r: 45, el: 85, lean: 8 }), b: S({ hipF: -20, kn: 35, hipF_r: 55, kn_r: 80, shF_l: 45, shF_r: -35, el: 85, lean: 8 }), dur: .9 },
   bici: { y: 0.86, props: ['bici'], a: S({ lean: 28, shF: 70, el: 25, hipF: 95, kn: 110, hipF_r: 45, kn_r: 50 }), b: S({ lean: 28, shF: 70, el: 25, hipF: 45, kn: 50, hipF_r: 95, kn_r: 110 }), dur: 1.0 },
   jacks: { ground: true, props: [], a: S({ shA: 10, hipA: 3 }), b: S({ shA: 165, hipA: 18, lift: 1 }), dur: 1.0 },
-  russian_twist: { y: 0.16, props: ['peso:centro'], a: S({ lean: -38, twist: 40, shF: 75, shA: 20, el: 70, hipF: 72, kn: 85 }), b: S({ lean: -38, twist: -40, shF: 75, shA: 20, el: 70, hipF: 72, kn: 85 }), dur: 1.8 },
+  russian_twist: { y: 0.16, props: ['peso:centro'], a: S({ lean: -38, twist: 40, shF: 42, shA: 18, el: 95, hipF: 72, kn: 85 }), b: S({ lean: -38, twist: -40, shF: 42, shA: 18, el: 95, hipF: 72, kn: 85 }), dur: 1.8 },
 };
 
 // Qué malla se ilumina por cada músculo
@@ -71,6 +71,15 @@ const ECC = new Set(['sentadilla', 'rumano', 'banca', 'banca_inclinada', 'apertu
 const CICL = new Set(['correr', 'bici', 'jacks', 'russian_twist', 'swing', 'plancha']);
 // Pies que no se despegan del suelo (IK de piernas) y manos que agarran algo (dedos cerrados)
 const PIES_FIJOS = new Set(['sentadilla', 'pesomuerto', 'rumano', 'press_militar', 'remo', 'curl', 'extension_triceps', 'elevacion_lateral', 'pajaros', 'face_pull', 'zancada', 'hip_thrust', 'encogimientos', 'swing', 'flexion', 'plancha']);
+// Apoyos medidos con la malla: qué zona descansa sobre el banco, el asiento o el suelo (z), pies plantados en el suelo
+// (pies), asiento colocado bajo los glúteos reales (asiento) y holgura opcional (pies colgando sobre el suelo)
+const APOYO = {
+  banca: { z: ['esp'], pies: 1 }, press_frances: { z: ['esp'], pies: 1 }, aperturas: { z: ['esp'], pies: 1 },
+  banca_inclinada: { z: ['esp', 'cad'], pies: 1 }, curl_femoral: { z: ['cad', 'esp'] },
+  crunch: { z: ['esp', 'cad'], pies: 1 }, russian_twist: { z: ['cad'] }, remo_sentado: { z: ['cad'] },
+  jalon: { z: ['pie'], asiento: 1 }, aductores: { z: ['pie'], asiento: 1 }, extension_cuadriceps: { z: ['pie'], holgura: .06, asiento: 1 },
+  prensa: { asiento: 1 }, hip_thrust: { respaldo: 1 },
+};
 const REPS_SERIE = 8, DESCANSO = 2.6;
 // Rigidez de cada grupo de articulaciones: lo proximal guía y lo distal le sigue con un pequeño retraso
 const RIGIDEZ = { rx: 13, y: 13, z: 13, lean: 12, twist: 12, hipF: 15, hipF_r: 15, kn: 15, kn_r: 15, hipA: 15, ank: 17, shF: 11, shF_l: 11, shF_r: 11, shA: 11, el: 9, sy: 10 };
@@ -266,17 +275,17 @@ export class ExerciseViewer {
         const g = new THREE.Group();
         if (modo === 'plano' || modo === 'plano-prono') {
           const zc = modo === 'plano' ? -.4 : .2;
-          const top = new THREE.Mesh(new THREE.BoxGeometry(.3, .08, 1.2), pad); top.position.set(0, .44, zc); g.add(top);
+          const top = new THREE.Mesh(new THREE.BoxGeometry(.3, .08, 1.2), pad); top.position.set(0, .44, zc); top.userData.apoyo = 1; g.add(top);
           for (const z of [zc - .45, zc + .45]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(.06, .42, .06), frame); leg.position.set(0, .2, z); g.add(leg); }
           if (modo === 'plano') { const rack = new THREE.Group(); for (const s of [-1, 1]) { const up = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.1, .05), frame); up.position.set(s * .55, .55, -.55); rack.add(up); } g.add(rack); }
         } else if (modo === 'inclinado') {
-          const seat = new THREE.Mesh(new THREE.BoxGeometry(.3, .08, .4), pad); seat.position.set(0, .62, .08); g.add(seat);
-          const back = new THREE.Mesh(new THREE.BoxGeometry(.3, .08, .95), pad); back.position.set(0, .86, -.36); back.rotation.x = D(35); g.add(back);
+          const seat = new THREE.Mesh(new THREE.BoxGeometry(.3, .08, .4), pad); seat.position.set(0, .62, .08); seat.userData.apoyo = 1; g.add(seat);
+          const back = new THREE.Mesh(new THREE.BoxGeometry(.3, .08, .95), pad); back.position.set(0, .86, -.36); back.rotation.x = D(35); back.userData.apoyo = 1; g.add(back);
           const leg = new THREE.Mesh(new THREE.BoxGeometry(.06, .42, .06), frame); leg.position.set(0, .2, .1); g.add(leg);
         } else if (modo === 'respaldo') {
           const top = new THREE.Mesh(new THREE.BoxGeometry(1.0, .4, .3), pad); g.add(top); this.props.respaldo = top;
         } else if (modo === 'romano') {
-          const p = new THREE.Mesh(new THREE.BoxGeometry(.4, .1, .3), pad); p.position.set(0, .62, .14); p.rotation.x = D(45); g.add(p);
+          const p = new THREE.Mesh(new THREE.BoxGeometry(.4, .1, .3), pad); p.position.set(0, .62, .14); p.rotation.x = D(45); p.userData.apoyo = 1; g.add(p);
           const f = new THREE.Mesh(new THREE.BoxGeometry(.06, .6, .06), frame); f.position.set(0, .3, .2); g.add(f);
           const r = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, .9), frame); r.position.set(0, .04, -.2); g.add(r);
         }
@@ -314,8 +323,8 @@ export class ExerciseViewer {
         const g = new THREE.Group();
         const seat = new THREE.Mesh(new THREE.BoxGeometry(.45, .1, .45), pad); g.add(seat);
         const leg = new THREE.Mesh(new THREE.BoxGeometry(.08, .5, .08), frame); leg.position.y = -.3; g.add(leg);
-        if (modo === 'reclinado') { const back = new THREE.Mesh(new THREE.BoxGeometry(.45, .1, .9), pad); back.position.set(0, .3, -.45); back.rotation.x = D(-50) + Math.PI / 2 - D(40); g.add(back); }
-        this.scene.add(addShadow(g)); this.props.asiento = { obj: g, modo };
+        let back = null; if (modo === 'reclinado') { back = new THREE.Mesh(new THREE.BoxGeometry(.45, .1, .9), pad); back.position.set(0, .3, -.45); back.rotation.x = D(-50) + Math.PI / 2 - D(40); g.add(back); }
+        this.scene.add(addShadow(g)); this.props.asiento = { obj: g, modo, back };
       }
       if (tipo === 'rodillo') {
         const r = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .4, 14), pad); r.rotation.z = Math.PI / 2; this.scene.add(addShadow(r)); this.props.rodillo = r;
@@ -485,6 +494,8 @@ export class ExerciseViewer {
     const torsoQ = this.torso.quaternion.clone();
     const I = new THREE.Quaternion();
     for (const n in B) B[n].quaternion.copy(rest.get(n).local);
+    // tumbado o sentado: la cadera del modelo va donde la del guía (más la corrección medida con la malla)
+    if (!this.pat.ground) { const w = this.root.getWorldPosition(new THREE.Vector3()); w.y += this.dy || 0; B.Hips.position.copy(B.Hips.parent.worldToLocal(w)); }
     this.setWorld('Hips', rootQ.clone().multiply(rest.get('Hips').world));
     // Columna repartida en tres vértebras (lumbar 30 %, dorsal baja 35 %, dorsal alta 35 %)
     for (const [n, k] of [['Spine', .3], ['Spine1', .65], ['Spine2', 1]]) this.setWorld(n, rootQ.clone().multiply(I.clone().slerp(torsoQ, k)).multiply(rest.get(n).world));
@@ -559,11 +570,90 @@ export class ExerciseViewer {
       if (m.q) this.setWorld(S + 'Hand', m.q);
     }
   }
+  // Muestra de vértices de la malla por zona: pie, cad (pelvis y muslo alto) y esp (tronco)
+  muestras() {
+    if (this._vs) return this._vs;
+    const zona = (n) => (/Foot|Toe/.test(n) ? 'pie' : /^Hips$|UpLeg/.test(n) ? 'cad' : /Spine|Shoulder/.test(n) ? 'esp' : null), vs = [];
+    this.xbot.traverse((m) => {
+      if (!m.isSkinnedMesh) return;
+      const sw = m.geometry.attributes.skinWeight, si = m.geometry.attributes.skinIndex, n = m.geometry.attributes.position.count, st = Math.max(1, Math.floor(n / 3000));
+      for (let i = 0; i < n; i += st) {
+        let bi = 0, bw = -1; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; bi = si.getComponent(i, k); } }
+        const nm = m.skeleton.bones[bi].name.replace('mixamorig', ''), z = zona(nm);
+        if (z) vs.push({ m, i, z, nm, lado: /Left/.test(nm) ? 'Left' : /Right/.test(nm) ? 'Right' : '' });
+      }
+    });
+    return (this._vs = vs);
+  }
+  puntos(zonas) {
+    const out = [];
+    for (const s of this.muestras()) if (zonas.includes(s.z)) { const p = s.m.getVertexPosition(s.i, new THREE.Vector3()); s.m.localToWorld(p); p.lado = s.lado; p.nm = s.nm; out.push(p); }
+    return out;
+  }
+  // altura de lo que hay debajo de un punto: banco o suelo
+  apoyoBajo(p) {
+    const rc = this._rc || (this._rc = new THREE.Raycaster());
+    rc.set(new THREE.Vector3(p.x, 3, p.z), new THREE.Vector3(0, -1, 0)); rc.far = 4;
+    const h = this.apoyos.length ? rc.intersectObjects(this.apoyos, false)[0] : null;
+    return h ? h.point.y : 0;
+  }
+  // Coloca el cuerpo real (no el esqueleto guía) sobre su apoyo: sin levitar ni atravesar el banco o el suelo
+  calibrar() {
+    const C = APOYO[this.pat.nombre]; this.dy = 0; this.asOff = null; this.piesSuelo = null;
+    if (!C || !this.xbot) return;
+    this.apoyos = []; this.scene.traverse((o) => o.userData.apoyo && this.apoyos.push(o)); this.scene.updateMatrixWorld(true);
+    const en = (p) => { this.pose(p); this.retarget(p); this.xbot.updateMatrixWorld(true); }, A = this.pat.a;
+    if (C.z) {
+      const pie = C.z[0] === 'pie', meta = pie ? C.holgura || 0 : -.008; // el acolchado cede un poco
+      for (let it = 0; it < 5; it++) {
+        en(A);
+        let d = Infinity; for (const p of this.puntos(C.z)) d = Math.min(d, p.y - (pie ? 0 : this.apoyoBajo(p)));
+        if (!isFinite(d) || Math.abs(d - meta) < .003) break;
+        this.dy -= d - meta;
+      }
+    }
+    en(A);
+    if (C.pies) {
+      // pies planos en el suelo, donde caen en la postura inicial
+      this.piesSuelo = {};
+      for (const S of ['Left', 'Right']) {
+        const f = this.B[S + 'Foot'].getWorldPosition(new THREE.Vector3());
+        this.piesSuelo[S] = { pos: f.setY(.085), q: this.rest.get(S + 'Foot').world.clone() };
+      }
+    }
+    const r0 = this.root.getWorldPosition(new THREE.Vector3());
+    if (C.asiento) {
+      // el asiento justo bajo los glúteos reales
+      const P = this.puntos(['cad']), mn = Math.min(...P.map((p) => p.y)), bajo = P.filter((p) => p.y < mn + .04), c = new THREE.Vector3();
+      bajo.forEach((p) => c.add(p)); c.multiplyScalar(1 / bajo.length);
+      this.asOff = new THREE.Vector3(c.x - r0.x, mn - .045 - r0.y, c.z - r0.z);
+      const bk = this.props.asiento?.back;
+      if (bk) {
+        // respaldo reclinado paralelo a la espalda real y pegado a ella
+        const h = this.B.Hips.getWorldPosition(new THREE.Vector3()), k = this.B.Neck.getWorldPosition(new THREE.Vector3());
+        const u = new THREE.Vector3(0, k.y - h.y, k.z - h.z).normalize();
+        let n = new THREE.Vector3(0, -u.z, u.y); if (n.y > 0) n.negate(); // normal hacia la espalda (abajo)
+        const E = this.puntos(['esp']), m = new THREE.Vector3(); E.forEach((p) => m.add(p)); m.multiplyScalar(1 / E.length); m.x = r0.x;
+        const ext = Math.max(...E.map((p) => p.clone().sub(m).dot(n)));
+        const w = m.addScaledVector(n, ext + .05), g0 = r0.clone().add(this.asOff);
+        bk.position.copy(w.sub(g0)); bk.rotation.set(Math.atan2(-u.y, u.z), 0, 0);
+      }
+    }
+    if (C.respaldo && this.props.respaldo) {
+      // banco del hip thrust bajo las escápulas en la posición alta
+      en(this.pat.b);
+      const P = this.puntos(['esp']).filter((p) => /Spine1|Spine2/.test(p.nm)), mn = Math.min(...P.map((p) => p.y));
+      const ab = P.filter((p) => p.y < mn + .03), z = ab.reduce((s, p) => s + p.z, 0) / ab.length, hz = this.B.Hips.getWorldPosition(new THREE.Vector3()).z, dir = Math.sign(z - hz) || -1;
+      this.props.respaldo.position.set(0, Math.max(.2, mn - .2 + .006), z + dir * .1);
+      en(A);
+    }
+  }
   // Puntos de apoyo fijos medidos en la posición inicial del ejercicio
   anclar() {
     const pat = this.pat, n = pat.nombre, B = this.B;
-    this.anc = null; this.pose(pat.a); this.retarget(pat.a);
+    this.anc = null; this.calibrar(); this.pose(pat.a); this.retarget(pat.a);
     const anc = {};
+    if (this.piesSuelo) anc.pies = this.piesSuelo;
     if (n === 'flexion' || n === 'plancha') anc.puntas = B.LeftToe_End.getWorldPosition(new THREE.Vector3()).add(B.RightToe_End.getWorldPosition(new THREE.Vector3())).multiplyScalar(.5).setY(.012);
     if (PIES_FIJOS.has(n) && n !== 'flexion' && n !== 'plancha') {
       anc.pies = {};
@@ -864,7 +954,8 @@ export class ExerciseViewer {
     }
     if (this.props.asiento) {
       const s = this.props.asiento;
-      this.root.getWorldPosition(s.obj.position); s.obj.position.y -= .14;
+      this.root.getWorldPosition(s.obj.position);
+      if (this.asOff) s.obj.position.add(this.asOff); else s.obj.position.y -= .14;
       if (!s._placed) { s._placed = true; }
     }
     if (this.props.rodillo) {

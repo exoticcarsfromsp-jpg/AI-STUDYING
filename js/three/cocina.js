@@ -421,10 +421,12 @@ export class KitchenScene {
         const ing = sol.find((i) => i.forma === 'filete') || sol[0];
         const pk = Object.keys(pmap).find((k) => k === 'carne' || k === 'cerdo');
         const interior = new THREE.Color(PCOL[pmap.carne] || PCOL[pmap.cerdo] || (step.punto === 'carne' ? '#d4606a' : step.punto === 'cerdo' ? '#ecc0b4' : '#f3eee4'));
+        // costra según la carne: ternera tostada oscura, cerdo dorado rojizo, pollo/pavo dorado claro
+        const costra = step.punto === 'carne' || pmap.carne ? 0x6b3b1e : step.punto === 'cerdo' || pmap.cerdo ? 0x9a5a32 : 0xc68a4c;
         const lonchas = [];
         for (let i = 0; i < 6; i++) {
           const gm = new THREE.Group();
-          const fuera = new THREE.Mesh(new THREE.BoxGeometry(.022, .024, .085), this.m(0x6b3b1e, { roughness: .6 })); gm.add(fuera);
+          const fuera = new THREE.Mesh(new THREE.BoxGeometry(.022, .024, .085), this.m(costra, { roughness: .6 })); gm.add(fuera);
           const dentroM = new THREE.Mesh(new THREE.BoxGeometry(.0222, .016, .07), this.m(interior, { roughness: .45 })); gm.add(dentroM);
           gm.position.set(-.06 + i * .026, .03, 0); gm.userData = { i }; G.add(gm); lonchas.push(gm);
         }
@@ -439,7 +441,7 @@ export class KitchenScene {
         const arA = new THREE.Mesh(new THREE.ConeGeometry(.016, .022, 18), this.m(0xffb347)); arA.position.y = .045; reloj.add(arA);
         const arB = new THREE.Mesh(new THREE.ConeGeometry(.016, .022, 18), this.m(0xffb347)); arB.position.y = .011; reloj.add(arB);
         reloj.position.set(-.13, .012, .05); reloj.scale.setScalar(1.3); G.add(reloj);
-        const entero = new THREE.Mesh(new THREE.BoxGeometry(.158, .025, .086), this.m(0x6b3b1e, { roughness: .6 })); entero.position.set(.005, .03, 0); G.add(entero);
+        const entero = new THREE.Mesh(new THREE.BoxGeometry(.158, .025, .086), this.m(costra, { roughness: .6 })); entero.position.set(.005, .03, 0); G.add(entero);
         const vap = []; for (let i = 0; i < 5; i++) { const v = new THREE.Mesh(new THREE.SphereGeometry(.012, 8, 6), this.m(0xffffff, { transparent: true, opacity: .25, depthWrite: false })); G.add(v); vap.push(v); }
         const T1 = 5.5, CIC = 10;
         this.mano = (t) => {

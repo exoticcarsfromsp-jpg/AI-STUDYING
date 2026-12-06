@@ -36,7 +36,7 @@ function zonesFor(n, g) {
   if (/martillo|muñeca|inverso|zottman/i.test(n)) return { pri: ["antebrazo", "biceps"], sec: [] };
   const s = subOf(g, n), Z = {
     pecho: { press: [["pecho"], ["hombro", "triceps"]], apert: [["pecho"], ["hombro"]], fondos: [["pecho", "triceps"], ["hombro"]], pull: [["pecho", "dorsal"], []], o: [["pecho"], ["triceps"]] },
-    espalda: { vert: [["dorsal"], ["biceps", "antebrazo"]], horiz: [["dorsal", "trapecio"], ["biceps", "hombro"]], rear: [["hombro", "trapecio"], []], bis: [["lumbar"], ["gluteo", "isquios"]], pull: [["dorsal"], ["pecho"]], o: [["dorsal"], ["biceps"]] },
+    espalda: { vert: [["dorsal"], ["biceps", "antebrazo"]], horiz: [["dorsal", "trapecio"], ["biceps", "hombro"]], rear: [["hombro", "trapecio"], []], bis: [["gluteo", "isquios", "lumbar"], ["trapecio", "antebrazo"]], pull: [["dorsal"], ["pecho"]], o: [["dorsal"], ["biceps"]] },
     pierna: { squat: [["cuadriceps"], ["gluteo", "aductores"]], bis: [["isquios"], ["gluteo", "lumbar"]], uni: [["cuadriceps", "gluteo"], ["isquios"]], isq: [["isquios"], []], quad: [["cuadriceps"], []], calf: [["gemelo"], []], abd: [["aductores"], ["gluteo"]], plio: [["cuadriceps"], ["gemelo", "gluteo"]], o: [["cuadriceps"], ["gluteo"]] },
     hombro: { lat: [["hombro"], []], front: [["hombro"], []], rear: [["hombro"], ["trapecio"]], trap: [["trapecio"], ["hombro"]], press: [["hombro"], ["triceps", "trapecio"]], o: [["hombro"], []] },
     brazo: { bic: [["biceps"], ["antebrazo"]], tri: [["triceps"], []], o: [["biceps", "triceps"], []] },

@@ -1630,11 +1630,18 @@ function hold(j) {
   const s = +v("r" + j) || 30;
   rest(s, "w", () => rest(rsec(U.routine[D].ex[j]) || 60));
 }
+// músculos según el patrón real del ejercicio (peso muerto → lumbares, glúteos, isquios), no solo por grupo
+function musc(e, html) {
+  const z = zonesOf(e), m = GM[eg(e)] || GM.pierna;
+  if (!z.pri.length) return m;
+  const f = (a) => a.map((k) => (html ? `<span>${ZN[k]}</span>` : ZN[k])).join(", ");
+  return [f(z.pri), z.sec.length ? f(z.sec) : m[1]];
+}
 function info(j) {
   const e = U.routine[D].ex[j],
     g = eg(e),
     [, ty, ds, fe, tp] = pat(e),
-    m = GM[g] || GM.pierna,
+    m = musc(e, 1),
     r = rcm(e),
     k = best(e.n);
   const zs = zonesOf(e), acc = ACC.filter((a) => a.r && a.r.test(e.n)).slice(0, 4);

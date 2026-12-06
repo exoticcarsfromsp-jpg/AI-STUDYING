@@ -62,7 +62,7 @@ const KB = [
   ["ent", "¿Qué es la calistenia?|calistenia|street workout|barras parque", "Entrenar con tu peso corporal: dominadas, fondos, flexiones, sentadillas y progresiones como el muscle-up. FORJA tiene un plan de parque de calistenia."],
   ["ent", "¿Cómo respiro al levantar?|respiracion al levantar peso|cuando coger aire", "Coge aire antes de bajar y aprieta el abdomen (bloqueo). Suelta el aire al final de la subida. En series largas, respira en cada repetición."],
   ["ent", "¿Qué es el tempo?|tempo de repeticion|bajar lento|fase excentrica", "Es la velocidad de cada fase. Baja controlado (2-3 s), sin pausa o con una corta, y sube con intención. El visor 3D te enseña el tempo de cada ejercicio."],
-  ["ent", "¿Cuánto peso debo usar?|que peso coger|peso adecuado", "El que te permita completar las repeticiones objetivo dejando 1-3 en reserva con buena técnica. Si te sobran más de 3, sube; si no llegas, baja."],
+  ["ent", "¿Cuánto peso debo usar?|que peso coger|peso adecuado|cuanto peso levanto|cuanto peso pongo|cuantos kilos pongo|con cuanto peso empiezo", "El que te permita completar las repeticiones objetivo dejando 1-3 en reserva con buena técnica. Si te sobran más de 3, sube; si no llegas, baja."],
   ["ent", "¿Qué hago si me salto un día?|me he saltado el entreno|falte al gym", "Nada grave: retoma la rutina en el siguiente día que te toque. No intentes recuperar haciendo doble sesión."],
   ["ent", "¿Puedo entrenar si estoy enfermo?|entrenar resfriado|entrenar con fiebre", "Con un resfriado leve (síntomas de cuello para arriba) puedes hacer algo suave. Con fiebre o síntomas en el pecho, descansa del todo."],
   ["ent", "¿Cuántos ejercicios por sesión?|cuantos ejercicios hacer", "Entre 4 y 7 ejercicios suele ser suficiente: 2-3 básicos y 2-4 accesorios."],
@@ -362,7 +362,8 @@ var coachResponde = function (txt) {
   // sugerencias: primero las siguientes más parecidas, luego otras del mismo tema
   const rel = (c, skip) => {
     if (c === "hola" || c === "fuera") return BASE;
-    const out = r.slice(1, 6).filter((x) => x.s >= .2 && x.e.c !== "hola").map((x) => x.e.q);
+    // del mismo tema primero; de otro tema solo si se parecen mucho (evita «plancha abdominal» tras una receta)
+    const out = r.slice(1, 8).filter((x) => x.e.c !== "hola" && (x.e.c === c ? x.s >= .2 : x.s >= .38)).sort((a, b) => (b.e.c === c) - (a.e.c === c)).map((x) => x.e.q);
     for (const e of KBI.ents.filter((e) => e.c === c && e !== skip).sort(() => Math.random() - .5)) if (out.length < 3 && !out.includes(e.q)) out.push(e.q);
     return out.slice(0, 3);
   };
@@ -389,6 +390,12 @@ function entIndex() {
   ENTDF = {}; ENTS.filter((e) => e.tipo === "plato").forEach((e) => e.T.forEach((t) => (ENTDF[t] = (ENTDF[t] || 0) + 1)));
 }
 // la entidad más concreta nombrada en la pregunta (todas sus palabras clave aparecen)
+// primera palabra de un ejercicio («fondos», «remo», «zancada») → el primero de la lista, que es el más completo
+const CABEZA_NO = new Set(["peso", "elevacion", "extension", "maquina", "polea", "barra", "mancuerna", "ejercicio", "rutina"].map((w) => toks(w)[0]));
+function entCabeza(Q) {
+  if (!ENTS) entIndex();
+  return ENTS.find((e) => e.tipo === "ej" && e.T[0] && !CABEZA_NO.has(e.T[0]) && Q.includes(e.T[0])) || null;
+}
 function entBuscar(Q) {
   if (!ENTS) entIndex();
   let best = null;
@@ -407,9 +414,9 @@ function entBuscar(Q) {
 }
 const cf1 = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
 function respEj(n) {
-  const e = { n, g: GI[n] }, [, ty, ds, fe, tp] = pat(e), m = GM[eg(e)] || GM.pierna, r = rcm(e), en = typeof enName == "function" ? enName(n) : n;
+  const e = { n, g: GI[n] }, [, ty, ds, fe, tp] = pat(e), m = musc(e), r = rcm(e), en = typeof enName == "function" ? enName(n) : n;
   return {
-    t: `**${n}** · ${ty}\n\n${ds}\n\n**Músculos:** ${m[0]} (secundarios: ${m[1].toLowerCase()})\n**Qué notar:** ${fe}\n**Consejo:** ${tp}\n**Para ti:** ${r.s} series × ${r.r}${r.d != "—" ? ", descanso " + r.d : ""}.`,
+    t: `**${n}** · ${ty}\n\n${ds}\n\n**Músculos:** ${m[0].replace(/, (\S)/g, (x, c) => ", " + c.toLowerCase())} (secundarios: ${m[1].toLowerCase()})\n**Qué notar:** ${fe}\n**Consejo:** ${tp}\n**Para ti:** ${r.s} series × ${r.r}${r.d != "—" ? ", descanso " + r.d : ""}.`,
     links: [["▶ Vídeo de técnica", "https://www.youtube.com/results?search_query=" + encodeURIComponent(n + " técnica correcta")], ["💪 MuscleWiki", "https://www.google.com/search?q=" + encodeURIComponent("site:musclewiki.com " + en)]],
   };
 }
@@ -428,11 +435,18 @@ function respAli(n) {
 }
 const QUIERE_ALI = /\b(proteina|prote|caloria|kcal|hidrato|carbo|grasa|macro|tiene|engorda|nutrient|valor)/;
 const QUIERE_PLATO = /\b(receta|cocin|prepar|ingrediente|hace|hago|caloria|kcal|macro|lleva)/;
+const COCINA_RX = /\ba la plancha\b|\bsarten\b|\bcocin|\breceta\b|\bpechuga\b|\bfilete\b/;
+// «pechuga a la plancha» es comida, no el ejercicio de plancha: si hay pista de cocina, se busca sin esas palabras
+function entComida(txt, ent) {
+  if (!ent || ent.tipo !== "ej" || !COCINA_RX.test(nrm(txt))) return ent;
+  const e2 = entBuscar(toks(txt.replace(/\b(a la )?plancha\b|\bsart[eé]n\b/gi, " ")));
+  return e2 && e2.tipo !== "ej" ? e2 : null;
+}
 const _coachKB = coachResponde;
 coachResponde = function (txt) {
-  const r = _coachKB(txt), Q = toks(txt), q = nrm(txt), ent = entBuscar(Q);
+  const r = _coachKB(txt), Q = toks(txt), q = nrm(txt), e0 = entBuscar(Q), ent = entComida(txt, e0);
   const kbTop = KBI && kbBuscar(txt)[0];
-  const cocina = ent && ent.tipo === "ej" && /\ba la plancha\b|\bsarten\b|\bcocin|\breceta\b|\bpechuga\b|\bfilete\b/.test(q);
+  const cocina = e0 && !ent;
   if (ent && !cocina && !(kbTop && kbTop.s >= .85 && !(ent.tipo === "ali" && QUIERE_ALI.test(q)))) {
     try {
       if (ent.tipo === "ej") return { ...respEj(ent.n), sug: ["¿Cuántas series hago por músculo?", "¿Cuánto descanso entre series?", "¿Cómo progreso?"] };
@@ -454,19 +468,31 @@ const lugarDe = (q) => (PLC.find(([, r]) => r.test(q)) || [])[0];
 const capi = (s) => s[0].toUpperCase() + s.slice(1);
 const cerrarChat = () => { const c = $("#cp"); c && c.classList.remove("open"); };
 // ejercicio de TU rutina que nombras («cambia el press banca» → Press banca con barra)
+// con una sola palabra («cambia las sentadillas») vale si solo hay uno; si hay varios, devuelve { multi } para preguntar cuál
 function enRutina(Q) {
-  let best = null;
+  let best = null; const debil = [];
   (U.routine || []).forEach((d, di) => d.ex.forEach((e, j) => {
-    const T = toks(e.n), m = T.filter((t) => Q.some((w) => casa(w, t))).length;
+    const T = toks(e.n), H = T.filter((t) => Q.some((w) => casa(w, t))), m = H.length;
     if (m && (m >= Math.min(2, T.length)) && (!best || m > best.m || (m === best.m && di === D))) best = { di, j, n: e.n, m };
+    else if (m && T.some((t) => t.length >= 4 && Q.includes(t))) debil.push({ di, j, n: e.n, m }); // sin aproximaciones: «sentado» ≠ «sentadilla»
   }));
-  return best;
+  if (best || !debil.length) return best;
+  const hoy = debil.filter((x) => x.di === D), P = (hoy.length ? hoy : debil).filter((x, i, a) => a.findIndex((y) => y.n === x.n) === i);
+  return P.length === 1 ? P[0] : { multi: P.slice(0, 6) };
+}
+function hacerCambio(di, j, a) {
+  const x = U.routine[di] && U.routine[di].ex[j]; if (!x) return;
+  const o = x.n; x.n = a; x.g = GI[a] || x.g; sv(); app(); toast(`⇄ ${o} → ${a}`);
 }
 function altDe(n, g, k = 5) {
   const w = (U.p && U.p.where) || "gym", pool = (G[g] && G[g][w]) || [], my = animOf({ n, g }), en = new Set(U.routine.flatMap((d) => d.ex.map((x) => x.n)));
   return pool.filter((x) => x !== n && !en.has(x)).sort((a, b) => (animOf({ n: b, g }) == my) - (animOf({ n: a, g }) == my)).slice(0, k);
 }
 function respCambio(r, ent) {
+  if (r && r.multi) {
+    const dia = (x) => (x.di !== D ? " · " + String(U.routine[x.di].t).split(" · ")[0] : "");
+    return { t: "Tienes varios parecidos en tu rutina. ¿Cuál quieres cambiar?", acts: r.multi.map((x) => ["⇄ " + x.n + dia(x), () => { CCTX.ent = { tipo: "ej", n: x.n }; CCTX.en = CCTX.n; return respCambio(x); }]), sug: ["¿Qué me toca hoy?"] };
+  }
   if (!r) {
     const g = GI[ent.n], alt = altDe(ent.n, g);
     return { t: `**${ent.n}** no está en tu rutina ahora mismo. Si buscas algo parecido:\n\n${alt.map((a) => "• " + a).join("\n")}`, sug: ["¿Cómo cambio un ejercicio por otro?", "¿Qué me toca hoy?"] };
@@ -474,7 +500,7 @@ function respCambio(r, ent) {
   const e = U.routine[r.di].ex[r.j], g = e.g in G ? e.g : GI[e.n] || "pierna", alt = altDe(e.n, g);
   return {
     t: `Vale, cambiamos **${e.n}** (${U.routine[r.di].t}). Estos hacen un movimiento parecido; toca uno y lo cambio al momento, manteniendo tus series y repeticiones:`,
-    acts: [...alt.map((a) => ["⇄ " + a, () => { const x = U.routine[r.di].ex[r.j]; if (!x) return; const o = x.n; x.n = a; x.g = g; sv(); app(); toast(`⇄ ${o} → ${a}`); }]), ["🔎 Ver todos y buscar", () => { D = r.di; cerrarChat(); app(); swapPick(r.j); }]],
+    acts: [...alt.map((a) => ["⇄ " + a, () => hacerCambio(r.di, r.j, a)]), ["🔎 Ver todos y buscar", () => { D = r.di; cerrarChat(); app(); swapPick(r.j); }]],
     sug: ["¿Cuántas series hago por músculo?"],
   };
 }
@@ -517,7 +543,7 @@ function respTimer(txt) {
 const NOSE = /^Lo siento, eso no/;
 function coachUno(txt, solo) {
   const q = nrm(txt), Q = toks(txt), ent0 = entBuscar(Q), seguir = CCTX.n - CCTX.en <= 4;
-  const ent = ent0 && ent0.tipo === "ej" && /\ba la plancha\b|\bsarten\b|\bcocin|\breceta\b|\bpechuga\b|\bfilete\b/.test(q) ? null : ent0;
+  const ent = entComida(txt, ent0);
   // 1 · varias preguntas en un mensaje
   if (!solo) {
     const parts = txt.split(/(?<=\?)\s+/).map((x) => x.trim()).filter((x) => toks(x).length && x.length > 3);
@@ -528,10 +554,17 @@ function coachUno(txt, solo) {
   }
   // 2 · temporizador
   if (/\b(temporizador|cronometro|timer|cuenta atras)\b/.test(q) && !/\bcomo\b|\bfunciona|\bdonde\b|\bque es\b/.test(q)) return respTimer(txt);
-  // 3 · cambiar un ejercicio
+  // «pon 2 minutos de descanso», «avísame en 90 segundos»
+  if (/\d\s*(s|seg|segundos?|min|minutos?)\b/.test(q) && /^(pon|ponme|activa|empieza|inicia|arranca|cuenta|avisame|descanso de)\b/.test(q.replace(/^[¿¡\s]+/, ""))) return respTimer(txt);
+  // 3 · cambiar un ejercicio («cambia el press banca», «cambia las sentadillas por zancadas»)
   if (/\b(cambi|sustitu|reemplaz|quit|en vez de|alternativ|no puedo hacer|no me gusta|me molesta|otro ejercicio)/.test(q)) {
-    const r = enRutina(Q);
-    if (r) { CCTX.ent = { tipo: "ej", n: r.n }; CCTX.en = CCTX.n; return respCambio(r); }
+    const pm = txt.match(/\s(?:por|con)\s+(?:(?:un|una|unos|unas|el|la|los|las|otro|otra)\s+)?([^?!.]{3,})$/i);
+    const r = enRutina(pm ? toks(txt.slice(0, pm.index)) : Q);
+    if (r && !r.multi && pm) {
+      const e2 = entBuscar(toks(pm[1]));
+      if (e2 && e2.tipo === "ej" && e2.n !== r.n) { const o = r.n; hacerCambio(r.di, r.j, e2.n); CCTX.ent = { tipo: "ej", n: e2.n }; CCTX.en = CCTX.n; return { t: `Hecho: ⇄ **${o}** → **${e2.n}** (${U.routine[r.di].t}). Mantengo tus series y repeticiones.`, sug: ["¿Cómo hago " + e2.n.toLowerCase() + "?", "¿Qué me toca hoy?"] }; }
+    }
+    if (r) { if (!r.multi) { CCTX.ent = { tipo: "ej", n: r.n }; CCTX.en = CCTX.n; } return respCambio(r); }
     if (ent && ent.tipo === "ej") return respCambio(null, ent);
     if (!ent && seguir && CCTX.ent && CCTX.ent.tipo === "ej" && Q.length <= 4) return respCambio(enRutina(toks(CCTX.ent.n)), CCTX.ent);
   }
@@ -547,6 +580,11 @@ function coachUno(txt, solo) {
   if (g && (!ent || ent.tipo !== "ej") && /\b(ejercicio|rutina|entren|trabaj|ejercit|fortalec|muscul|dame|recomiend|que hago|como (saco|marco|fortalezco)|para)/.test(q)) {
     const kb = kbBuscar(txt)[0], lista = /\b(ejercicios? (de|para)|rutina (de|para)|dame|recomiend|que ejercicios|lista)/.test(q);
     if (lista || !kb || kb.s < .6) { CCTX.g = g; CCTX.en = CCTX.n; CCTX.ent = null; CCTX.gr = 0; return respLista(g, w); }
+  }
+  // 6b · «¿cómo se hacen los fondos?»: familia de ejercicios sin nombre completo → el más básico de esa familia
+  if (!ent && /\b(como (se )?(hace|hacen|hago|realiza)|tecnica (de|del|para)|que (es|son) (el|la|los|las))\b/.test(q)) {
+    const h = entCabeza(Q);
+    if (h) { CCTX.ent = h; CCTX.en = CCTX.n; CCTX.g = null; CCTX.gr = 0; return { ...respEj(h.n), sug: ["¿Cuántas series hago por músculo?", "¿Cuánto descanso entre series?", "¿Cómo progreso?"] }; }
   }
   // 7 · seguimiento sin nombrar de nuevo la cosa
   const corta = Q.length <= 4 || /^(y|e|pues|vale y|y si|y el|y la|y en)\b/.test(q);
@@ -566,7 +604,7 @@ function coachUno(txt, solo) {
       if (E && E.tipo === "ali" && (QUIERE_ALI.test(q) || /fibra/.test(q))) return { ...respAli(E.n), sug: ["¿Cuánta proteína necesito?", "¿Qué macros debo seguir?"] };
       if (E && E.tipo === "plato" && /receta|como se hace|paso|ingrediente|caloria|kcal|macro|lleva|prepar/.test(q)) return { ...respPlato(E.n), sug: ["¿Qué es el meal prep?"] };
       if (E && E.tipo === "ej" && (w || /alternativ|parecid|otro|casa|parque|sustitu/.test(q))) return respCambio(enRutina(toks(E.n)), E);
-      if (E && E.tipo === "ej" && /serie|repeticion|reps|peso|tecnica|como se hace|musculo|video/.test(q)) return { ...respEj(E.n), sug: ["¿Cuánto descanso entre series?", "¿Cómo progreso?"] };
+      if (E && E.tipo === "ej" && (yy || Q.length <= 2) && /serie|repeticion|reps|peso|tecnica|como se hace|musculo|video/.test(q)) return { ...respEj(E.n), sug: ["¿Cuánto descanso entre series?", "¿Cómo progreso?"] };
     }
   }
   // 8 · motor normal (base de preguntas + fichas de ejercicios, platos y alimentos)
@@ -587,6 +625,6 @@ function chAct(i, k) {
   const m = CH[i], a = m && m.acts && m.acts[k];
   if (!a || typeof a[1] != "function") return;
   m.acts = null; m.hecho = a[0];
-  try { a[1](); } catch (e) { console.warn(e); }
+  try { const r = a[1](); if (r && r.t) CH.push({ r: "a", ...r }); } catch (e) { console.warn(e); }
   rc();
 }
